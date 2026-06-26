@@ -502,6 +502,10 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">物料列表</span>
             </el-menu-item>
+            <el-menu-item index="basic-mat-unit-conv">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">物料单位换算</span>
+            </el-menu-item>
             <el-menu-item index="basic-customer">
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">客户列表</span>
@@ -513,10 +517,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <el-menu-item index="basic-unit">
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">单位列表</span>
-            </el-menu-item>
-            <el-menu-item index="basic-mat-unit-conv" disabled>
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">物料单位换算</span>
             </el-menu-item>
             <el-menu-item index="basic-dict">
               <menu-icon name="doc"></menu-icon>
@@ -1081,6 +1081,83 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   <li v-for="(n, i) in DEV_NOTES_MAT" :key="i">{{ n }}</li>
                 </ol>
               </aside>
+            </div>
+          </section>
+        </div>
+
+        <!-- 物料单位换算 -->
+        <div class="page-panel" v-else-if="currentMenu === 'matunitconv'">
+          <div class="page-tabs">
+            <el-tabs model-value="all">
+              <el-tab-pane name="all" label="物料单位换算" />
+            </el-tabs>
+          </div>
+          <section class="query-area">
+            <div class="query-area__row">
+              <div class="query-area__fields">
+                <el-form :inline="true" class="query-form">
+                  <el-form-item label="物料编码"><el-input v-model="mucQuery.code" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="物料名称"><el-input v-model="mucQuery.name" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="启用状态">
+                    <el-select v-model="mucQuery.enableStatus" clearable placeholder="全部" style="width:180px">
+                      <el-option label="全部" value="" /><el-option label="启用" value="启用" /><el-option label="禁用" value="禁用" />
+                    </el-select>
+                  </el-form-item>
+                </el-form>
+              </div>
+              <div class="query-area__actions">
+                <el-button type="primary" @click="onMucQuery">查询</el-button>
+                <el-button @click="onMucResetQuery">重置</el-button>
+              </div>
+            </div>
+          </section>
+          <section class="list-area">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info">
+                <span class="list-toolbar__title">物料单位换算</span>
+                <span class="list-toolbar__sel">已选: {{ mucSelectedIds.length }} (当页已选: {{ mucPageSelectedCount }})</span>
+              </div>
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onMucAdd">新增</el-button>
+                <el-button @click="ElMessage.info('模板导入（示例）')">导入</el-button>
+                <el-button @click="onMucExport">导出</el-button>
+                <el-button type="danger" @click="onMucBatchDelete">批量删除</el-button>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid
+                :data="mucPagedData"
+                :columns="mucColumns"
+                :selected-ids="mucSelectedIds"
+                @update:selected-ids="mucSelectedIds = $event"
+              >
+                <template #dash="{ row, column }">
+                  <span>{{ row[column.field] || '—' }}</span>
+                </template>
+                <template #is_default_tag="{ row }">
+                  <span>{{ row.isDefault }}</span>
+                </template>
+                <template #enable_status_tag="{ row }">
+                  <span class="tag" :class="row.enableStatus === '启用' ? 'tag-g' : 'tag-gr'">{{ row.enableStatus }}</span>
+                </template>
+                <template #row_actions="{ row }">
+                  <div class="row-op">
+                    <el-button link type="primary" @click="onMucCopy(row)">复制</el-button>
+                    <el-button link type="primary" @click="onMucEdit(row)">编辑</el-button>
+                  </div>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination
+                  v-model:current-page="mucPage"
+                  v-model:page-size="mucPageSize"
+                  :total="mucFiltered.length"
+                  :page-sizes="[20, 50, 100]"
+                  layout="prev, pager, next, sizes, jumper, ->, total"
+                >
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
             </div>
           </section>
         </div>
@@ -4906,7 +4983,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
     <el-form ref="matFormRef" :model="matForm" :rules="matRules" label-width="128px">
       <div class="demo-form-grid">
         <el-form-item label="物料编码" prop="code">
-          <el-input v-model="matForm.code" :disabled="formMode === 'edit'" maxlength="18" placeholder="请输入" show-word-limit />
+          <el-input v-model="matForm.code" maxlength="18" placeholder="请输入" show-word-limit />
         </el-form-item>
         <el-form-item label="物料名称" prop="name">
           <el-input v-model="matForm.name" maxlength="30" placeholder="请输入" show-word-limit />
@@ -4975,16 +5052,13 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           </el-select>
         </el-form-item>
         <el-form-item label="管理方式" prop="manageMode">
-          <el-radio-group v-model="matForm.manageMode" :disabled="formMode === 'edit' && matForm.referenced">
-            <el-radio label="条码管理">条码管理</el-radio>
-            <el-radio label="计数管理">计数管理</el-radio>
-          </el-radio-group>
+          <el-select v-model="matForm.manageMode" style="width:100%">
+            <el-option label="条码管理" value="条码管理"></el-option>
+            <el-option label="计数管理" value="计数管理"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item label="启用状态" prop="enableStatus">
-          <el-radio-group v-model="matForm.enableStatus">
-            <el-radio label="启用">启用</el-radio>
-            <el-radio label="禁用">禁用</el-radio>
-          </el-radio-group>
+          <el-switch v-model="matForm.enableStatus" active-value="启用" inactive-value="禁用" active-text="启用" inactive-text="禁用"></el-switch>
         </el-form-item>
         <el-form-item label="备注" class="span-2">
           <el-input v-model="matForm.remark" type="textarea" :rows="2" maxlength="100" show-word-limit placeholder="100字符内" />
@@ -5108,6 +5182,56 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
     <template #footer>
       <el-button @click="cusFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onCusFormSave">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <el-dialog v-model="mucFormVisible" class="demo-dialog--biz" :title="mucFormTitle" width="960px" top="8vh" align-center destroy-on-close append-to-body @closed="resetMucForm">
+    <el-form ref="mucFormRef" :model="mucForm" :rules="mucRules" label-width="128px">
+      <div class="demo-form-grid">
+        <el-form-item label="物料编码" prop="materialId">
+          <el-select v-model="mucForm.materialId" filterable placeholder="请选择物料" style="width:100%" @change="onMucMaterialPick">
+            <el-option v-for="m in SEED_MATERIALS" :key="m.id" :label="m.code" :value="m.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="物料名称">
+          <span class="demo-readonly">{{ mucForm.materialName || '—' }}</span>
+        </el-form-item>
+        <el-form-item label="源单位" prop="sourceUnit">
+          <el-select v-model="mucForm.sourceUnit" filterable placeholder="请选择" style="width:100%">
+            <el-option v-for="u in seedUnitsForSelect" :key="u" :label="u" :value="u" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="目标单位" prop="targetUnit">
+          <el-select v-model="mucForm.targetUnit" filterable placeholder="请选择" style="width:100%">
+            <el-option v-for="u in seedUnitsForSelect" :key="u" :label="u" :value="u" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="换算率" prop="conversionRate">
+          <el-input-number v-model="mucForm.conversionRate" :min="0.0001" :precision="4" :controls="true" placeholder="请输入大于0的数字" style="width:100%" />
+        </el-form-item>
+        <el-form-item label="是否默认" prop="isDefault">
+          <el-select v-model="mucForm.isDefault" placeholder="请选择" style="width:100%">
+            <el-option label="是" value="是" /><el-option label="否" value="否" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="启用状态" prop="enableStatus">
+          <el-radio-group v-model="mucForm.enableStatus">
+            <el-radio label="启用">启用</el-radio>
+            <el-radio label="禁用">禁用</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="备注" class="span-2">
+          <el-input v-model="mucForm.remark" type="textarea" :rows="2" placeholder="选填" />
+        </el-form-item>
+        <template v-if="mucFormMode === 'edit'">
+          <el-form-item label="创建人"><span class="demo-readonly">{{ mucForm.createdBy }}</span></el-form-item>
+          <el-form-item label="创建时间"><span class="demo-readonly">{{ mucForm.createdAt }}</span></el-form-item>
+        </template>
+      </div>
+    </el-form>
+    <template #footer>
+      <el-button @click="mucFormVisible = false">取消</el-button>
+      <el-button type="primary" @click="onMucFormSave">确定</el-button>
     </template>
   </el-dialog>
 
@@ -8790,7 +8914,7 @@ const DEV_NOTES_MAT = [
   '是否启用助计码=「是」时 ERP 助计码必填且唯一；=「否」时物料编码对应 ERP 物料编码分支（Demo 简化校验）。',
   '五项计量单位（基本/库存/生产/采购/销售）均必填；后四项默认=基本单位，变更基本单位时联动仍等于旧基本单位的字段。',
   '编辑态：物料编码只读；referenced=true 时管理方式只读且不可批量删除。',
-  '复制：物料编码、ERP 助记码置空，其余带入，视同新增保存。',
+  '复制：物料编码、ERP 助计码置空，其余带入，视同新增保存。',
   '基础数据类 Tab 不展示数量；任务单据类 Tab 仅统计未完成单据数（本页为物料列表，Tab 无角标）。',
   '分页 layout：prev, pager, next, sizes, jumper, ->, total；可选 20/50/100 条/页；默认每页 20 条；总条数文案「共 N 条记录」。',
   '查询区默认一行，点击「更多」展开其余 9 项筛选；创建时间为闭区间。',
@@ -8868,6 +8992,74 @@ function buildSeedMaterials() {
 }
 
 const SEED_MATERIALS = buildSeedMaterials();
+
+const MUC_COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { type: 'seq', title: '序号', width: 60 },
+  { field: 'materialCode', title: '物料编码', width: 140, fixed: 'left', showOverflow: 'tooltip' },
+  { field: 'materialName', title: '物料名称', width: 160, showOverflow: 'tooltip' },
+  { field: 'sourceUnit', title: '源单位', width: 120 },
+  { field: 'targetUnit', title: '目标单位', width: 120 },
+  { field: 'conversionRate', title: '换算率', width: 100 },
+  { field: 'isDefault', title: '是否默认', width: 100 },
+  { field: 'remark', title: '备注', width: 160, slots: { default: 'dash' }, showOverflow: 'tooltip' },
+  { field: 'enableStatus', title: '启用状态', width: 100, slots: { default: 'enable_status_tag' } },
+  { field: 'createdBy', title: '创建人', width: 100 },
+  { field: 'createdAt', title: '创建时间', width: 170 },
+  { title: '操作', width: 150, fixed: 'right', slots: { default: 'row_actions' } },
+];
+
+const MUC_SEED_TEMPLATES = [
+  ['1', 'kg', 'g', 1000, '否', '', '启用'],
+  ['1', 'kg', 't', 0.001, '否', '', '启用'],
+  ['2', 'L', 'mL', 1000, '是', '', '启用'],
+  ['2', 'L', 'm³', 0.001, '否', '', '启用'],
+  ['7', '瓶', '件', 0.05, '是', '20瓶=1件', '启用'],
+  ['3', '件', 'kg', 12, '否', '', '启用'],
+  ['4', '桶', 'L', 200, '是', '200L/桶', '启用'],
+  ['6', 'kg', 'g', 1000, '是', '', '启用'],
+];
+
+function buildSeedMuc() {
+  const rows = [];
+  const tplLen = MUC_SEED_TEMPLATES.length;
+  for (let i = 0; i < 16; i++) {
+    const t = MUC_SEED_TEMPLATES[i % tplLen];
+    const [matId, srcUnit, tgtUnit, rate, isDefault, remark, enableStatus] = t;
+    const mat = SEED_MATERIALS.find((m) => m.id === matId);
+    const day = String((i % 28) + 1).padStart(2, '0');
+    rows.push({
+      id: `muc-${i + 1}`,
+      materialId: matId,
+      materialCode: mat?.code || '',
+      materialName: mat?.name || '',
+      sourceUnit: srcUnit,
+      targetUnit: tgtUnit,
+      conversionRate: rate,
+      isDefault,
+      remark,
+      enableStatus,
+      createdBy: ['张三', '李四', '王五'][i % 3],
+      createdAt: `2024-06-${day} ${9 + (i % 8)}:${String((i * 11) % 60).padStart(2, '0')}:00`,
+    });
+  }
+  return rows.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+}
+
+const SEED_MUC = buildSeedMuc();
+
+const seedUnitsForSelect = (() => {
+  const set = new Set();
+  SEED_MATERIALS.forEach((m) => {
+    if (m.baseUnit) set.add(m.baseUnit);
+    if (m.stockUnit) set.add(m.stockUnit);
+    if (m.prodUnit) set.add(m.prodUnit);
+    if (m.purchaseUnit) set.add(m.purchaseUnit);
+    if (m.saleUnit) set.add(m.saleUnit);
+  });
+  SEED_UNITS.forEach((u) => set.add(u.name));
+  return [...set].sort();
+})();
 
 const BUYERS = ['张三', '李四', '王五', '赵六'];
 const SUP_DATA_REMARKS = [
@@ -9030,6 +9222,14 @@ function emptyCusForm() {
     id: '', code: '', name: '', shortName: '', customerType: '国内客户',
     address: '', contact: '', phone: '', email: '', salesperson: '', remark: '',
     enableStatus: '启用', createdBy: '当前用户', createdAt: '', inUse: false,
+  };
+}
+
+function emptyMucForm() {
+  return {
+    id: '', materialId: '', materialName: '', sourceUnit: '', targetUnit: '',
+    conversionRate: 1, isDefault: '否', remark: '', enableStatus: '启用',
+    createdBy: '当前用户', createdAt: '',
   };
 }
 
@@ -13363,7 +13563,7 @@ const LOWCODE_MENU_KEYS = ['formdatasource', 'formdesigner'];
 const CAPTURE_DATA_MENU_KEYS = ['capturepoint', 'captureitem', 'captureplan'];
 const LABEL_CONFIG_MENU_KEYS = ['labeldatasource', 'labelconfig', 'printtask'];
 const BASIC_DATA_MENU_KEYS = ['material', 'customer', 'supplier', 'unit', 'matunitconv', 'dict'];
-const DEMO_STUB_MENU_KEYS = ['matunitconv', 'capturepoint', 'captureitem', 'captureplan', 'labeldatasource', 'labelconfig', 'printtask', 'formdatasource', 'appinfoconfig', 'packprocess', 'packcraft', 'valvess', 'valvecylinder', 'annualwarning', 'flowouterpack', 'fixedouterpack'];
+const DEMO_STUB_MENU_KEYS = ['capturepoint', 'captureitem', 'captureplan', 'labeldatasource', 'labelconfig', 'printtask', 'formdatasource', 'appinfoconfig', 'packprocess', 'packcraft', 'valvess', 'valvecylinder', 'annualwarning', 'flowouterpack', 'fixedouterpack'];
 const INSPECT_DATA_MENU_KEYS = ['inspectteam', 'inspectperson', 'inspectsamplepoint', 'inspectmethod', 'inspectitem', 'inspectplan', 'inspectsampleplan', 'inspectunitconv', 'inspectautoinspect'];
 const SPC_DATA_MENU_KEYS = ['spcrule', 'spcinspectauth', 'spcctrlauth', 'spcinspectquery', 'spcctrlquery', 'spcsigma'];
 
@@ -13754,20 +13954,78 @@ const app = createApp({
     }[formMode.value] || '物料'));
 
     const matRules = {
-      code: [{ required: true, message: '请输入物料编码', trigger: 'blur' }],
-      name: [{ required: true, message: '请输入物料名称', trigger: 'blur' }],
-      spec: [{ required: true, message: '请输入物料规格', trigger: 'blur' }],
+      code: [{ required: true, message: '请填写物料编码', trigger: 'blur' }],
+      name: [{ required: true, message: '请填写物料名称', trigger: 'blur' }],
+      spec: [{ required: true, message: '请填写物料规格', trigger: 'blur' }],
       categoryId: [{ required: true, message: '请选择物料种类', trigger: 'change' }],
-      useMnemonic: [{ required: true, message: '请选择是否启用助记码', trigger: 'change' }],
+      useMnemonic: [{ required: true, message: '请选择是否启用助计码', trigger: 'change' }],
       baseUnit: [{ required: true, message: '请选择基本单位', trigger: 'change' }],
       stockUnit: [{ required: true, message: '请选择库存单位', trigger: 'change' }],
       prodUnit: [{ required: true, message: '请选择生产单位', trigger: 'change' }],
       purchaseUnit: [{ required: true, message: '请选择采购单位', trigger: 'change' }],
       saleUnit: [{ required: true, message: '请选择销售单位', trigger: 'change' }],
       manageMode: [{ required: true, message: '请选择管理方式', trigger: 'change' }],
-      enableStatus: [{ required: true, message: '请选择启用状态', trigger: 'change' }],
+      enableStatus: [{ required: true, message: '请设置启用状态', trigger: 'change' }],
     };
 
+    // ===== 物料单位换算 =====
+    const mucFormVisible = ref(false);
+    const mucFormMode = ref('add');
+    const mucFormRef = ref(null);
+    const mucForm = reactive(emptyMucForm());
+    const mucSelectedIds = ref([]);
+    const mucPage = ref(1);
+    const mucPageSize = ref(20);
+    const mucTableData = usePersistedRef('matUnitConversions', SEED_MUC);
+    const mucQuery = reactive({ code: '', name: '', enableStatus: '' });
+    const mucColumns = MUC_COLUMNS;
+
+    const mucFormTitle = computed(() => ({
+      add: '新增换算关系',
+      edit: '编辑换算关系',
+      copy: '复制换算关系',
+    }[mucFormMode.value] || '换算关系'));
+
+    const mucRules = {
+      materialId: [{ required: true, message: '请选择物料', trigger: 'change' }],
+      sourceUnit: [{ required: true, message: '请选择源单位', trigger: 'change' }],
+      targetUnit: [{ required: true, message: '请选择目标单位', trigger: 'change' }],
+      conversionRate: [
+        { required: true, message: '请填写换算率', trigger: 'blur' },
+        {
+          validator: (_r, v, cb) => {
+            if (v === null || v === undefined || v === '' || Number(v) <= 0) {
+              cb(new Error('换算率必须为大于0的数字'));
+            } else cb();
+          },
+          trigger: 'blur',
+        },
+      ],
+      isDefault: [{ required: true, message: '请选择是否默认', trigger: 'change' }],
+      enableStatus: [{ required: true, message: '请设置启用状态', trigger: 'change' }],
+    };
+
+    const mucFiltered = computed(() => {
+      const list = mucTableData.value.filter((r) => {
+        if (mucQuery.code && !r.materialCode.includes(mucQuery.code)) return false;
+        if (mucQuery.name && !r.materialName.includes(mucQuery.name)) return false;
+        if (mucQuery.enableStatus && r.enableStatus !== mucQuery.enableStatus) return false;
+        return true;
+      });
+      return [...list].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+    });
+
+    const mucPagedData = computed(() => {
+      const s = (mucPage.value - 1) * mucPageSize.value;
+      return mucFiltered.value.slice(s, s + mucPageSize.value);
+    });
+
+    const mucPageSelectedCount = computed(() => {
+      const pageIds = new Set(mucPagedData.value.map((r) => r.id));
+      return mucSelectedIds.value.filter((id) => pageIds.has(id)).length;
+    });
+
+    // ===== 供应商 =====
     const supQueryExpanded = ref(false);
     const supFormVisible = ref(false);
     const supFormMode = ref('add');
@@ -15880,7 +16138,7 @@ const app = createApp({
     });
 
     function formatValidPeriod(row) {
-      if (row.validValue === null || row.validValue === undefined || row.validValue === '') return '—';
+      if (row.validValue === null || row.validValue === undefined || row.validValue === '') return '';
       return `${row.validValue}${row.validUnit || '天'}`;
     }
 
@@ -16151,7 +16409,7 @@ const app = createApp({
         tableData.value = tableData.value.filter((r) => !selectedIds.value.includes(r.id));
         selectedIds.value = [];
         page.value = 1;
-        ElMessage.success('删除成功');
+        ElMessage.success('物料已删除');
       }).catch(() => {});
     }
 
@@ -16207,17 +16465,15 @@ const app = createApp({
     }
 
     function validateBusiness() {
+      const dupCode = tableData.value.find((r) => r.code === matForm.code && r.id !== matForm.id);
+      if (dupCode) { ElMessage.warning('物料编码已存在，请重新输入'); return false; }
       if (matForm.useMnemonic === '是') {
         if (!matForm.erpMnemonic?.trim()) {
-          ElMessage.warning('是否启用助记码为「是」时，请填写 ERP 助记码');
+          ElMessage.warning('启用助计码时，请填写ERP助计码');
           return false;
         }
         const dupMn = tableData.value.find((r) => r.erpMnemonic === matForm.erpMnemonic && r.id !== matForm.id);
-        if (dupMn) { ElMessage.warning('ERP 助记码已存在'); return false; }
-      }
-      if (formMode.value !== 'edit') {
-        const dupCode = tableData.value.find((r) => r.code === matForm.code);
-        if (dupCode) { ElMessage.warning('物料编码已存在'); return false; }
+        if (dupMn) { ElMessage.warning('ERP助计码已存在，请重新输入'); return false; }
       }
       return true;
     }
@@ -16244,13 +16500,101 @@ const app = createApp({
         }
         formVisible.value = false;
         page.value = 1;
-        ElMessage.success('保存成功');
+        ElMessage.success(formMode.value === 'edit' ? '物料已保存' : '物料已新增');
       });
     }
 
     function onReset() {
       clearAllDemo();
       location.reload();
+    }
+
+    // ===== 物料单位换算 函数 =====
+    function onMucQuery() { mucPage.value = 1; mucSelectedIds.value = []; }
+    function onMucResetQuery() {
+      Object.assign(mucQuery, { code: '', name: '', enableStatus: '' });
+      mucPage.value = 1;
+      mucSelectedIds.value = [];
+    }
+    function onMucBatchDelete() {
+      if (!mucSelectedIds.value.length) { ElMessage.warning('请至少勾选一条数据'); return; }
+      const inUse = mucSelectedIds.value.some((id) => {
+        const r = mucTableData.value.find((x) => x.id === id);
+        return r && r.isDefault === '是';
+      });
+      if (inUse) { ElMessage.warning('选中的换算关系中包含默认换算关系，不可删除'); return; }
+      ElMessageBox.confirm('确认删除所选换算关系？删除后不可恢复。若数据被其他业务引用，则无法删除。', '删除确认', {
+        confirmButtonText: '确认删除',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }).then(() => {
+        mucTableData.value = mucTableData.value.filter((r) => !mucSelectedIds.value.includes(r.id));
+        mucSelectedIds.value = [];
+        mucPage.value = 1;
+        ElMessage.success('换算关系已删除');
+      }).catch(() => {});
+    }
+    function onMucExport() {
+      const count = mucSelectedIds.value.length || mucFiltered.value.length;
+      if (!count) { ElMessage.warning('暂无数据可导出'); return; }
+      ElMessage.success('导出任务已创建，请稍后在下载中心查看');
+    }
+    function onMucMaterialPick(materialId) {
+      const mat = SEED_MATERIALS.find((m) => m.id === materialId);
+      mucForm.materialName = mat ? mat.name : '';
+    }
+    function fillMucForm(row) {
+      Object.assign(mucForm, emptyMucForm(), JSON.parse(JSON.stringify(row)));
+    }
+    function resetMucForm() {
+      Object.assign(mucForm, emptyMucForm());
+      mucFormRef.value?.clearValidate?.();
+    }
+    function onMucAdd() {
+      mucFormMode.value = 'add';
+      resetMucForm();
+      mucFormVisible.value = true;
+    }
+    function onMucEdit(row) {
+      mucFormMode.value = 'edit';
+      fillMucForm(row);
+      mucFormVisible.value = true;
+    }
+    function onMucCopy(row) {
+      mucFormMode.value = 'copy';
+      fillMucForm(row);
+      mucForm.id = '';
+      mucForm.materialId = '';
+      mucForm.materialName = '';
+      mucFormVisible.value = true;
+    }
+    function onMucFormSave() {
+      mucFormRef.value?.validate?.((ok) => {
+        if (!ok) return;
+        // 源单位与目标单位不能相同
+        if (mucForm.sourceUnit === mucForm.targetUnit) {
+          ElMessage.warning('源单位与目标单位不能相同');
+          return;
+        }
+        // 同物料下源单位+目标单位不能重复
+        const dup = mucTableData.value.find((r) => r.materialId === mucForm.materialId && r.sourceUnit === mucForm.sourceUnit && r.targetUnit === mucForm.targetUnit && r.id !== mucForm.id);
+        if (dup) { ElMessage.warning('该换算关系已存在，请勿重复添加'); return; }
+        const payload = JSON.parse(JSON.stringify(mucForm));
+        if (mucFormMode.value === 'edit') {
+          const idx = mucTableData.value.findIndex((r) => r.id === mucForm.id);
+          if (idx >= 0) mucTableData.value[idx] = payload;
+        } else {
+          payload.id = `muc-${Date.now()}`;
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          payload.createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+          payload.createdBy = '当前用户';
+          mucTableData.value.unshift(payload);
+        }
+        mucFormVisible.value = false;
+        mucPage.value = 1;
+        ElMessage.success(mucFormMode.value === 'edit' ? '换算关系已保存' : '换算关系已新增');
+      });
     }
 
     function onSupQuery() { supPage.value = 1; supSelectedIds.value = []; }
@@ -22690,7 +23034,7 @@ const app = createApp({
     function fdTextStyle(f) { return { fontSize: (f.fontSize || 13) + 'px', color: f.color || '#1A4099', fontWeight: f.bold ? '600' : '400' }; }
 
     return {
-      ElMessage, DEV_NOTES_MAT, SUP_DATA_REMARKS, SUP_FUNC_REMARKS, CUS_DATA_REMARKS, CUS_FUNC_REMARKS,
+      ElMessage, SEED_MATERIALS, DEV_NOTES_MAT, SUP_DATA_REMARKS, SUP_FUNC_REMARKS, CUS_DATA_REMARKS, CUS_FUNC_REMARKS,
       UNT_PRECISION_REMARKS, UNT_DATA_REMARKS, UNT_FUNC_REMARKS,
       DICT_HINT_TEXT, DICT_SIDEBAR_REMARKS, DICT_DATA_REMARKS, DICT_FUNC_REMARKS,
       currentMenu, menuActive, menuOpeneds, breadcrumbRoot, breadcrumbMiddle, breadcrumbSub, breadcrumbGroup, breadcrumbTitle, isDemoStubMenu, onMenuSelect,
@@ -22700,8 +23044,14 @@ const app = createApp({
       formVisible, formMode, formTitle, matFormRef, matForm, matRules,
       selectedIds, page, pageSize, query, filtered, pagedData, pageSelectedCount,
       columns, categories, units, validValueInput,
-      formatValidPeriod, onQuery, onResetQuery, onBatchDelete, onExport,
+      formatValidPeriod, onQuery, onResetQuery, onBatchDelete, onExport, onImport,
       onAdd, onEdit, onCopy, onBaseUnitChange, onFormSave, resetMatForm, onReset,
+      // 物料单位换算
+      mucFormVisible, mucFormMode, mucFormTitle, mucFormRef, mucForm, mucRules,
+      mucSelectedIds, mucPage, mucPageSize, mucQuery, mucFiltered, mucPagedData, mucPageSelectedCount,
+      mucColumns, seedUnitsForSelect,
+      onMucQuery, onMucResetQuery, onMucBatchDelete, onMucExport,
+      onMucAdd, onMucEdit, onMucCopy, onMucFormSave, onMucMaterialPick, resetMucForm,
       supQueryExpanded, supFormVisible, supFormMode, supFormTitle, supFormRef, supForm, supRules,
       supSelectedIds, supPage, supPageSize, supQuery, supFiltered, supPagedData, supPageSelectedCount,
       supColumns, buyers,
