@@ -913,7 +913,8 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <div class="epo-app-phone__nav">
               <span class="epo-app-phone__back" @click="onEpoAppNavBack">{{ epoAppNavBackLabel }}</span>
               <span class="epo-app-phone__title">{{ epoAppNavTitle }}</span>
-              <span class="epo-app-phone__msg" @click="epoAppTab = 'msg'">🔔<sup v-if="epoAppMsgCount" class="app-badge">{{ epoAppMsgCount > 99 ? '99+' : epoAppMsgCount }}</sup></span>
+              <span v-if="epoAppScreen === 'list' && epoAppFlowType !== 'out'" class="epo-app-phone__add" @click="onEpoAppAddOrder">新增</span>
+              <span v-else-if="epoAppScreen !== 'list'" class="epo-app-phone__msg" @click="epoAppTab = 'msg'">🔔<sup v-if="epoAppMsgCount" class="app-badge">{{ epoAppMsgCount > 99 ? '99+' : epoAppMsgCount }}</sup></span>
             </div>
             <div class="epo-app-phone__body">
               <!-- 首页 / 仓储管理子模块 -->
@@ -944,14 +945,27 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   <el-button type="primary" @click="onEpoAppListQuery">查询</el-button>
                 </div>
                 <div v-for="o in epoAppListFiltered" :key="o.id" class="epo-app-card" @click="onEpoAppOpenExecute(o)">
-                  <div class="epo-app-card__head">出厂单号：{{ o.orderNo }}</div>
+                  <div class="epo-app-card__head">
+                    <template v-if="epoAppFlowType === 'in'">入厂单号：{{ o.orderNo }}</template>
+                    <template v-else-if="epoAppFlowType === 'out'">出厂单号：{{ o.orderNo }}</template>
+                    <template v-else-if="epoAppFlowType === 'return'">出厂单号：{{ o.orderNo }}</template>
+                    <template v-else-if="epoAppFlowType === 'pick'">申请单号：{{ o.orderNo }}</template>
+                  </div>
                   <div class="epo-app-card__body">
                     <div class="epo-app-card__status"><span class="epo-app-tag" :class="{ 'epo-app-tag--doing': o.docStatus === '执行中' }">{{ o.docStatus }}</span></div>
                     <span>单据类型：{{ o.docType }}</span>
-                    <span>往来对象类型：{{ o.partnerType }}</span>
-                    <span>往来对象名称：{{ o.partnerName }}</span>
-                    <span>制单人：{{ o.createdBy }}</span>
-                    <span>制单时间：{{ o.createdAt }}</span>
+                    <template v-if="epoAppFlowType === 'in' || epoAppFlowType === 'out'">
+                      <span>往来对象类型：{{ o.partnerType }}</span>
+                      <span>往来对象名称：{{ o.partnerName }}</span>
+                      <span>制单人：{{ o.createdBy }}</span>
+                      <span>制单时间：{{ o.createdAt }}</span>
+                    </template>
+                    <template v-else>
+                      <span v-if="o.planDate">计划日期：{{ o.planDate }}</span>
+                      <span v-if="epoAppFlowType === 'pick'">领至线边仓：{{ o.targetWarehouse || '—' }}</span>
+                      <span>制单人：{{ o.createdBy }}</span>
+                      <span>制单时间：{{ o.createdAt }}</span>
+                    </template>
                     <span style="grid-column:1/-1">备注：{{ o.remark || '—' }}</span>
                   </div>
                 </div>
@@ -959,11 +973,38 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </template>
               <template v-else-if="epoAppScreen === 'execute' && epoAppActiveOrder">
                 <div class="epo-app-section">
-                  <h4>基本信息</h4>
+                  <h4>{{ epoAppFlowType === 'return' ? '基础信息' : '基本信息' }}</h4>
                   <div class="epo-app-form-row"><label>单据类型</label><span>{{ epoAppActiveOrder.docType }}</span></div>
-                  <div class="epo-app-form-row"><label>往来对象</label><span>{{ epoAppActiveOrder.partnerName }}</span></div>
-                  <div class="epo-app-form-row"><label>对象类型</label><span>{{ epoAppActiveOrder.partnerType }}</span></div>
+                  <template v-if="epoAppFlowType === 'in' || epoAppFlowType === 'out'">
+                    <div class="epo-app-form-row"><label>往来对象</label><span>{{ epoAppActiveOrder.partnerName }}</span></div>
+                    <div class="epo-app-form-row"><label>对象类型</label><span>{{ epoAppActiveOrder.partnerType }}</span></div>
+                  </template>
+                  <template v-else-if="epoAppFlowType === 'return'">
+                    <div class="epo-app-form-row"><label>申请单号</label><span>{{ epoAppActiveOrder.orderNo }}</span></div>
+                    <div class="epo-app-form-row"><label>出厂单号</label><span>{{ epoAppActiveOrder.orderNo }}</span></div>
+                    <div class="epo-app-form-row"><label>计划日期</label><span>{{ epoAppActiveOrder.planDate || '—' }}</span></div>
+                    <div class="epo-app-form-row"><label>XX工单号</label><el-select v-model="epoAppReturnWorkOrder" filterable placeholder="模糊下拉" style="flex:1"><el-option v-for="w in EPO_APP_WORK_ORDERS" :key="w" :label="w" :value="w"></el-option></el-select></div>
+                    <div class="epo-app-form-row"><label>生产工艺</label><el-select v-model="epoAppReturnProcess" filterable placeholder="模糊下拉" style="flex:1"><el-option v-for="p in EPO_APP_PROCESS_METHODS" :key="p" :label="p" :value="p"></el-option></el-select></div>
+                    <div class="epo-app-form-row"><label>计划开始时间</label><el-date-picker v-model="epoAppReturnPlanStart" type="datetime" placeholder="选择日期时间" value-format="YYYY-MM-DD HH:mm:ss" style="flex:1"></el-date-picker></div>
+                    <div class="epo-app-form-row"><label>创建人</label><span>当前用户</span></div>
+                    <div class="epo-app-form-row"><label>操作人</label><el-input v-model="epoAppOperator" disabled style="flex:1"></el-input></div>
+                  </template>
+                  <template v-else-if="epoAppFlowType === 'pick'">
+                    <div class="epo-app-form-row"><label>申请单号</label><span>{{ epoAppActiveOrder.orderNo }}</span></div>
+                    <div class="epo-app-form-row"><label>计划日期</label><span>{{ epoAppActiveOrder.planDate || '—' }}</span></div>
+                    <div class="epo-app-form-row"><label>领至线边仓</label><span>{{ epoAppActiveOrder.targetWarehouse || '—' }}</span></div>
+                  </template>
                   <div class="epo-app-form-row"><label>备注</label><span>{{ epoAppActiveOrder.remark || '—' }}</span></div>
+                </div>
+                <!-- 退回-反应装置信息 -->
+                <div v-if="epoAppFlowType === 'return'" class="epo-app-section">
+                  <h4>反应装置信息</h4>
+                  <div class="epo-app-form-row"><label>是否占用设备</label><el-radio-group v-model="epoAppReturnOccupyDevice"><el-radio label="是">是</el-radio><el-radio label="否">否</el-radio></el-radio-group></div>
+                  <div class="epo-app-form-row"><label>辅助信息</label><el-input v-model="epoAppReturnAuxInfo" placeholder="选填" style="flex:1"></el-input></div>
+                  <div class="epo-app-form-row"><label>产线名称</label><el-select v-model="epoAppReturnLine" filterable style="flex:1"><el-option v-for="l in EPO_APP_LINES" :key="l" :label="l" :value="l"></el-option></el-select></div>
+                  <div class="epo-app-form-row"><label>车间名称</label><el-select v-model="epoAppReturnWorkshop" filterable style="flex:1"><el-option v-for="w in EPO_APP_WORKSHOPS" :key="w" :label="w" :value="w"></el-option></el-select></div>
+                  <div class="epo-app-form-row"><label>工单类型</label><el-select v-model="epoAppReturnOrderType" filterable style="flex:1"><el-option v-for="t in EPO_APP_ORDER_TYPES" :key="t" :label="t" :value="t"></el-option></el-select></div>
+                  <div class="epo-app-form-row"><label>备注</label><el-input v-model="epoAppReturnDeviceRemark" placeholder="选填" style="flex:1"></el-input></div>
                 </div>
                 <el-button type="primary" plain style="width:100%;margin-bottom:12px" @click="epoAppShowScan = !epoAppShowScan">添加包材</el-button>
                 <div v-show="epoAppShowScan" class="epo-app-section">
@@ -1030,6 +1071,22 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <div v-if="epoAppScreen === 'process'" class="epo-app-footer">
               <el-button type="primary" style="width:100%" @click="onEpoAppSubmitProcess">提交</el-button>
             </div>
+            <!-- 新增入厂/退回/领用单 Dialog -->
+            <el-dialog v-model="epoAppOrderFormVisible" title="新增单据" :close-on-click-modal="false" width="340px">
+              <el-form label-width="104px" size="small">
+                <el-form-item label="单号"><el-input v-model="epoAppOrderForm.orderNo" placeholder="请输入单号"></el-input></el-form-item>
+                <el-form-item label="单据类型"><el-select v-model="epoAppOrderForm.docType" filterable placeholder="关键字下拉" style="width:100%"><el-option v-for="t in EPO_APP_DICT_TYPES" :key="t" :label="t" :value="t"></el-option></el-select></el-form-item>
+                <el-form-item v-if="epoAppFlowType === 'in'" label="往来对象类型"><el-select v-model="epoAppOrderForm.partnerType" filterable style="width:100%"><el-option label="客户" value="客户"></el-option><el-option label="供应商" value="供应商"></el-option></el-select></el-form-item>
+                <el-form-item v-if="epoAppFlowType === 'in'" label="往来对象名称"><el-select v-model="epoAppOrderForm.partnerName" filterable placeholder="模糊下拉" style="width:100%"><el-option v-for="n in EPO_APP_PARTNER_NAMES" :key="n" :label="n" :value="n"></el-option></el-select></el-form-item>
+                <el-form-item v-if="epoAppFlowType === 'return' || epoAppFlowType === 'pick'" label="计划日期"><el-date-picker v-model="epoAppOrderForm.planDate" type="date" placeholder="选择日期" value-format="YYYY-MM-DD" style="width:100%"></el-date-picker></el-form-item>
+                <el-form-item v-if="epoAppFlowType === 'pick'" label="领至线边仓"><el-select v-model="epoAppOrderForm.targetWarehouse" filterable placeholder="仓库列表" style="width:100%"><el-option v-for="w in EPO_APP_WAREHOUSES" :key="w" :label="w" :value="w"></el-option></el-select></el-form-item>
+                <el-form-item label="备注"><el-input v-model="epoAppOrderForm.remark" placeholder="选填" type="textarea" rows="2"></el-input></el-form-item>
+              </el-form>
+              <template #footer>
+                <el-button @click="epoAppOrderFormVisible = false">取消</el-button>
+                <el-button type="primary" @click="onEpoAppSaveOrder">保存</el-button>
+              </template>
+            </el-dialog>
             <!-- 底栏 Tab -->
             <div class="app-bottom-bar">
               <div class="app-bottom-tab" :class="{ active: epoAppTab === 'home' }" @click="onAppTabSwitch('home')">
@@ -12455,6 +12512,14 @@ const SEED_EPO_RETURN_FLOWS = buildSeedEpoFlows('return');
 const SEED_EPO_PICK_FLOWS = buildSeedEpoFlows('pick');
 const EPO_APP_PROCESS_STEPS = ['外观检查', '阀门检查'];
 const EPO_APP_LOCATIONS = ['WH-A-01', 'WH-A-02', 'WH-B-01'];
+const EPO_APP_DICT_TYPES = ['返回客供', '客户空返', '退货回收', '生产领用', '采购退货', '库存报废'];
+const EPO_APP_PARTNER_NAMES = ['嘉兴化工厂', '上海试剂公司', '杭州医药', '苏州新材料', '南京化工'];
+const EPO_APP_WAREHOUSES = ['1号仓库', '2号仓库', '3号线边仓', '4号原料库'];
+const EPO_APP_WORK_ORDERS = ['WO-2024-001', 'WO-2024-002', 'WO-2024-003', 'WO-2024-088'];
+const EPO_APP_PROCESS_METHODS = ['A工艺路线', 'B工艺路线', 'C工艺路线'];
+const EPO_APP_LINES = ['1号线', '2号线', '3号线'];
+const EPO_APP_WORKSHOPS = ['一车间', '二车间', '三车间'];
+const EPO_APP_ORDER_TYPES = ['生产工单', '维修工单', '返修工单'];
 const EPO_APP_HOME_REMARKS = [
   { name: '模块卡片', desc: '5 个模块卡片网格排列（仓储/生产/钢瓶/物流/条码），不同底色区分；右上角徽标未完成数' },
   { name: '仓储管理', desc: '点击进入仓储管理子模块，按类别展示：空包材（4）采购（6）生产（3）销售（2）其他（2）库内（3）' },
@@ -20638,6 +20703,11 @@ const app = createApp({
     const epoOrderDatas = { in: epoOrderTableData, out: epoOutOrderTableData, return: epoReturnOrderTableData, pick: epoPickOrderTableData };
     const epoCurrentOrders = computed(() => epoOrderDatas[epoAppFlowType.value] || epoOutOrderTableData);
     const epoFlowTableData = usePersistedRef('emptyPackOutFlows', SEED_EMPTY_PACK_OUT_FLOWS);
+    const epoFlowTableDataIn = usePersistedRef('emptyPackInFlows', SEED_EPO_IN_FLOWS);
+    const epoFlowTableDataReturn = usePersistedRef('emptyPackReturnFlows', SEED_EPO_RETURN_FLOWS);
+    const epoFlowTableDataPick = usePersistedRef('emptyPackPickFlows', SEED_EPO_PICK_FLOWS);
+    const epoFlowDatas = { in: epoFlowTableDataIn, out: epoFlowTableData, return: epoFlowTableDataReturn, pick: epoFlowTableDataPick };
+    const epoCurrentFlows = computed(() => epoFlowDatas[epoAppFlowType.value] || epoFlowTableData);
     const epoActiveTab = ref('order');
     const epoFormVisible = ref(false);
     const epoOrderDetailVisible = ref(false);
@@ -20657,7 +20727,7 @@ const app = createApp({
     const epoOrderDetailFlowColumns = EPO_ORDER_DETAIL_FLOW_COLUMNS;
     const epoWorkValveColumns = EPO_WORK_VALVE_COLUMNS;
 
-    const epoOrderFiltered = computed(() => epoOrderTableData.value.filter((r) => {
+    const epoOrderFiltered = computed(() => epoCurrentOrders.value.filter((r) => {
       if (epoOrderQuery.orderNo && !(r.orderNo || '').includes(epoOrderQuery.orderNo.trim())) return false;
       if (epoOrderQuery.docStatus && r.docStatus !== epoOrderQuery.docStatus) return false;
       if (epoOrderQuery.docType && r.docType !== epoOrderQuery.docType) return false;
@@ -20665,7 +20735,7 @@ const app = createApp({
       if (epoOrderQuery.partnerName && !(r.partnerName || '').includes(epoOrderQuery.partnerName.trim())) return false;
       if (epoOrderQuery.createdBy && !(r.createdBy || '').includes(epoOrderQuery.createdBy.trim())) return false;
       return true;
-    }).map((r) => ({ ...r, doneCount: epoCountDone(r.orderNo, epoFlowTableData.value) }))
+    }).map((r) => ({ ...r, doneCount: epoCountDone(r.orderNo, epoCurrentFlows.value) }))
       .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')));
     const epoOrderPagedData = computed(() => {
       const start = (epoOrderPage.value - 1) * epoOrderPageSize.value;
@@ -20673,7 +20743,7 @@ const app = createApp({
     });
     const epoOrderPageSelectedCount = computed(() => epoOrderPagedData.value.filter((r) => epoOrderSelectedIds.value.includes(r.id)).length);
 
-    const epoFlowFiltered = computed(() => epoFlowTableData.value.filter((r) => {
+    const epoFlowFiltered = computed(() => epoCurrentFlows.value.filter((r) => {
       if (epoFlowQuery.orderNo && !(r.orderNo || '').includes(epoFlowQuery.orderNo.trim())) return false;
       if (epoFlowQuery.flowStatus && r.flowStatus !== epoFlowQuery.flowStatus) return false;
       if (epoFlowQuery.barcode && !(r.barcode || '').includes(epoFlowQuery.barcode.trim())) return false;
@@ -20744,7 +20814,7 @@ const app = createApp({
       ElMessage.success('导出任务已创建，请稍后在下载中心查看');
     }
     function onEpoRelQuery() {
-      const selected = epoFlowTableData.value.filter((r) => epoFlowSelectedIds.value.includes(r.id));
+      const selected = epoCurrentFlows.value.filter((r) => epoFlowSelectedIds.value.includes(r.id));
       const orderNos = [...new Set(selected.map((r) => r.orderNo).filter(Boolean))];
       if (!orderNos.length) { ElMessage.warning('请先勾选数据'); return; }
       epoActiveTab.value = 'order';
@@ -20754,10 +20824,10 @@ const app = createApp({
     }
     function onEpoOrderBatchDelete() {
       if (!epoOrderSelectedIds.value.length) { ElMessage.warning('请先勾选数据'); return; }
-      const invalid = epoOrderTableData.value.filter((r) => epoOrderSelectedIds.value.includes(r.id) && !epoOrderCanEdit(r));
+      const invalid = epoCurrentOrders.value.filter((r) => epoOrderSelectedIds.value.includes(r.id) && !epoOrderCanEdit(r));
       if (invalid.length) { ElMessage.warning('仅待执行状态的单据可删除'); return; }
       ElMessageBox.confirm('确认是否删除', '删除确认', { type: 'warning' }).then(() => {
-        epoOrderTableData.value = epoOrderTableData.value.filter((r) => !epoOrderSelectedIds.value.includes(r.id));
+        epoCurrentOrders.value = epoCurrentOrders.value.filter((r) => !epoOrderSelectedIds.value.includes(r.id));
         epoOrderSelectedIds.value = [];
         epoOrderPage.value = 1;
         ElMessage.success('删除成功');
@@ -20765,17 +20835,17 @@ const app = createApp({
     }
     function epoCloseOrders(ids) {
       ids.forEach((id) => {
-        const order = epoOrderTableData.value.find((r) => r.id === id);
+        const order = epoCurrentOrders.value.find((r) => r.id === id);
         if (!order || !epoOrderCanClose(order)) return;
         order.docStatus = '已关闭';
-        epoFlowTableData.value.forEach((f) => {
+        epoCurrentFlows.value.forEach((f) => {
           if (f.orderNo === order.orderNo && f.flowStatus === '执行中') f.flowStatus = '已关闭';
         });
       });
     }
     function onEpoOrderBatchClose() {
       if (!epoOrderSelectedIds.value.length) { ElMessage.warning('需勾选关闭，否则报错'); return; }
-      const invalid = epoOrderTableData.value.filter((r) => epoOrderSelectedIds.value.includes(r.id) && !epoOrderCanClose(r));
+      const invalid = epoCurrentOrders.value.filter((r) => epoOrderSelectedIds.value.includes(r.id) && !epoOrderCanClose(r));
       if (invalid.length) { ElMessage.warning('仅待执行/执行中状态的单据可关闭'); return; }
       ElMessageBox.confirm('确认是否关闭单据', '关闭确认', { type: 'warning' }).then(() => {
         epoCloseOrders(epoOrderSelectedIds.value);
@@ -20804,12 +20874,12 @@ const app = createApp({
       epoForm.partnerName = '';
     }
     function onEpoRefreshOrderNo() {
-      epoForm.orderNo = epoNextOrderNo(epoOrderTableData.value);
+      epoForm.orderNo = epoNextOrderNo(epoCurrentOrders.value);
     }
     function onEpoOrderAdd() {
       epoFormMode.value = 'add';
       resetEpoForm();
-      epoForm.orderNo = epoNextOrderNo(epoOrderTableData.value);
+      epoForm.orderNo = epoNextOrderNo(epoCurrentOrders.value);
       epoFormVisible.value = true;
     }
     function onEpoOrderEdit(row) {
@@ -20824,7 +20894,7 @@ const app = createApp({
         if (!ok) return;
         const orderNo = (epoForm.orderNo || '').trim();
         if (!/^\d{6}$/.test(orderNo)) { ElMessage.warning('出厂单号应为6位数字流水'); return; }
-        const dup = epoOrderTableData.value.find((o) => o.orderNo === orderNo && o.id !== epoForm.id);
+        const dup = epoCurrentOrders.value.find((o) => o.orderNo === orderNo && o.id !== epoForm.id);
         if (dup) { ElMessage.warning('出厂单号已存在'); return; }
         const payload = { ...JSON.parse(JSON.stringify(epoForm)), orderNo, docStatus: epoForm.docStatus || '待执行' };
         if (epoFormMode.value === 'add') {
@@ -20832,14 +20902,14 @@ const app = createApp({
           payload.createdBy = '当前用户';
           payload.createdAt = new Date().toISOString().slice(0, 19).replace('T', ' ');
           payload.doneCount = 0;
-          epoOrderTableData.value.unshift(payload);
+          epoCurrentOrders.value.unshift(payload);
         } else {
-          const idx = epoOrderTableData.value.findIndex((o) => o.id === epoForm.id);
+          const idx = epoCurrentOrders.value.findIndex((o) => o.id === epoForm.id);
           if (idx >= 0) {
-            payload.createdBy = epoOrderTableData.value[idx].createdBy;
-            payload.createdAt = epoOrderTableData.value[idx].createdAt;
-            payload.docStatus = epoOrderTableData.value[idx].docStatus;
-            epoOrderTableData.value[idx] = payload;
+            payload.createdBy = epoCurrentOrders.value[idx].createdBy;
+            payload.createdAt = epoCurrentOrders.value[idx].createdAt;
+            payload.docStatus = epoCurrentOrders.value[idx].docStatus;
+            epoCurrentOrders.value[idx] = payload;
           }
         }
         epoFormVisible.value = false;
@@ -20850,14 +20920,14 @@ const app = createApp({
 
     const epoOrderDetailId = ref('');
     const epoOrderDetailOrder = computed(() => {
-      const order = epoOrderTableData.value.find((o) => o.id === epoOrderDetailId.value);
+      const order = epoCurrentOrders.value.find((o) => o.id === epoOrderDetailId.value);
       if (!order) return null;
-      return { ...order, doneCount: epoCountDone(order.orderNo, epoFlowTableData.value) };
+      return { ...order, doneCount: epoCountDone(order.orderNo, epoCurrentFlows.value) };
     });
     const epoOrderDetailFlows = computed(() => {
       const orderNo = epoOrderDetailOrder.value?.orderNo;
       if (!orderNo) return [];
-      return epoFlowTableData.value.filter((f) => f.orderNo === orderNo);
+      return epoCurrentFlows.value.filter((f) => f.orderNo === orderNo);
     });
     function onEpoOrderDetail(row) {
       epoOrderDetailId.value = row.id;
@@ -20867,7 +20937,7 @@ const app = createApp({
     const epoWorkDetailFlowId = ref('');
     const epoWorkProcessTab = ref('超洁净间洁净度监测');
     const epoWorkProcesses = ['超洁净间洁净度监测', '阀门检查', '外观检查', '出厂确认'];
-    const epoWorkDetailFlow = computed(() => epoFlowTableData.value.find((f) => f.id === epoWorkDetailFlowId.value) || null);
+    const epoWorkDetailFlow = computed(() => epoCurrentFlows.value.find((f) => f.id === epoWorkDetailFlowId.value) || null);
     const epoWorkProcessTitle = computed(() => epoWorkProcessTab.value);
     const epoWorkValveRows = computed(() => [
       { valveCode: 'V-001', valveName: '主阀', operation: '检查', operatedAt: '2024-06-18 11:00:00', operator: '张三' },
@@ -20887,13 +20957,29 @@ const app = createApp({
     const epoAppListQuery = ref('');
     const epoAppShowScan = ref(true);
     const epoAppScanForm = reactive({ location: '', barcode: '', packCode: '', remark: '' });
+    const epoAppOrderFormVisible = ref(false);
+    const epoAppOrderFormMode = ref('add'); // 'add'
+    const epoAppOrderForm = reactive({
+      orderNo: '', docType: '', partnerType: '', partnerName: '',
+      planDate: '', targetWarehouse: '', remark: '',
+    });
     const epoAppProcessForm = reactive({ clean: '不存在异物', remark: '' });
+    // 退回模块专属
+    const epoAppReturnWorkOrder = ref('');
+    const epoAppReturnProcess = ref('');
+    const epoAppReturnPlanStart = ref('');
+    const epoAppReturnOccupyDevice = ref('是');
+    const epoAppReturnAuxInfo = ref('');
+    const epoAppReturnLine = ref('');
+    const epoAppReturnWorkshop = ref('');
+    const epoAppReturnOrderType = ref('');
+    const epoAppReturnDeviceRemark = ref('');
     const epoAppOperator = ref('当前用户（自动代入）');
-    const epoAppActiveOrder = computed(() => epoOrderTableData.value.find((o) => o.id === epoAppActiveOrderId.value) || null);
-    const epoAppActiveFlow = computed(() => epoFlowTableData.value.find((f) => f.id === epoAppActiveFlowId.value) || null);
+    const epoAppActiveOrder = computed(() => epoCurrentOrders.value.find((o) => o.id === epoAppActiveOrderId.value) || null);
+    const epoAppActiveFlow = computed(() => epoCurrentFlows.value.find((f) => f.id === epoAppActiveFlowId.value) || null);
     const epoAppListFiltered = computed(() => {
       const kw = (epoAppListQuery.value || '').trim().toLowerCase();
-      return epoOrderTableData.value.filter((o) => (
+      return epoCurrentOrders.value.filter((o) => (
         (o.docStatus === '待执行' || o.docStatus === '执行中')
         && (!kw || [o.orderNo, o.docType, o.partnerName, o.createdBy, o.remark].join(' ').toLowerCase().includes(kw))
       ));
@@ -20901,17 +20987,19 @@ const app = createApp({
     const epoAppOrderFlows = computed(() => {
       const orderNo = epoAppActiveOrder.value?.orderNo;
       if (!orderNo) return [];
-      return epoFlowTableData.value.filter((f) => f.orderNo === orderNo && f.flowStatus !== '已关闭');
+      return epoCurrentFlows.value.filter((f) => f.orderNo === orderNo && f.flowStatus !== '已关闭');
     });
+    const EPO_FLOW_NAMES = { in: '空包材入厂', out: '空包材出厂', return: '空包材退回', pick: '空包材领用' };
     const epoAppNavBackLabel = computed(() => {
       if (epoAppScreen.value === 'home') return '';
       if (epoAppScreen.value === 'msg' || epoAppScreen.value === 'profile') return '';
       if (epoAppActiveModule.value === 'wms' && epoAppScreen.value === 'home') return '< 首页';
+      if (epoAppScreen.value === 'process') return '执行';
       return '返回';
     });
     const epoAppNavTitle = computed(() => ({
       home: epoAppActiveModule.value === 'wms' ? '仓储管理' : '亚格盛',
-      list: '空包材出厂',
+      list: EPO_FLOW_NAMES[epoAppFlowType.value] || '空包材出厂',
       execute: '执行',
       process: epoAppActiveFlow.value?.currentStep && epoAppActiveFlow.value.currentStep !== '/'
         ? epoAppActiveFlow.value.currentStep
@@ -20935,6 +21023,39 @@ const app = createApp({
       }
     }
     function onEpoAppListQuery() { epoAppListQuery.value = epoAppListKeyword.value; }
+    function onEpoAppAddOrder() {
+      epoAppOrderFormVisible.value = true;
+      epoAppOrderFormMode.value = 'add';
+      Object.assign(epoAppOrderForm, {
+        orderNo: '', docType: '', partnerType: '', partnerName: '',
+        planDate: '', targetWarehouse: '', remark: '',
+      });
+    }
+    function onEpoAppSaveOrder() {
+      const f = epoAppOrderForm;
+      if (!f.orderNo) { ElMessage.warning('请填写单号'); return; }
+      if (epoAppFlowType.value !== 'return' && !f.docType) { ElMessage.warning('请选择单据类型'); return; }
+      if (epoAppFlowType.value === 'return' && !f.docType) { ElMessage.warning('请选择单据类型'); return; }
+      const dup = epoCurrentOrders.value.find((o) => o.orderNo === f.orderNo);
+      if (dup) { ElMessage.warning('单号已存在'); return; }
+      const now = new Date().toISOString().replace('T', ' ').slice(0, 19);
+      epoCurrentOrders.value.unshift({
+        id: `epo-${Date.now()}`,
+        orderNo: f.orderNo,
+        docType: f.docType || '退货回收',
+        partnerType: f.partnerType || '供应商',
+        partnerName: f.partnerName || '',
+        planDate: f.planDate || '',
+        targetWarehouse: f.targetWarehouse || '',
+        remark: f.remark || '',
+        docStatus: '待执行',
+        dataSource: 'APP',
+        createdBy: '当前用户',
+        createdAt: now,
+      });
+      epoAppOrderFormVisible.value = false;
+      ElMessage.success('新增成功，状态：待执行');
+    }
     function onEpoAppOpenExecute(row) {
       epoAppActiveOrderId.value = row.id;
       epoAppScreen.value = 'execute';
@@ -20948,7 +21069,7 @@ const app = createApp({
       if (!epoAppScanForm.barcode || !epoAppScanForm.packCode) { ElMessage.warning('请填写条码号与包材编号'); return; }
       const dup = epoAppOrderFlows.value.some((r) => r.barcode === epoAppScanForm.barcode || r.packCode === epoAppScanForm.packCode);
       if (dup) { ElMessage.warning('条码号、包材编号须唯一'); return; }
-      epoFlowTableData.value.push({
+      epoCurrentFlows.value.push({
         id: `epof-${Date.now()}`,
         orderNo: order.orderNo,
         flowStatus: '执行中',
@@ -21019,7 +21140,9 @@ const app = createApp({
       }
     }
     function onAppWmsAction(catKey, btnKey, btn) {
-      if (btnKey === 'epo-out') {
+      const FLOW_MAP = { 'epo-in': 'in', 'epo-out': 'out', 'epo-return': 'return', 'epo-pick': 'pick' };
+      if (FLOW_MAP[btnKey] !== undefined) {
+        epoAppFlowType.value = FLOW_MAP[btnKey];
         epoAppScreen.value = 'list';
         epoAppActiveOrderId.value = '';
         epoAppListKeyword.value = '';
@@ -23576,14 +23699,20 @@ const app = createApp({
       onEpoOrderAdd, onEpoOrderEdit, onEpoOrderDetail, onEpoFormSave, resetEpoForm, onEpoPartnerTypeChange, onEpoRefreshOrderNo, onEpoFlowWorkDetail,
       onEpoFlowQuery, onEpoFlowResetQuery, onEpoFlowPageSizeChange, onEpoFlowExport, onEpoRelQuery,
       EPO_APP_PROCESS_STEPS, EPO_APP_LOCATIONS, EPO_APP_HOME_REMARKS, EPO_APP_LIST_DATA_REMARKS, EPO_APP_LIST_FUNC_REMARKS,
+      EPO_APP_DICT_TYPES, EPO_APP_PARTNER_NAMES, EPO_APP_WAREHOUSES,
+      EPO_APP_WORK_ORDERS, EPO_APP_PROCESS_METHODS, EPO_APP_LINES, EPO_APP_WORKSHOPS, EPO_APP_ORDER_TYPES,
       APP_HOME_MODULES, APP_WMS_CATEGORIES,
       EPO_APP_EXEC_FIELD_REMARKS, EPO_APP_EXEC_BTN_REMARKS, EPO_APP_PROC_DATA_REMARKS, EPO_APP_PROC_FUNC_REMARKS,
-      epoAppScreen, epoAppTab, epoAppActiveModule, epoAppMsgCount,
+      epoAppScreen, epoAppTab, epoAppActiveModule, epoAppMsgCount, epoAppFlowType,
+      epoAppOrderFormVisible, epoAppOrderFormMode, epoAppOrderForm,
       epoAppListKeyword, epoAppListFiltered, epoAppActiveOrder, epoAppOrderFlows, epoAppActiveFlow,
       onAppTabSwitch, onAppModuleEnter, onAppWmsAction,
       epoAppShowScan, epoAppScanForm, epoAppProcessForm, epoAppOperator,
+      epoAppReturnWorkOrder, epoAppReturnProcess, epoAppReturnPlanStart, epoAppReturnOccupyDevice,
+      epoAppReturnAuxInfo, epoAppReturnLine, epoAppReturnWorkshop, epoAppReturnOrderType, epoAppReturnDeviceRemark,
       epoAppNavBackLabel, epoAppNavTitle, epoAppRemarkTitle, epoAppFlowIsDone,
       onEpoAppListQuery, onEpoAppOpenExecute, onEpoAppAddPack, onEpoAppOpenProcess,       onEpoAppBatchProcess, onEpoAppSubmitProcess, onEpoAppSubmitOrder, onEpoAppNavBack,
+      onEpoAppAddOrder, onEpoAppSaveOrder,
       SO_DEPARTMENTS, SO_ORDER_STATUSES, SO_DATA_REMARKS, SO_FUNC_REMARKS,
       soFormVisible, soDetailVisible,
       soColumns, soLineColumns, soDetailLineColumns, soMatPickColumns, soBottlePickColumns,
