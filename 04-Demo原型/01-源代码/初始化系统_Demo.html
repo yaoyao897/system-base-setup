@@ -100,6 +100,25 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"He
 .epo-app-remarks{flex:1;min-width:300px;max-width:480px}
 .epo-app-remarks h3{margin:0 0 12px;font-size:15px}
 body.demo-remarks-hidden .epo-app-remarks{display:none}
+.epo-app-phone__msg{color:#595959;cursor:pointer;min-width:48px;text-align:right;position:relative;font-size:16px}
+.epo-app-phone__msg sup.app-badge{position:absolute;top:-4px;right:-4px;background:#ff4d4f;color:#fff;font-size:10px;min-width:16px;height:16px;line-height:16px;border-radius:8px;text-align:center;padding:0 4px}
+.app-bottom-bar{display:flex;background:#fff;border-top:1px solid #E8E8E8;flex-shrink:0;height:50px}
+.app-bottom-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:#8c8c8c;position:relative;cursor:pointer}
+.app-bottom-tab.active{color:#1A4099}
+.app-bottom-tab__icon{font-size:20px;line-height:1}
+.app-bottom-tab__label{font-size:10px;margin-top:2px}
+.app-bottom-badge{position:absolute;top:2px;right:calc(50% - 24px);background:#ff4d4f;color:#fff;font-size:10px;min-width:16px;height:16px;line-height:16px;border-radius:8px;text-align:center;padding:0 4px}
+.app-home-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0}
+.app-home-card{position:relative;border-radius:12px;padding:20px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-height:100px;transition:transform .15s}
+.app-home-card:active{transform:scale(.96)}
+.app-home-card__icon{font-size:32px}
+.app-home-card__label{font-size:14px;font-weight:600;color:#262626}
+.app-card-badge{position:absolute;top:8px;right:10px;background:#ff4d4f;color:#fff;font-size:11px;min-width:20px;height:20px;line-height:20px;border-radius:10px;text-align:center;padding:0 5px}
+.app-wms-cat{margin-bottom:16px}
+.app-wms-cat__title{font-size:14px;font-weight:600;color:#262626;margin:0 0 8px;padding-left:4px;border-left:3px solid #1A4099}
+.app-wms-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.app-wms-btn{padding:14px 10px;background:#fff;border-radius:8px;text-align:center;font-size:13px;color:#262626;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;transition:background .15s}
+.app-wms-btn:active{background:#f0f4f8}
 .app-header__icon{width:32px;height:32px;border:1px solid var(--color-border);border-radius:4px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--color-text-normal)}
 .app-header__icon:hover,.app-header__icon.on{border-color:var(--color-btn-link);color:var(--color-btn-link)}
 .app-header__icon.on{background:var(--color-menu-active-bg)}
@@ -812,7 +831,19 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </template>
             <el-menu-item index="empty-pack-out-list">
               <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材入厂</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-in-list">
+              <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">空包材出厂</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-return-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材退回</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-pick-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材领用</span>
             </el-menu-item>
           </el-sub-menu>
         </el-sub-menu>
@@ -834,7 +865,19 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </template>
             <el-menu-item index="empty-pack-out-list">
               <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材入厂</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-in-list">
+              <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">空包材出厂</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-return-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材退回</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-pick-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材领用</span>
             </el-menu-item>
           </el-sub-menu>
         </el-sub-menu>
@@ -870,10 +913,32 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <div class="epo-app-phone__nav">
               <span class="epo-app-phone__back" @click="onEpoAppNavBack">{{ epoAppNavBackLabel }}</span>
               <span class="epo-app-phone__title">{{ epoAppNavTitle }}</span>
-              <span style="min-width:48px"></span>
+              <span class="epo-app-phone__msg" @click="epoAppTab = 'msg'">🔔<sup v-if="epoAppMsgCount" class="app-badge">{{ epoAppMsgCount > 99 ? '99+' : epoAppMsgCount }}</sup></span>
             </div>
             <div class="epo-app-phone__body">
-              <template v-if="epoAppScreen === 'list'">
+              <!-- 首页 / 仓储管理子模块 -->
+              <template v-if="epoAppScreen === 'home' && epoAppActiveModule === 'home'">
+                <div class="app-home-grid">
+                  <div v-for="m in APP_HOME_MODULES" :key="m.key" class="app-home-card" :style="{ background: m.bg }" @click="onAppModuleEnter(m.key)">
+                    <div class="app-home-card__icon">{{ m.icon }}</div>
+                    <div class="app-home-card__label">{{ m.label }}</div>
+                    <span v-if="m.badge" class="app-card-badge">{{ m.badge > 99 ? '99+' : m.badge }}</span>
+                  </div>
+                </div>
+              </template>
+              <!-- 仓储管理子模块 -->
+              <template v-else-if="epoAppScreen === 'home' && epoAppActiveModule === 'wms'">
+                <div v-for="cat in APP_WMS_CATEGORIES" :key="cat.key" class="app-wms-cat">
+                  <h4 class="app-wms-cat__title">{{ cat.label }}</h4>
+                  <div class="app-wms-grid">
+                    <div v-for="btn in cat.buttons" :key="btn.key" class="app-wms-btn" @click="onAppWmsAction(cat.key, btn.key, btn)">
+                      {{ btn.label }}
+                    </div>
+                  </div>
+                </div>
+              </template>
+              <!-- 空包材出厂列表（复用原流程） -->
+              <template v-else-if="epoAppScreen === 'list'">
                 <div class="epo-app-query">
                   <el-input v-model="epoAppListKeyword" clearable placeholder="模糊全局查询"></el-input>
                   <el-button type="primary" @click="onEpoAppListQuery">查询</el-button>
@@ -941,6 +1006,23 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   </el-form>
                 </div>
               </template>
+              <!-- 消息页 -->
+              <template v-else-if="epoAppScreen === 'msg'">
+                <div style="padding:16px;text-align:center;color:#8c8c8c">
+                  <p style="font-size:48px;margin:60px 0 16px">📬</p>
+                  <p>暂无新消息</p>
+                </div>
+              </template>
+              <!-- 我的页 -->
+              <template v-else-if="epoAppScreen === 'profile'">
+                <div style="padding:16px">
+                  <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee">
+                    <div style="width:48px;height:48px;border-radius:50%;background:#1A4099;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">张</div>
+                    <div><div style="font-weight:600">张三</div><div style="font-size:12px;color:#8c8c8c">操作员</div></div>
+                  </div>
+                  <div style="margin-top:12px;font-size:13px;color:#595959;line-height:2">工号：YG001<br>部门：仓储部<br>版本：v2.0.0</div>
+                </div>
+              </template>
             </div>
             <div v-if="epoAppScreen === 'execute'" class="epo-app-footer">
               <el-button type="primary" style="width:100%" @click="onEpoAppSubmitOrder">提交</el-button>
@@ -948,10 +1030,31 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <div v-if="epoAppScreen === 'process'" class="epo-app-footer">
               <el-button type="primary" style="width:100%" @click="onEpoAppSubmitProcess">提交</el-button>
             </div>
+            <!-- 底栏 Tab -->
+            <div class="app-bottom-bar">
+              <div class="app-bottom-tab" :class="{ active: epoAppTab === 'home' }" @click="onAppTabSwitch('home')">
+                <span class="app-bottom-tab__icon">🏠</span>
+                <span class="app-bottom-tab__label">首页</span>
+              </div>
+              <div class="app-bottom-tab" :class="{ active: epoAppTab === 'msg' }" @click="onAppTabSwitch('msg')">
+                <span class="app-bottom-tab__icon">💬</span>
+                <span class="app-bottom-tab__label">消息</span>
+                <sup v-if="epoAppMsgCount" class="app-bottom-badge">{{ epoAppMsgCount > 99 ? '99+' : epoAppMsgCount }}</sup>
+              </div>
+              <div class="app-bottom-tab" :class="{ active: epoAppTab === 'profile' }" @click="onAppTabSwitch('profile')">
+                <span class="app-bottom-tab__icon">👤</span>
+                <span class="app-bottom-tab__label">我的</span>
+              </div>
+            </div>
           </div>
           <aside v-if="showDevNotes" class="epo-app-remarks">
             <h3>原型备注（{{ epoAppRemarkTitle }}）</h3>
-            <template v-if="epoAppScreen === 'list'">
+            <template v-if="epoAppScreen === 'home'">
+              <table class="demo-remarks-table"><thead><tr><th>模块备注</th></tr></thead><tbody>
+                <tr v-for="r in EPO_APP_HOME_REMARKS" :key="r.name"><td><strong>{{ r.name }}</strong>：{{ r.desc }}</td></tr>
+              </tbody></table>
+            </template>
+            <template v-else-if="epoAppScreen === 'list'">
               <table class="demo-remarks-table"><thead><tr><th>状态备注</th></tr></thead><tbody><tr v-for="r in EPO_STATUS_REMARKS" :key="r.no"><td><strong>{{ r.name }}</strong>：{{ r.desc }}</td></tr></tbody></table>
               <table class="demo-remarks-table"><thead><tr><th>数据备注</th></tr></thead><tbody><tr v-for="r in EPO_APP_LIST_DATA_REMARKS" :key="r.name"><td><strong>{{ r.name }}</strong>：{{ r.desc }}</td></tr></tbody></table>
               <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th>功能备注</th></tr></thead><tbody><tr v-for="r in EPO_APP_LIST_FUNC_REMARKS" :key="r.name"><td><strong>{{ r.name }}</strong>：{{ r.desc }}</td></tr></tbody></table>
@@ -5082,6 +5185,56 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
     <template #footer>
       <el-button @click="formVisible = false">取消</el-button>
       <el-button type="primary" @click="onFormSave">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <el-dialog v-model="mucFormVisible" class="demo-dialog--biz" :title="mucFormTitle" width="680px" top="8vh" align-center destroy-on-close append-to-body @closed="resetMucForm">
+    <el-form ref="mucFormRef" :model="mucForm" :rules="mucRules" label-width="128px">
+      <div class="demo-form-grid">
+        <el-form-item label="物料编码" prop="materialCode">
+          <el-select v-model="mucForm.materialCode" filterable placeholder="请选择物料" style="width:100%" @change="onMucMaterialPick">
+            <el-option v-for="m in mucMaterialOpts" :key="m.code" :label="m.code" :value="m.code" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="物料名称">
+          <span class="demo-readonly">{{ mucForm.materialName || '—' }}</span>
+        </el-form-item>
+        <el-form-item label="源单位" prop="sourceUnit">
+          <el-select v-model="mucForm.sourceUnit" filterable placeholder="请选择" style="width:100%">
+            <el-option v-for="u in units" :key="u" :label="u" :value="u" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="目标单位" prop="targetUnit">
+          <el-select v-model="mucForm.targetUnit" filterable placeholder="请选择" style="width:100%">
+            <el-option v-for="u in units" :key="u" :label="u" :value="u" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="换算率" prop="conversionRate">
+          <el-input v-model="mucForm.conversionRate" placeholder="请输入换算率" />
+        </el-form-item>
+        <el-form-item label="是否默认" prop="isDefault">
+          <el-select v-model="mucForm.isDefault" style="width:100%">
+            <el-option label="是" value="是" /><el-option label="否" value="否" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="启用状态" prop="enableStatus">
+          <el-radio-group v-model="mucForm.enableStatus">
+            <el-radio label="启用">启用</el-radio>
+            <el-radio label="禁用">禁用</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="备注" class="span-2">
+          <el-input v-model="mucForm.remark" type="textarea" :rows="2" maxlength="100" show-word-limit placeholder="100字符内" />
+        </el-form-item>
+        <template v-if="mucFormMode === 'edit'">
+          <el-form-item label="创建人"><span class="demo-readonly">{{ mucForm.createdBy }}</span></el-form-item>
+          <el-form-item label="创建时间"><span class="demo-readonly">{{ mucForm.createdAt }}</span></el-form-item>
+        </template>
+      </div>
+    </el-form>
+    <template #footer>
+      <el-button @click="mucFormVisible = false">取消</el-button>
+      <el-button type="primary" @click="onMucFormSave">确定</el-button>
     </template>
   </el-dialog>
 
@@ -12269,8 +12422,85 @@ function buildSeedEmptyPackOutOrders(flows) {
 }
 const SEED_EMPTY_PACK_OUT_FLOWS = buildSeedEmptyPackOutFlows();
 const SEED_EMPTY_PACK_OUT_ORDERS = buildSeedEmptyPackOutOrders(SEED_EMPTY_PACK_OUT_FLOWS);
+
+// Additional seed data for 入厂/退回/领用
+const EPO_FLOW_TYPE_META = {
+  in: { orderPrefix: 'RK', docType: '返回客供', partnerType: '客户', stockAfter: '厂内' },
+  out: { orderPrefix: 'CK', docType: '客户空返', partnerType: '客户', stockAfter: '厂外' },
+  return: { orderPrefix: 'TH', docType: '退货回收', partnerType: '供应商', stockAfter: '已退回' },
+  pick: { orderPrefix: 'LY', docType: '生产领用', partnerType: '线边仓', stockAfter: '已领用' },
+};
+
+function buildSeedEpoOrders(type, flows) {
+  const meta = EPO_FLOW_TYPE_META[type];
+  return [
+    { id: `${type}-1`, orderNo: `${meta.orderPrefix}-2024-001`, docType: meta.docType, partnerType: meta.partnerType, partnerName: '嘉兴化工厂', remark: '', docStatus: '待执行', createdBy: '张三', createdAt: '2024-07-02 09:30:00', dataSource: 'PC' },
+    { id: `${type}-2`, orderNo: `${meta.orderPrefix}-2024-002`, docType: meta.docType, partnerType: meta.partnerType, partnerName: '上海试剂公司', remark: '急单', docStatus: '执行中', createdBy: '李四', createdAt: '2024-07-03 14:15:00', dataSource: 'APP' },
+    { id: `${type}-3`, orderNo: `${meta.orderPrefix}-2024-003`, docType: meta.docType, partnerType: meta.partnerType, partnerName: '杭州医药', remark: '', docStatus: '已完成', createdBy: '王五', createdAt: '2024-07-01 10:00:00', dataSource: 'PC' },
+  ];
+}
+
+function buildSeedEpoFlows(type) {
+  return [
+    { id: `${type}-f1`, orderNo: `${EPO_FLOW_TYPE_META[type].orderPrefix}-2024-001`, barcode: `BC${type}001`, packCode: `PC${type}001`, location: 'WH-A-01', currentStep: '外观检查', flowStatus: '执行中', outerPackCode: '' },
+    { id: `${type}-f2`, orderNo: `${EPO_FLOW_TYPE_META[type].orderPrefix}-2024-002`, barcode: `BC${type}002`, packCode: `PC${type}002`, location: 'WH-A-02', currentStep: '/', flowStatus: '已完成', outerPackCode: 'WB001' },
+  ];
+}
+
+const SEED_EPO_IN_ORDERS = buildSeedEpoOrders('in');
+const SEED_EPO_RETURN_ORDERS = buildSeedEpoOrders('return');
+const SEED_EPO_PICK_ORDERS = buildSeedEpoOrders('pick');
+const SEED_EPO_IN_FLOWS = buildSeedEpoFlows('in');
+const SEED_EPO_RETURN_FLOWS = buildSeedEpoFlows('return');
+const SEED_EPO_PICK_FLOWS = buildSeedEpoFlows('pick');
 const EPO_APP_PROCESS_STEPS = ['外观检查', '阀门检查'];
 const EPO_APP_LOCATIONS = ['WH-A-01', 'WH-A-02', 'WH-B-01'];
+const EPO_APP_HOME_REMARKS = [
+  { name: '模块卡片', desc: '5 个模块卡片网格排列（仓储/生产/钢瓶/物流/条码），不同底色区分；右上角徽标未完成数' },
+  { name: '仓储管理', desc: '点击进入仓储管理子模块，按类别展示：空包材（4）采购（6）生产（3）销售（2）其他（2）库内（3）' },
+  { name: '通知单列表', desc: '每个业务按钮进入统一通知单列表页，通过管理方式参数筛选举例' },
+];
+const APP_HOME_MODULES = [
+  { key: 'wms', label: '仓储管理', icon: '📦', bg: 'linear-gradient(135deg, #E8F0FE 0%, #D2E3FC 100%)', badge: 28 },
+  { key: 'prod', label: '生产管理', icon: '🏭', bg: 'linear-gradient(135deg, #FCE8E6 0%, #F9D7D4 100%)', badge: 12 },
+  { key: 'cylinder', label: '钢瓶管理', icon: '🛢️', bg: 'linear-gradient(135deg, #E6F4EA 0%, #CEECD6 100%)', badge: 0 },
+  { key: 'logistics', label: '物流管理', icon: '🚚', bg: 'linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%)', badge: 0 },
+  { key: 'barcode', label: '条码管理', icon: '📱', bg: 'linear-gradient(135deg, #F3E8FD 0%, #E4D5F9 100%)', badge: 0 },
+];
+const APP_WMS_CATEGORIES = [
+  { key: 'epo', label: '空包材', buttons: [
+    { key: 'epo-in', label: '空包材入厂' },
+    { key: 'epo-out', label: '空包材出厂' },
+    { key: 'epo-pick', label: '空包材领用' },
+    { key: 'epo-return', label: '空包材退回' },
+  ]},
+  { key: 'purchase', label: '采购', buttons: [
+    { key: 'pi-serial', label: '采购入库（流水码）' },
+    { key: 'pi-tank', label: '采购入库（罐区）' },
+    { key: 'pi-pack', label: '采购入库（包材）' },
+    { key: 'pi-count', label: '采购入库（计数）' },
+    { key: 'pr-serial', label: '采购退料（流水码/包材）' },
+    { key: 'pr-count', label: '采购退料（计数）' },
+  ]},
+  { key: 'production', label: '生产', buttons: [
+    { key: 'pmi-pick', label: '生产入库' },
+    { key: 'pmo-return', label: '生产退料' },
+    { key: 'pmo-pick', label: '生产领料' },
+  ]},
+  { key: 'sales', label: '销售', buttons: [
+    { key: 'so-deliver', label: '销售发货' },
+    { key: 'so-return', label: '销售退货' },
+  ]},
+  { key: 'other', label: '其他', buttons: [
+    { key: 'oi', label: '其他入库' },
+    { key: 'oo', label: '其他出库' },
+  ]},
+  { key: 'internal', label: '库内', buttons: [
+    { key: 'transfer-seq', label: '物料转序' },
+    { key: 'transfer-move', label: '货物移库' },
+    { key: 'inventory', label: '库存盘点' },
+  ]},
+];
 const EPO_APP_LIST_DATA_REMARKS = [{ name: '数据源', desc: '显示状态为[待执行、执行中]的单据，其余隐藏' }];
 const EPO_APP_LIST_FUNC_REMARKS = [{ name: '查询条件', desc: '支持全局关键字查询' }];
 const EPO_APP_EXEC_FIELD_REMARKS = [
@@ -13693,7 +13923,11 @@ const app = createApp({
     const queryExpanded = ref(false);
     const showDevNotes = ref(loadDemo('ui:showDevNotes', false));
     const demoUiMode = ref(loadDemo('ui:demoUiMode', 'pc') === 'app' ? 'app' : 'pc');
-    const epoAppScreen = ref('list');
+    const epoAppScreen = ref('home');
+    const epoAppTab = ref('home');
+    const epoAppActiveModule = ref('home');
+    const epoAppMsgCount = ref(3);
+    const epoAppFlowType = ref('out'); // 'in'|'out'|'return'|'pick'
     watch(showDevNotes, (v) => {
       saveDemo('ui:showDevNotes', v);
       document.body.classList.toggle('demo-remarks-hidden', !v);
@@ -13921,6 +14155,50 @@ const app = createApp({
       purchaseUnit: [{ required: true, message: '请选择采购单位', trigger: 'change' }],
       saleUnit: [{ required: true, message: '请选择销售单位', trigger: 'change' }],
       manageMode: [{ required: true, message: '请选择管理方式', trigger: 'change' }],
+      enableStatus: [{ required: true, message: '请设置启用状态', trigger: 'change' }],
+    };
+
+    // === 物料单位换算 ===
+    const mucActiveTab = ref('all');
+    const mucQueryExpanded = ref(false);
+    const mucFormVisible = ref(false);
+    const mucFormMode = ref('add');
+    const mucFormRef = ref(null);
+    const mucForm = reactive(emptyMucForm());
+    const mucSelectedIds = ref([]);
+    const mucPage = ref(1);
+    const mucPageSize = ref(20);
+    const mucTableData = usePersistedRef('matunitconv', SEED_MUC);
+    const mucQuery = reactive({
+      materialCode: '', materialName: '', enableStatus: '',
+    });
+    const mucColumns = MUC_COLUMNS;
+    const mucMaterialOpts = computed(() => {
+      const mats = loadDemo('materials', SEED_MATERIALS);
+      return mats.filter(m => m.enableStatus === '启用').map(m => ({ code: m.code, name: m.name }));
+    });
+
+    const mucFormTitle = computed(() => ({
+      add: '新增换算关系',
+      edit: '编辑换算关系',
+      copy: '复制换算关系',
+    }[mucFormMode.value] || '换算关系'));
+
+    const mucRules = {
+      materialCode: [{ required: true, message: '请选择物料', trigger: 'change' }],
+      sourceUnit: [{ required: true, message: '请选择源单位', trigger: 'change' }],
+      targetUnit: [{ required: true, message: '请选择目标单位', trigger: 'change' }],
+      conversionRate: [
+        { required: true, message: '请填写换算率', trigger: 'blur' },
+        {
+          validator: (_r, v, cb) => {
+            if (v === '' || v === null || v === undefined || isNaN(Number(v)) || Number(v) <= 0) {
+              cb(new Error('换算率必须为大于0的数字'));
+            } else cb();
+          },
+          trigger: 'blur',
+        },
+      ],
       enableStatus: [{ required: true, message: '请设置启用状态', trigger: 'change' }],
     };
 
@@ -16035,6 +16313,27 @@ const app = createApp({
       return selectedIds.value.filter((id) => pageIds.has(id)).length;
     });
 
+    // === 物料单位换算 computed ===
+    const mucFiltered = computed(() => {
+      const list = mucTableData.value.filter((r) => {
+        if (mucQuery.materialCode && !r.materialCode.includes(mucQuery.materialCode)) return false;
+        if (mucQuery.materialName && !r.materialName.includes(mucQuery.materialName)) return false;
+        if (mucQuery.enableStatus && r.enableStatus !== mucQuery.enableStatus) return false;
+        return true;
+      });
+      return [...list].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+    });
+
+    const mucPagedData = computed(() => {
+      const s = (mucPage.value - 1) * mucPageSize.value;
+      return mucFiltered.value.slice(s, s + mucPageSize.value);
+    });
+
+    const mucPageSelectedCount = computed(() => {
+      const pageIds = new Set(mucPagedData.value.map((r) => r.id));
+      return mucSelectedIds.value.filter((id) => pageIds.has(id)).length;
+    });
+
     function formatValidPeriod(row) {
       if (row.validValue === null || row.validValue === undefined || row.validValue === '') return '';
       return `${row.validValue}${row.validUnit || '天'}`;
@@ -16073,7 +16372,9 @@ const app = createApp({
       saveDemo('ui:demoUiMode', mode);
       if (mode === 'app') {
         currentMenu.value = 'emptypackout';
-        epoAppScreen.value = 'list';
+        epoAppScreen.value = 'home';
+        epoAppActiveModule.value = 'home';
+        epoAppTab.value = 'home';
         epoAppActiveOrderId.value = '';
         epoAppActiveFlowId.value = '';
       }
@@ -16114,12 +16415,20 @@ const app = createApp({
       else if (index === 'purchase-order-list') currentMenu.value = 'purchaseorder';
       else if (index === 'sales-order-list') currentMenu.value = 'salesorder';
       else if (index === 'empty-pack-out-list') {
-        currentMenu.value = 'emptypackout';
-        if (demoUiMode.value === 'app') {
-          epoAppScreen.value = 'list';
-          epoAppActiveOrderId.value = '';
-          epoAppActiveFlowId.value = '';
-        }
+        currentMenu.value = 'emptypackout'; epoAppFlowType.value = 'in';
+        if (demoUiMode.value === 'app') { epoAppScreen.value = 'list'; epoAppActiveOrderId.value = ''; epoAppActiveFlowId.value = ''; }
+      }
+      else if (index === 'empty-pack-in-list') {
+        currentMenu.value = 'emptypackout'; epoAppFlowType.value = 'out';
+        if (demoUiMode.value === 'app') { epoAppScreen.value = 'list'; epoAppActiveOrderId.value = ''; epoAppActiveFlowId.value = ''; }
+      }
+      else if (index === 'empty-pack-return-list') {
+        currentMenu.value = 'emptypackout'; epoAppFlowType.value = 'return';
+        if (demoUiMode.value === 'app') { epoAppScreen.value = 'list'; epoAppActiveOrderId.value = ''; epoAppActiveFlowId.value = ''; }
+      }
+      else if (index === 'empty-pack-pick-list') {
+        currentMenu.value = 'emptypackout'; epoAppFlowType.value = 'pick';
+        if (demoUiMode.value === 'app') { epoAppScreen.value = 'list'; epoAppActiveOrderId.value = ''; epoAppActiveFlowId.value = ''; }
       }
       else if (index === 'form-designer') currentMenu.value = 'formdesigner';
       else if (index === 'inspect-team-list') currentMenu.value = 'inspectteam';
@@ -16400,6 +16709,109 @@ const app = createApp({
         page.value = 1;
         ElMessage.success(formMode.value === 'edit' ? '物料已保存' : '物料已新增');
       });
+    }
+
+    // === 物料单位换算 methods ===
+    function onMucMaterialPick(val) {
+      const mat = mucMaterialOpts.value.find((m) => m.code === val);
+      mucForm.materialName = mat ? mat.name : '';
+    }
+
+    function fillMucForm(row) {
+      Object.assign(mucForm, emptyMucForm(), JSON.parse(JSON.stringify(row)));
+    }
+
+    function resetMucForm() {
+      Object.assign(mucForm, emptyMucForm());
+      mucFormRef.value?.clearValidate?.();
+    }
+
+    function onMucAdd() {
+      mucFormMode.value = 'add';
+      resetMucForm();
+      mucFormVisible.value = true;
+    }
+
+    function onMucEdit(row) {
+      mucFormMode.value = 'edit';
+      fillMucForm(row);
+      mucFormVisible.value = true;
+    }
+
+    function onMucCopy(row) {
+      mucFormMode.value = 'copy';
+      fillMucForm(row);
+      mucForm.id = '';
+      mucForm.materialCode = '';
+      mucForm.materialName = '';
+      mucFormVisible.value = true;
+    }
+
+    function validateMucBusiness() {
+      if (mucForm.sourceUnit === mucForm.targetUnit) {
+        ElMessage.warning('源单位与目标单位不能相同');
+        return false;
+      }
+      const dup = mucTableData.value.find((r) =>
+        r.materialCode === mucForm.materialCode &&
+        r.sourceUnit === mucForm.sourceUnit &&
+        r.targetUnit === mucForm.targetUnit &&
+        r.id !== mucForm.id
+      );
+      if (dup) {
+        ElMessage.warning('该换算关系已存在，请勿重复添加');
+        return false;
+      }
+      return true;
+    }
+
+    function onMucFormSave() {
+      mucFormRef.value?.validate?.((ok) => {
+        if (!ok) return;
+        if (!validateMucBusiness()) return;
+        const payload = { ...JSON.parse(JSON.stringify(mucForm)) };
+        if (mucFormMode.value === 'edit') {
+          const idx = mucTableData.value.findIndex((r) => r.id === mucForm.id);
+          if (idx >= 0) mucTableData.value[idx] = payload;
+        } else {
+          payload.id = String(Date.now());
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          payload.createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+          payload.createdBy = '当前用户';
+          mucTableData.value.unshift(payload);
+        }
+        mucFormVisible.value = false;
+        mucPage.value = 1;
+        ElMessage.success(mucFormMode.value === 'edit' ? '换算关系已保存' : '换算关系已新增');
+      });
+    }
+
+    function onMucBatchDelete() {
+      if (!mucSelectedIds.value.length) { ElMessage.warning('请先勾选数据'); return; }
+      const refs = mucTableData.value.filter((r) => mucSelectedIds.value.includes(r.id) && r.referenced);
+      if (refs.length) { ElMessage.warning('该换算关系已被引用，无法删除'); return; }
+      ElMessageBox.confirm('确认删除所选换算关系？删除后不可恢复。若数据被其他业务引用，则无法删除。', '删除确认', {
+        confirmButtonText: '确认删除', cancelButtonText: '取消', type: 'warning',
+      }).then(() => {
+        mucTableData.value = mucTableData.value.filter((r) => !mucSelectedIds.value.includes(r.id));
+        mucSelectedIds.value = [];
+        mucPage.value = 1;
+        ElMessage.success('换算关系已删除');
+      }).catch(() => {});
+    }
+
+    function onMucExport() {
+      const count = mucSelectedIds.value.length || mucFiltered.value.length;
+      if (!count) { ElMessage.warning('暂无数据可导出'); return; }
+      ElMessage.success('导出成功');
+    }
+
+    function onMucQuery() { mucPage.value = 1; mucSelectedIds.value = []; }
+    function onMucResetQuery() {
+      Object.assign(mucQuery, { materialCode: '', materialName: '', enableStatus: '' });
+      mucPage.value = 1;
+      mucSelectedIds.value = [];
     }
 
     function onReset() {
@@ -20219,7 +20631,12 @@ const app = createApp({
     }
 
     // —— 空包材出厂 ——
-    const epoOrderTableData = usePersistedRef('emptyPackOutOrders', SEED_EMPTY_PACK_OUT_ORDERS);
+    const epoOrderTableData = usePersistedRef('emptyPackInOrders', SEED_EPO_IN_ORDERS);
+    const epoOutOrderTableData = usePersistedRef('emptyPackOutOrders', SEED_EMPTY_PACK_OUT_ORDERS);
+    const epoReturnOrderTableData = usePersistedRef('emptyPackReturnOrders', SEED_EPO_RETURN_ORDERS);
+    const epoPickOrderTableData = usePersistedRef('emptyPackPickOrders', SEED_EPO_PICK_ORDERS);
+    const epoOrderDatas = { in: epoOrderTableData, out: epoOutOrderTableData, return: epoReturnOrderTableData, pick: epoPickOrderTableData };
+    const epoCurrentOrders = computed(() => epoOrderDatas[epoAppFlowType.value] || epoOutOrderTableData);
     const epoFlowTableData = usePersistedRef('emptyPackOutFlows', SEED_EMPTY_PACK_OUT_FLOWS);
     const epoActiveTab = ref('order');
     const epoFormVisible = ref(false);
@@ -20486,15 +20903,23 @@ const app = createApp({
       if (!orderNo) return [];
       return epoFlowTableData.value.filter((f) => f.orderNo === orderNo && f.flowStatus !== '已关闭');
     });
-    const epoAppNavBackLabel = computed(() => (epoAppScreen.value === 'list' ? '' : '返回'));
+    const epoAppNavBackLabel = computed(() => {
+      if (epoAppScreen.value === 'home') return '';
+      if (epoAppScreen.value === 'msg' || epoAppScreen.value === 'profile') return '';
+      if (epoAppActiveModule.value === 'wms' && epoAppScreen.value === 'home') return '< 首页';
+      return '返回';
+    });
     const epoAppNavTitle = computed(() => ({
+      home: epoAppActiveModule.value === 'wms' ? '仓储管理' : '亚格盛',
       list: '空包材出厂',
       execute: '执行',
       process: epoAppActiveFlow.value?.currentStep && epoAppActiveFlow.value.currentStep !== '/'
         ? epoAppActiveFlow.value.currentStep
         : EPO_APP_PROCESS_STEPS[0],
-    }[epoAppScreen.value] || '空包材出厂'));
-    const epoAppRemarkTitle = computed(() => ({ list: '列表页', execute: '执行页', process: '工序页' }[epoAppScreen.value] || '列表页'));
+      msg: '消息',
+      profile: '我的',
+    }[epoAppScreen.value] || '亚格盛'));
+    const epoAppRemarkTitle = computed(() => ({ home: '首页', list: '列表页', execute: '执行页', process: '工序页' }[epoAppScreen.value] || '首页'));
     function epoAppFlowIsDone(flow) {
       return flow && (flow.currentStep === '/' || flow.flowStatus === '已完成');
     }
@@ -20574,6 +20999,35 @@ const app = createApp({
       epoAppActiveOrderId.value = '';
       ElMessage.success('提交成功：出厂单已完成，流水已完成');
     }
+    function onAppTabSwitch(tab) {
+      epoAppTab.value = tab;
+      if (tab === 'home') {
+        epoAppScreen.value = 'home';
+        epoAppActiveModule.value = 'home';
+      } else if (tab === 'msg') {
+        epoAppScreen.value = 'msg';
+      } else if (tab === 'profile') {
+        epoAppScreen.value = 'profile';
+      }
+    }
+    function onAppModuleEnter(key) {
+      if (key === 'wms') {
+        epoAppActiveModule.value = 'wms';
+        epoAppTab.value = 'home';
+      } else {
+        ElMessage.info(`${APP_HOME_MODULES.find(m => m.key === key)?.label || key}（待接入）`);
+      }
+    }
+    function onAppWmsAction(catKey, btnKey, btn) {
+      if (btnKey === 'epo-out') {
+        epoAppScreen.value = 'list';
+        epoAppActiveOrderId.value = '';
+        epoAppListKeyword.value = '';
+        epoAppTab.value = '';
+      } else {
+        ElMessage.info(`${btn.label}（通知单列表页待接入）`);
+      }
+    }
     function onEpoAppNavBack() {
       if (epoAppScreen.value === 'process') {
         ElMessage.info('已保存');
@@ -20584,7 +21038,22 @@ const app = createApp({
         ElMessage.info('已保存');
         epoAppScreen.value = 'list';
         epoAppActiveOrderId.value = '';
+        return;
       }
+      if (epoAppScreen.value === 'list') {
+        epoAppScreen.value = 'home';
+        epoAppActiveModule.value = 'wms';
+        epoAppTab.value = 'home';
+        return;
+      }
+      if (epoAppScreen.value === 'home' && epoAppActiveModule.value === 'wms') {
+        epoAppActiveModule.value = 'home';
+        epoAppTab.value = 'home';
+        return;
+      }
+      epoAppScreen.value = 'home';
+      epoAppActiveModule.value = 'home';
+      epoAppTab.value = 'home';
     }
 
     // —— 销售订单 ——
@@ -22856,6 +23325,12 @@ const app = createApp({
       columns, categories, units, validValueInput,
       formatValidPeriod, onQuery, onResetQuery, onBatchDelete, onExport, onImport,
       onAdd, onEdit, onCopy, onBaseUnitChange, onFormSave, resetMatForm, onReset,
+      DEV_NOTES_MUC, mucActiveTab,
+      mucFormVisible, mucFormMode, mucFormTitle, mucFormRef, mucForm, mucRules,
+      mucSelectedIds, mucPage, mucPageSize, mucQuery, mucFiltered, mucPagedData, mucPageSelectedCount,
+      mucColumns, mucMaterialOpts,
+      onMucMaterialPick, onMucAdd, onMucEdit, onMucCopy, onMucFormSave, resetMucForm,
+      onMucQuery, onMucResetQuery, onMucBatchDelete, onMucExport,
       supQueryExpanded, supFormVisible, supFormMode, supFormTitle, supFormRef, supForm, supRules,
       supSelectedIds, supPage, supPageSize, supQuery, supFiltered, supPagedData, supPageSelectedCount,
       supColumns, buyers,
@@ -23100,9 +23575,12 @@ const app = createApp({
       onEpoTabChange, onEpoOrderQuery, onEpoOrderResetQuery, onEpoOrderPageSizeChange, onEpoOrderExport, onEpoOrderBatchDelete, onEpoOrderBatchClose,
       onEpoOrderAdd, onEpoOrderEdit, onEpoOrderDetail, onEpoFormSave, resetEpoForm, onEpoPartnerTypeChange, onEpoRefreshOrderNo, onEpoFlowWorkDetail,
       onEpoFlowQuery, onEpoFlowResetQuery, onEpoFlowPageSizeChange, onEpoFlowExport, onEpoRelQuery,
-      EPO_APP_PROCESS_STEPS, EPO_APP_LOCATIONS, EPO_APP_LIST_DATA_REMARKS, EPO_APP_LIST_FUNC_REMARKS,
+      EPO_APP_PROCESS_STEPS, EPO_APP_LOCATIONS, EPO_APP_HOME_REMARKS, EPO_APP_LIST_DATA_REMARKS, EPO_APP_LIST_FUNC_REMARKS,
+      APP_HOME_MODULES, APP_WMS_CATEGORIES,
       EPO_APP_EXEC_FIELD_REMARKS, EPO_APP_EXEC_BTN_REMARKS, EPO_APP_PROC_DATA_REMARKS, EPO_APP_PROC_FUNC_REMARKS,
-      epoAppScreen, epoAppListKeyword, epoAppListFiltered, epoAppActiveOrder, epoAppOrderFlows, epoAppActiveFlow,
+      epoAppScreen, epoAppTab, epoAppActiveModule, epoAppMsgCount,
+      epoAppListKeyword, epoAppListFiltered, epoAppActiveOrder, epoAppOrderFlows, epoAppActiveFlow,
+      onAppTabSwitch, onAppModuleEnter, onAppWmsAction,
       epoAppShowScan, epoAppScanForm, epoAppProcessForm, epoAppOperator,
       epoAppNavBackLabel, epoAppNavTitle, epoAppRemarkTitle, epoAppFlowIsDone,
       onEpoAppListQuery, onEpoAppOpenExecute, onEpoAppAddPack, onEpoAppOpenProcess,       onEpoAppBatchProcess, onEpoAppSubmitProcess, onEpoAppSubmitOrder, onEpoAppNavBack,
