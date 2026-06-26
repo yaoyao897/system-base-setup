@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "playwright": "^1.49.0"
+  },
+  "name": "scripts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "spc-demo-return.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

@@ -1,0 +1,316 @@
+        <!-- SPC资料 · 规则设置 -->
+        <div class="page-panel" v-else-if="currentMenu === 'spcrule'">
+          <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="规则设置" /></el-tabs></div>
+          <section class="list-area list-area--with-bottom">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info"><span class="list-toolbar__title">规则设置</span></div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid :data="spcrTableData" :columns="spcrColumns">
+                <template #row_actions="{ row }">
+                  <div class="row-op"><el-button link type="primary" @click="onSpcrEdit(row)">编辑</el-button></div>
+                </template>
+              </demo-vxe-grid>
+            </div>
+            <div class="demo-bottom-notes">
+              <h4>数据备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in SPCR_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>功能备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in SPCR_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- SPC资料 · 检验-判异授权 -->
+        <div class="page-panel" v-else-if="currentMenu === 'spcinspectauth'">
+          <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="检验-判异授权" /></el-tabs></div>
+          <section class="query-area">
+            <div class="query-area__row">
+              <div class="query-area__fields">
+                <el-form :inline="true" class="query-form" @keyup.enter="onSpciaQuery">
+                  <el-form-item label="授权编码"><el-input v-model="spciaQuery.code" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="授权名称"><el-input v-model="spciaQuery.name" clearable placeholder="请输入" /></el-form-item>
+                  <template v-if="spciaQueryExpanded">
+                    <el-form-item label="授权规则"><el-input v-model="spciaQuery.rules" clearable placeholder="请输入" /></el-form-item>
+                    <el-form-item label="授权检验方案"><el-input v-model="spciaQuery.plans" clearable placeholder="请输入" /></el-form-item>
+                    <el-form-item label="启用状态">
+                      <el-select v-model="spciaQuery.enableStatus" clearable placeholder="全部" style="width:180px">
+                        <el-option label="全部" value="" /><el-option label="启用" value="启用" /><el-option label="禁用" value="禁用" />
+                      </el-select>
+                    </el-form-item>
+                    <el-form-item label="创建人"><el-input v-model="spciaQuery.createdBy" clearable placeholder="请输入" /></el-form-item>
+                  </template>
+                </el-form>
+              </div>
+              <div class="query-area__actions">
+                <el-button type="primary" @click="onSpciaQuery">查询</el-button>
+                <el-button @click="onSpciaResetQuery">重置</el-button>
+                <el-button link type="primary" @click="spciaQueryExpanded = !spciaQueryExpanded">{{ spciaQueryExpanded ? '收起' : '更多' }}</el-button>
+              </div>
+            </div>
+          </section>
+          <section class="list-area list-area--with-bottom">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info">
+                <span class="list-toolbar__title">检验-判异授权</span>
+                <span class="list-toolbar__sel">已选: {{ spciaSelectedIds.length }} (当页已选: {{ spciaPageSelectedCount }})</span>
+              </div>
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onSpciaAdd">新增</el-button>
+                <el-button @click="onSpciaExport">导出数据</el-button>
+                <el-button type="danger" @click="onSpciaBatchDelete">批量删除</el-button>
+                <div class="list-toolbar__icons">
+                  <el-tooltip content="刷新"><button type="button" class="icon-btn" @click="onSpciaQuery">⟳</button></el-tooltip>
+                  <el-tooltip content="列设置"><button type="button" class="icon-btn" @click="ElMessage.info('列设置（基线能力）')">☰</button></el-tooltip>
+                </div>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid :data="spciaPagedData" :columns="spciaColumns" :selected-ids="spciaSelectedIds" @update:selected-ids="spciaSelectedIds = $event">
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #enable_status_tag="{ row }"><span class="tag" :class="row.enableStatus === '启用' ? 'tag-g' : 'tag-gr'">{{ row.enableStatus }}</span></template>
+                <template #row_actions="{ row }"><div class="row-op"><el-button link type="primary" @click="onSpciaEdit(row)">编辑</el-button></div></template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination v-model:current-page="spciaPage" v-model:page-size="spciaPageSize" :total="spciaFiltered.length" :page-sizes="[20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+            <div class="demo-bottom-notes">
+              <h4>数据备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead><tbody><tr v-for="r in SPCIA_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>功能备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead><tbody><tr v-for="r in SPCIA_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <!-- SPC资料 · 中控-判异授权 -->
+        <div class="page-panel" v-else-if="currentMenu === 'spcctrlauth'">
+          <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="中控-判异授权" /></el-tabs></div>
+          <section class="query-area">
+            <div class="query-area__row">
+              <div class="query-area__fields">
+                <el-form :inline="true" class="query-form" @keyup.enter="onSpccaQuery">
+                  <el-form-item label="授权编码"><el-input v-model="spccaQuery.code" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="授权名称"><el-input v-model="spccaQuery.name" clearable placeholder="请输入" /></el-form-item>
+                  <template v-if="spccaQueryExpanded">
+                    <el-form-item label="授权规则"><el-input v-model="spccaQuery.rules" clearable placeholder="请输入" /></el-form-item>
+                    <el-form-item label="授权采集方案"><el-input v-model="spccaQuery.plans" clearable placeholder="请输入" /></el-form-item>
+                    <el-form-item label="启用状态">
+                      <el-select v-model="spccaQuery.enableStatus" clearable placeholder="全部" style="width:180px">
+                        <el-option label="全部" value="" /><el-option label="启用" value="启用" /><el-option label="禁用" value="禁用" />
+                      </el-select>
+                    </el-form-item>
+                    <el-form-item label="创建人"><el-input v-model="spccaQuery.createdBy" clearable placeholder="请输入" /></el-form-item>
+                  </template>
+                </el-form>
+              </div>
+              <div class="query-area__actions">
+                <el-button type="primary" @click="onSpccaQuery">查询</el-button>
+                <el-button @click="onSpccaResetQuery">重置</el-button>
+                <el-button link type="primary" @click="spccaQueryExpanded = !spccaQueryExpanded">{{ spccaQueryExpanded ? '收起' : '更多' }}</el-button>
+              </div>
+            </div>
+          </section>
+          <section class="list-area list-area--with-bottom">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info">
+                <span class="list-toolbar__title">中控-判异授权</span>
+                <span class="list-toolbar__sel">已选: {{ spccaSelectedIds.length }} (当页已选: {{ spccaPageSelectedCount }})</span>
+              </div>
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onSpccaAdd">新增</el-button>
+                <el-button @click="onSpccaExport">导出数据</el-button>
+                <el-button type="danger" @click="onSpccaBatchDelete">批量删除</el-button>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid :data="spccaPagedData" :columns="spccaColumns" :selected-ids="spccaSelectedIds" @update:selected-ids="spccaSelectedIds = $event">
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #enable_status_tag="{ row }"><span class="tag" :class="row.enableStatus === '启用' ? 'tag-g' : 'tag-gr'">{{ row.enableStatus }}</span></template>
+                <template #row_actions="{ row }"><div class="row-op"><el-button link type="primary" @click="onSpccaEdit(row)">编辑</el-button></div></template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination v-model:current-page="spccaPage" v-model:page-size="spccaPageSize" :total="spccaFiltered.length" :page-sizes="[20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+            <div class="demo-bottom-notes">
+              <h4>数据备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead><tbody><tr v-for="r in SPCCA_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>功能备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead><tbody><tr v-for="r in SPCCA_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <!-- SPC资料 · 检验-SPC查询方案 -->
+        <div class="page-panel" v-else-if="currentMenu === 'spcinspectquery'">
+          <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="检验-SPC查询方案" /></el-tabs></div>
+          <section class="query-area">
+            <div class="query-area__row">
+              <div class="query-area__fields">
+                <el-form :inline="true" class="query-form" @keyup.enter="onSpciqQuery">
+                  <el-form-item label="方案编码"><el-input v-model="spciqQuery.code" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="方案名称"><el-input v-model="spciqQuery.name" clearable placeholder="请输入" /></el-form-item>
+                  <template v-if="spciqQueryExpanded">
+                    <el-form-item label="创建人"><el-input v-model="spciqQuery.createdBy" clearable placeholder="请输入" /></el-form-item>
+                  </template>
+                </el-form>
+              </div>
+              <div class="query-area__actions">
+                <el-button type="primary" @click="onSpciqQuery">查询</el-button>
+                <el-button @click="onSpciqResetQuery">重置</el-button>
+                <el-button link type="primary" @click="spciqQueryExpanded = !spciqQueryExpanded">{{ spciqQueryExpanded ? '收起' : '更多' }}</el-button>
+              </div>
+            </div>
+          </section>
+          <section class="list-area list-area--with-bottom">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info">
+                <span class="list-toolbar__title">检验-SPC查询方案</span>
+                <span class="list-toolbar__sel">已选: {{ spciqSelectedIds.length }} (当页已选: {{ spciqPageSelectedCount }})</span>
+              </div>
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onSpciqAdd">新增</el-button>
+                <el-button @click="onSpciqToolbarCopy">复制</el-button>
+                <el-button @click="onSpciqImport">导入数据</el-button>
+                <el-button @click="onSpciqExport">导出数据</el-button>
+                <el-button type="danger" @click="onSpciqBatchDelete">批量删除</el-button>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid :data="spciqPagedData" :columns="spciqColumns" :selected-ids="spciqSelectedIds" @update:selected-ids="spciqSelectedIds = $event">
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #row_actions="{ row }">
+                  <div class="row-op">
+                    <el-button link type="primary" @click="onSpciqEdit(row)">编辑</el-button>
+                    <el-button link type="primary" @click="onSpciqCopy(row)">复制</el-button>
+                  </div>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination v-model:current-page="spciqPage" v-model:page-size="spciqPageSize" :total="spciqFiltered.length" :page-sizes="[20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+            <div class="demo-bottom-notes">
+              <h4>数据备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead><tbody><tr v-for="r in SPCIQ_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>功能备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead><tbody><tr v-for="r in SPCIQ_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <!-- SPC资料 · 中控-SPC查询方案 -->
+        <div class="page-panel" v-else-if="currentMenu === 'spcctrlquery'">
+          <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="中控-SPC查询方案" /></el-tabs></div>
+          <section class="query-area">
+            <div class="query-area__row">
+              <div class="query-area__fields">
+                <el-form :inline="true" class="query-form" @keyup.enter="onSpccqQuery">
+                  <el-form-item label="方案编码"><el-input v-model="spccqQuery.code" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="方案名称"><el-input v-model="spccqQuery.name" clearable placeholder="请输入" /></el-form-item>
+                  <template v-if="spccqQueryExpanded">
+                    <el-form-item label="创建人"><el-input v-model="spccqQuery.createdBy" clearable placeholder="请输入" /></el-form-item>
+                  </template>
+                </el-form>
+              </div>
+              <div class="query-area__actions">
+                <el-button type="primary" @click="onSpccqQuery">查询</el-button>
+                <el-button @click="onSpccqResetQuery">重置</el-button>
+                <el-button link type="primary" @click="spccqQueryExpanded = !spccqQueryExpanded">{{ spccqQueryExpanded ? '收起' : '更多' }}</el-button>
+              </div>
+            </div>
+          </section>
+          <section class="list-area list-area--with-bottom">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info">
+                <span class="list-toolbar__title">中控-SPC查询方案</span>
+                <span class="list-toolbar__sel">已选: {{ spccqSelectedIds.length }} (当页已选: {{ spccqPageSelectedCount }})</span>
+              </div>
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onSpccqAdd">新增</el-button>
+                <el-button @click="onSpccqToolbarCopy">复制</el-button>
+                <el-button @click="onSpccqImport">导入数据</el-button>
+                <el-button @click="onSpccqExport">导出数据</el-button>
+                <el-button type="danger" @click="onSpccqBatchDelete">批量删除</el-button>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid :data="spccqPagedData" :columns="spccqColumns" :selected-ids="spccqSelectedIds" @update:selected-ids="spccqSelectedIds = $event">
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #row_actions="{ row }">
+                  <div class="row-op">
+                    <el-button link type="primary" @click="onSpccqEdit(row)">编辑</el-button>
+                    <el-button link type="primary" @click="onSpccqCopy(row)">复制</el-button>
+                  </div>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination v-model:current-page="spccqPage" v-model:page-size="spccqPageSize" :total="spccqFiltered.length" :page-sizes="[20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+            <div class="demo-bottom-notes">
+              <h4>数据备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead><tbody><tr v-for="r in SPCCQ_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>功能备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead><tbody><tr v-for="r in SPCCQ_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <!-- SPC资料 · σ计算方法 -->
+        <div class="page-panel" v-else-if="currentMenu === 'spcsigma'">
+          <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="σ计算方法" /></el-tabs></div>
+          <section class="list-area list-area--with-bottom">
+            <div class="demo-sigma-config" style="padding:16px 20px;max-width:720px">
+              <el-form label-width="140px">
+                <el-form-item label="I图-σ计算">
+                  <el-radio-group v-model="spcsDraft.iChart">
+                    <el-radio v-for="o in SPC_SIGMA_OPTIONS" :key="o" :value="o">{{ o }}</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+                <el-form-item label="Xbar图-σ计算">
+                  <el-radio-group v-model="spcsDraft.xbarChart">
+                    <el-radio v-for="o in SPC_SIGMA_OPTIONS" :key="'x'+o" :value="o">{{ o }}</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+                <el-form-item label="Sbar图-σ计算">
+                  <el-radio-group v-model="spcsDraft.sbarChart">
+                    <el-radio v-for="o in SPC_SIGMA_OPTIONS" :key="'s'+o" :value="o">{{ o }}</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </el-form>
+              <p class="demo-hint" style="margin:12px 0">此公式将影响系统内的 [检验数据台账]、[SPC统计]、[控制线变更] 全部使用该公式计算 <strong>σ、CL、UCL、LCL、Ca、Cp、CPU、CPL、CPK、CPK等级</strong>，请谨慎选择。公式详情可查看文档。</p>
+              <div style="margin:12px 0">
+                <el-button link type="primary" @click="onSpcsPreviewDoc">《SPC各类指标计算公式》预览</el-button>
+                <el-button link type="primary" @click="onSpcsDownloadDoc">下载</el-button>
+              </div>
+              <div>
+                <el-button type="primary" @click="onSpcsSave">确定变更</el-button>
+                <el-button @click="onSpcsCancel">取消</el-button>
+              </div>
+            </div>
+            <div class="demo-bottom-notes">
+              <h4>功能备注</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in SPCS_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </div>

@@ -1,0 +1,326 @@
+{
+  "htmlRoot": "05-项目资料/亚格盛_PC_二阶段_html",
+  "prdRoot": "03-项目PRD",
+  "skipIfHasListPage": true,
+  "modules": [
+    {
+      "group": "20-仓储管理",
+      "subGroup": "01-空包材",
+      "name": "空包材入厂",
+      "menu": "仓储管理 → 空包材 → 空包材入厂",
+      "type": "warehouse_doc",
+      "tabLabel": "空瓶入厂",
+      "docNoField": "入厂单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "01-空包材",
+      "name": "空包材出厂",
+      "menu": "仓储管理 → 空包材 → 空包材出厂",
+      "type": "warehouse_doc",
+      "tabLabel": "空瓶出厂",
+      "docNoField": "出厂单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "01-空包材",
+      "name": "空包材领用",
+      "menu": "仓储管理 → 空包材 → 空包材领用",
+      "type": "warehouse_doc",
+      "tabLabel": "空包材领用",
+      "docNoField": "领用单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "01-空包材",
+      "name": "空包材退回",
+      "menu": "仓储管理 → 空包材 → 空包材退回",
+      "type": "warehouse_doc",
+      "tabLabel": "空包材退回",
+      "docNoField": "退回单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "02-采购",
+      "name": "采购入库",
+      "menu": "仓储管理 → 采购 → 采购入库",
+      "type": "warehouse_doc",
+      "tabLabel": "采购收料通知单",
+      "docNoField": "入库单号",
+      "extraColumns": ["采购收料通知单", "供应商名称", "仓库"]
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "02-采购",
+      "name": "采购退料",
+      "menu": "仓储管理 → 采购 → 采购退料",
+      "type": "warehouse_doc",
+      "tabLabel": "采购退料",
+      "docNoField": "退料单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "03-生产",
+      "name": "生产领料",
+      "menu": "仓储管理 → 生产 → 生产领料",
+      "type": "warehouse_doc",
+      "docNoField": "领料单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "03-生产",
+      "name": "生产退料",
+      "menu": "仓储管理 → 生产 → 生产退料",
+      "type": "warehouse_doc",
+      "docNoField": "退料单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "03-生产",
+      "name": "生产入库",
+      "menu": "仓储管理 → 生产 → 生产入库",
+      "type": "warehouse_doc",
+      "docNoField": "入库单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "04-销售",
+      "name": "销售备货",
+      "menu": "仓储管理 → 销售 → 销售备货",
+      "type": "warehouse_doc",
+      "docNoField": "销售备货单号",
+      "extraColumns": ["备货状态", "客户名称"]
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "04-销售",
+      "name": "销售发货",
+      "menu": "仓储管理 → 销售 → 销售发货",
+      "type": "warehouse_doc",
+      "docNoField": "发货单号",
+      "extraColumns": ["客户名称", "销售订单号"]
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "04-销售",
+      "name": "销售退货",
+      "menu": "仓储管理 → 销售 → 销售退货",
+      "type": "warehouse_doc",
+      "docNoField": "退货单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "05-其他",
+      "name": "其他入库",
+      "menu": "仓储管理 → 其他 → 其他入库",
+      "type": "warehouse_doc",
+      "docNoField": "入库单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "05-其他",
+      "name": "其他出库",
+      "menu": "仓储管理 → 其他 → 其他出库",
+      "type": "warehouse_doc",
+      "docNoField": "出库单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "06-库内",
+      "name": "库内转移",
+      "menu": "仓储管理 → 库内 → 库内转移",
+      "type": "warehouse_doc",
+      "docNoField": "转移单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "06-库内",
+      "name": "库内转序",
+      "menu": "仓储管理 → 库内 → 库内转序",
+      "type": "warehouse_doc",
+      "docNoField": "转序单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "07-盘点",
+      "name": "库存全盘",
+      "menu": "仓储管理 → 盘点 → 库存全盘",
+      "type": "warehouse_doc",
+      "docNoField": "盘点单号"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "08-报表统计",
+      "name": "仓库库存",
+      "menu": "仓储管理 → 报表统计 → 仓库库存",
+      "type": "report",
+      "tabLabel": "仓库库存"
+    },
+    {
+      "group": "20-仓储管理",
+      "subGroup": "08-报表统计",
+      "name": "过期清单",
+      "menu": "仓储管理 → 报表统计 → 过期清单",
+      "type": "report",
+      "tabLabel": "过期清单"
+    },
+    {
+      "group": "10-基础数据/02-容器资料/01-包材资料",
+      "subGroup": "03-APP信息查看配置",
+      "name": "APP信息查看配置",
+      "menu": "基础数据 → 包材资料 → APP信息查看配置",
+      "type": "config",
+      "skipIfHasListPage": false
+    },
+    {
+      "group": "10-基础数据/02-容器资料/01-包材资料",
+      "subGroup": "04-包材工序",
+      "name": "包材工序",
+      "menu": "基础数据 → 包材资料 → 包材工序",
+      "type": "master",
+      "tabLabel": "包材工序",
+      "skipIfHasListPage": false
+    },
+    {
+      "group": "10-基础数据/02-容器资料/01-包材资料",
+      "subGroup": "05-包材工艺",
+      "name": "包材工艺",
+      "menu": "基础数据 → 包材资料 → 包材工艺",
+      "type": "master",
+      "tabLabel": "包材工艺",
+      "skipIfHasListPage": false
+    },
+    {
+      "group": "10-基础数据/02-容器资料/02-钢瓶资料",
+      "subGroup": "02-阀门档案-不锈钢",
+      "name": "阀门档案-不锈钢",
+      "menu": "基础数据 → 包材资料 → 钢瓶资料 → 阀门档案-不锈钢",
+      "type": "master",
+      "skipIfHasListPage": false
+    },
+    {
+      "group": "10-基础数据/02-容器资料/02-钢瓶资料",
+      "subGroup": "03-阀门档案-气瓶",
+      "name": "阀门档案-气瓶",
+      "menu": "基础数据 → 包材资料 → 钢瓶资料 → 阀门档案-气瓶",
+      "type": "master",
+      "skipIfHasListPage": false
+    },
+    {
+      "group": "10-基础数据/02-容器资料/02-钢瓶资料",
+      "subGroup": "04-年检预警",
+      "name": "年检预警",
+      "menu": "基础数据 → 包材资料 → 钢瓶资料 → 年检预警",
+      "type": "report",
+      "skipIfHasListPage": false
+    },
+    {
+      "group": "10-基础数据/02-容器资料/03-外包材资料",
+      "subGroup": "01-流水外包材档案",
+      "name": "流水外包材档案",
+      "menu": "基础数据 → 外包材资料 → 流水外包材档案",
+      "type": "master_serial",
+      "skipIfHasListPage": false
+    },
+    {
+      "group": "10-基础数据/02-容器资料/03-外包材资料",
+      "subGroup": "02-固定外包材档案",
+      "name": "固定外包材档案",
+      "menu": "基础数据 → 外包材资料 → 固定外包材档案",
+      "type": "master",
+      "skipIfHasListPage": false
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "01-固定包材流转履历",
+      "name": "固定包材流转履历",
+      "menu": "条码管理 → 固定包材流转履历",
+      "type": "trace",
+      "html": null,
+      "note": "WMS 菜单项；PC 二阶段原型暂无独立页，业务口径对齐固定包材档案出入库履历"
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "02-流水码拆组/01-流水码拆分",
+      "name": "流水码拆分",
+      "menu": "条码管理 → 流水码拆组 → 流水码拆分",
+      "type": "barcode_doc",
+      "tabLabel": "条码拆分",
+      "docNoField": "拆分单号",
+      "extraColumns": ["主条码号", "物料信息"]
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "02-流水码拆组/02-流水码合并",
+      "name": "流水码合并",
+      "menu": "条码管理 → 流水码拆组 → 流水码合并",
+      "type": "barcode_doc",
+      "tabLabel": "条码合并",
+      "docNoField": "合并单号"
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "03-外包材拆组/01-外包材拆组",
+      "name": "外包材拆组",
+      "menu": "条码管理 → 外包材拆组 → 外包材拆组",
+      "type": "barcode_doc",
+      "docNoField": "拆组单号"
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "04-报废处理/01-待报废清单",
+      "name": "待报废清单",
+      "menu": "条码管理 → 报废处理 → 待报废清单",
+      "type": "report",
+      "tabLabel": "待报废清单"
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "04-报废处理/02-报废处理",
+      "name": "报废处理",
+      "menu": "条码管理 → 报废处理 → 报废处理",
+      "type": "barcode_doc",
+      "docNoField": "报废单号"
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "05-异常冻结/01-冻结中清单",
+      "name": "冻结中清单",
+      "menu": "条码管理 → 异常冻结 → 冻结中清单",
+      "type": "report",
+      "tabLabel": "冻结中清单"
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "05-异常冻结/02-异常冻结",
+      "name": "异常冻结",
+      "menu": "条码管理 → 异常冻结 → 异常冻结",
+      "type": "barcode_doc",
+      "docNoField": "冻结单号"
+    },
+    {
+      "group": "21-条码管理",
+      "subGroup": "05-异常冻结/03-冻结解除",
+      "name": "冻结解除",
+      "menu": "条码管理 → 异常冻结 → 冻结解除",
+      "type": "barcode_doc",
+      "docNoField": "解冻单号"
+    },
+    {
+      "group": "22-批次追溯",
+      "subGroup": "01-批次关系事件表",
+      "name": "批次关系事件表",
+      "menu": "批次追溯 → 批次关系事件表",
+      "type": "trace",
+      "alsoIn": "50-质量管理/06-批次追溯/批次关系事件表"
+    },
+    {
+      "group": "22-批次追溯",
+      "subGroup": "02-批次追溯导图",
+      "name": "批次追溯导图",
+      "menu": "批次追溯 → 批次追溯导图",
+      "type": "trace",
+      "alsoIn": "50-质量管理/06-批次追溯/批次追溯导图"
+    }
+  ]
+}

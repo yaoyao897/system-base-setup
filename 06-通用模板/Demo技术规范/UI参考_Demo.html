@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>前端 UI 参考 Demo · 亚格盛基线</title>
+<link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4/lib/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vxe-table@4/lib/style.css" />
+<style>
+[v-cloak]{display:none}
+:root{
+  --color-btn-primary:#1A4099;--color-btn-primary-hover:#2B56B0;--color-btn-primary-active:#15357F;
+  --color-btn-danger:#CF1322;--color-btn-danger-hover:#D4383D;--color-btn-danger-active:#A8071A;
+  --color-btn-link:#1A4099;--color-btn-link-hover:#2B56B0;--color-btn-link-active:#15357F;
+  --color-primary:var(--color-btn-primary);--color-primary-hover:var(--color-btn-primary-hover);--color-primary-active:var(--color-btn-primary-active);
+  --color-success:#52C41A;--color-warning:#FA8C16;--color-danger:#FF4D4F;
+  --color-danger-hover:#FF7875;--color-danger-active:#CF1322;
+  --color-text-main:#262626;--color-text-normal:#595959;--color-text-secondary:#8C8C8C;
+  --color-text-placeholder:#BFBFBF;--color-bg-page:#F0F2F5;--color-bg-card:#FFFFFF;
+  --color-overlay:rgba(0,0,0,.45);--color-border:#E8E8E8;--color-border-input:#D9D9D9;
+  --color-header-bg:#FAFAFA;--color-row-hover:#EEF2F8;--color-row-stripe:#FAFAFA;--color-row-selected:#FFF8E1;
+  --color-badge:#FF4D4F;--color-btn-disabled-bg:#F5F5F5;--color-btn-disabled-text:#BFBFBF;
+  --color-menu-text:#262626;--color-menu-parent-open:#1A4099;--color-menu-active-bg:#F0F4F8;--color-menu-active-text:#1A4099;
+  --el-color-primary:#1A4099;--el-color-primary-light-3:#2B56B0;--el-color-primary-light-5:#4A6BB8;--el-color-primary-light-7:#8BA3D4;--el-color-primary-light-8:#C5D4EB;--el-color-primary-light-9:#EEF2F8;--el-color-primary-dark-2:#15357F;
+  --el-color-danger:#FF4D4F;--el-border-radius-base:4px;
+}
+/* §3 按钮 */
+.el-button{--el-button-font-weight:400}
+.el-button--primary{--el-button-bg-color:var(--color-btn-primary);--el-button-border-color:var(--color-btn-primary);--el-button-hover-bg-color:var(--color-btn-primary-hover);--el-button-hover-border-color:var(--color-btn-primary-hover);--el-button-active-bg-color:var(--color-btn-primary-active);--el-button-active-border-color:var(--color-btn-primary-active)}
+.el-button--default{--el-button-text-color:var(--color-text-normal);--el-button-bg-color:#fff;--el-button-border-color:var(--color-border-input);--el-button-hover-text-color:var(--color-btn-link-hover);--el-button-hover-border-color:var(--color-btn-link-hover);--el-button-active-text-color:var(--color-btn-link-active);--el-button-active-border-color:var(--color-btn-link-active)}
+.el-button--danger{--el-button-bg-color:var(--color-btn-danger);--el-button-border-color:var(--color-btn-danger);--el-button-hover-bg-color:var(--color-btn-danger-hover);--el-button-hover-border-color:var(--color-btn-danger-hover);--el-button-active-bg-color:var(--color-btn-danger-active);--el-button-active-border-color:var(--color-btn-danger-active)}
+.el-button.is-link,.el-button.is-link.el-button--primary{--el-button-text-color:var(--color-btn-link);--el-button-hover-link-text-color:var(--color-btn-link-hover);--el-button-active-color:var(--color-btn-link-active)}
+/* 分页：当前页深蓝方块，其他页文字按钮风格 */
+.el-pagination .el-pager li{min-width:28px;height:28px;line-height:26px}
+.el-pagination .el-pager li.is-active{background-color:var(--color-btn-primary);color:#fff;border-radius:4px}
+.el-pagination .el-pager li:hover{color:var(--color-btn-link)}
+.list-pager .el-pagination{--el-pagination-font-size:13px}
+.list-pager .el-pagination .el-pagination__total{color:var(--color-text-normal);margin-left:8px}
+.row-op .row-op-more::after{content:'∨';font-size:10px;margin-left:2px;vertical-align:1px}
+/* §6 输入框 */
+.el-input__wrapper{box-shadow:0 0 0 1px var(--color-border-input) inset}
+.el-input__wrapper:hover{box-shadow:0 0 0 1px var(--color-btn-link-hover) inset}
+.el-input__wrapper.is-focus{box-shadow:0 0 0 1px var(--color-btn-link) inset,0 0 0 2px rgba(26,64,153,.2)}
+.el-form-item__label{color:var(--color-text-normal)}
+/* 布局 §8 */
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--color-text-normal);background:var(--color-bg-page)}
+#app{height:100vh}
+.app-shell{display:flex;height:100vh}
+.app-aside{width:240px;flex-shrink:0;background:#fff;border-right:1px solid var(--color-border);display:flex;flex-direction:column}
+.app-aside__logo{padding:16px 20px;font-size:15px;font-weight:600;color:var(--color-text-main);border-bottom:1px solid var(--color-border)}
+/* §7.1 侧栏菜单 */
+.app-aside .el-menu{border-right:none;padding:8px 0;--el-menu-bg-color:#fff;--el-menu-text-color:var(--color-menu-text);--el-menu-active-color:var(--color-menu-active-text);--el-menu-hover-bg-color:transparent}
+.app-aside .el-menu-item,.app-aside .el-sub-menu__title{height:44px;line-height:44px;margin:2px 8px;border-radius:8px;color:var(--color-menu-text)}
+.app-aside .el-menu-item:hover,.app-aside .el-sub-menu__title:hover{background:rgba(0,0,0,.04)}
+.app-aside .el-menu-item.is-active{color:var(--color-menu-active-text);background:var(--color-menu-active-bg);font-weight:500}
+.app-aside .el-sub-menu.is-opened>.el-sub-menu__title,.app-aside .el-sub-menu.is-active>.el-sub-menu__title{color:var(--color-menu-parent-open)}
+.app-aside .el-menu-item .el-menu-tooltip__trigger,.app-aside .el-sub-menu__title{display:flex;align-items:center}
+.menu-item-label{display:inline-flex;align-items:center;gap:0;min-width:0}
+.menu-icon{width:16px;height:16px;margin-right:8px;flex-shrink:0;stroke:currentColor;fill:none}
+.menu-badge{color:var(--color-badge);font-size:12px;margin-left:2px;font-weight:400}
+.app-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.app-header{height:52px;padding:0 20px;background:#fff;border-bottom:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between}
+.app-header .el-breadcrumb{margin-bottom:0;padding:0}
+.app-header .el-breadcrumb__inner{font-size:13px;color:var(--color-text-secondary);font-weight:400}
+.app-header .el-breadcrumb__item:last-child .el-breadcrumb__inner{color:var(--color-text-main);font-weight:500}
+.app-header__actions{display:flex;gap:8px}
+.app-header__icon{width:32px;height:32px;border:1px solid var(--color-border);border-radius:4px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--color-text-normal)}
+.app-header__icon:hover,.app-header__icon.on{border-color:var(--color-btn-link);color:var(--color-btn-link)}
+.app-header__icon.on{background:var(--color-menu-active-bg)}
+.app-body{flex:1;min-height:0;padding:12px 12px 16px;overflow:hidden;background:var(--color-bg-page);display:flex;flex-direction:column}
+.page-panel{background:#fff;flex:1;min-height:0;display:flex;flex-direction:column}
+.app-breadcrumb{margin-bottom:12px;font-size:13px;padding:0 8px}
+.page-tabs{margin-bottom:0;background:transparent;border:none;border-radius:0;padding:0 20px;border-bottom:1px solid var(--color-border);flex-shrink:0}
+.page-tabs .el-tabs__header{margin-bottom:0}
+.page-tabs .el-tabs__nav-wrap::after{display:none}
+.page-tabs .el-tabs__item{color:var(--color-text-normal);height:44px;line-height:44px;font-size:14px}
+.page-tabs .el-tabs__item.is-active{color:var(--color-btn-link);font-weight:500}
+.page-tabs .el-tabs__active-bar{height:2px;background-color:var(--color-btn-link)}
+.tab-count{margin-left:2px}
+.tab-count--alert{color:var(--color-badge)}
+.query-area,.list-area,.query-card,.list-card{background:transparent;border:none;border-radius:0;box-shadow:none}
+.query-area,.query-card{padding:16px 20px 12px;margin-bottom:0;flex-shrink:0}
+.query-area__row,.query-card__row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.query-area__fields,.query-card__fields{flex:1;min-width:0}
+.query-area__actions,.query-card__actions{display:flex;gap:8px;flex-shrink:0;padding-top:4px;align-items:center;align-self:flex-start}
+.query-area__actions .el-dropdown .el-button-group,.query-card__actions .el-dropdown .el-button-group{display:inline-flex}
+.query-area__actions .el-dropdown .el-button-group>.el-button--primary:first-child,.query-card__actions .el-dropdown .el-button-group>.el-button--primary:first-child{border-top-right-radius:0;border-bottom-right-radius:0}
+.query-area__actions .el-dropdown .el-button-group>.el-button--primary:last-child,.query-card__actions .el-dropdown .el-button-group>.el-button--primary:last-child{border-top-left-radius:0;border-bottom-left-radius:0;padding:8px 10px}
+.query-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;row-gap:4px;width:100%;align-items:start}
+.query-form.el-form--inline .el-form-item{display:flex;align-items:center;margin:0;width:100%;min-width:0;height:32px}
+.query-form .el-form-item__label{width:var(--query-label-width,118px)!important;padding-right:8px;justify-content:flex-end;flex-shrink:0;height:32px;line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.query-form .el-form-item__content{flex:1;min-width:0;line-height:32px}
+.query-form .el-input,.query-form .el-select,.query-form .el-date-editor.el-input,.query-form .el-date-editor.el-input__wrapper{width:100%!important}
+.list-area,.list-card{flex:1;min-height:0;display:flex;flex-direction:column}
+.list-toolbar{display:flex;justify-content:space-between;align-items:center;padding:4px 20px 12px;border-bottom:none;gap:12px;flex-wrap:wrap;flex-shrink:0}
+.list-toolbar__info{display:flex;align-items:baseline;gap:12px;flex-shrink:0}
+.list-toolbar__title{font-size:14px;font-weight:500;color:var(--color-text-main)}
+.list-toolbar__sel{font-size:13px;color:var(--color-text-secondary)}
+.list-toolbar__actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.list-toolbar__icons{display:flex;gap:4px;margin-left:4px}
+.icon-btn{width:32px;height:32px;border:1px solid var(--color-border);border-radius:50%;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-text-normal);font-size:14px}
+.icon-btn:hover{border-color:var(--color-btn-link);color:var(--color-btn-link)}
+.list-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 20px 12px}
+.list-body>demo-vxe-grid{flex:1;min-height:0;display:flex;flex-direction:column}
+.list-body .demo-vxe-wrap{margin-top:0}
+.demo-vxe-grid .vxe-table--border-wrapper{border-top:none!important}
+.demo-vxe-grid .vxe-table--header-wrapper{border-top:none!important}
+.list-pager{flex-shrink:0;padding:8px 0 4px;display:flex;justify-content:flex-end}
+/* §4 VXE */
+.demo-vxe-wrap{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.demo-vxe-wrap .demo-vxe-grid{flex:1;min-height:0}
+.demo-vxe-wrap .el-empty{flex:1;display:flex;align-items:center;justify-content:center}
+.demo-vxe-grid,.vxe-table--render-default{font-size:13px;color:var(--color-text-normal);
+  --vxe-ui-font-primary-color:var(--color-btn-primary);
+  --vxe-ui-font-primary-darken-color:var(--color-btn-primary-active);
+  --vxe-ui-font-primary-lighten-color:var(--color-btn-primary-hover);
+  --vxe-ui-table-border-color:var(--color-border);
+  --vxe-ui-table-row-striped-background-color:var(--color-row-stripe);
+  --vxe-ui-table-row-hover-background-color:var(--color-row-hover);
+  --vxe-ui-table-row-hover-striped-background-color:var(--color-row-hover);
+  --vxe-ui-table-row-checkbox-checked-background-color:var(--color-row-selected);
+  --vxe-ui-table-row-hover-checkbox-checked-background-color:var(--color-row-selected)}
+/* 行横线 + 列竖线均用 inset box-shadow（选中行、固定列缝也不断线） */
+.demo-vxe-grid .vxe-header--column{background:var(--color-header-bg);color:var(--color-text-main);font-weight:500;border:none!important;box-shadow:inset -1px 0 0 var(--color-border),inset 0 -1px 0 var(--color-border)}
+.demo-vxe-grid .vxe-body--column{border:none!important;box-shadow:inset -1px 0 0 var(--color-border),inset 0 -1px 0 var(--color-border)}
+/* 各分区最右列不重复画竖线，避免与表格外框叠线（左固定列最右列除外，见下） */
+.demo-vxe-grid .vxe-table--main-wrapper .vxe-header--column:last-child,
+.demo-vxe-grid .vxe-table--main-wrapper .vxe-body--column:last-child,
+.demo-vxe-grid .vxe-table--fixed-right-wrapper .vxe-header--column:last-child,
+.demo-vxe-grid .vxe-table--fixed-right-wrapper .vxe-body--column:last-child{box-shadow:inset 0 -1px 0 var(--color-border)}
+/* 左固定列右缘 / 右固定列左缘：分界竖线（勿改 fixed-wrapper 的 position，否则固定列不显示） */
+.demo-vxe-grid .vxe-table--fixed-left-wrapper{box-shadow:inset -1px 0 0 var(--color-border);z-index:4}
+.demo-vxe-grid .vxe-table--fixed-left-wrapper .vxe-header--column:last-child,
+.demo-vxe-grid .vxe-table--fixed-left-wrapper .vxe-body--column:last-child{box-shadow:inset -1px 0 0 var(--color-border),inset 0 -1px 0 var(--color-border)!important}
+.demo-vxe-grid .vxe-table--fixed-right-wrapper{box-shadow:inset 1px 0 0 var(--color-border),-2px 0 6px rgba(0,0,0,.04);z-index:4}
+.demo-vxe-grid .vxe-table--fixed-right-wrapper .vxe-header--column:first-child,
+.demo-vxe-grid .vxe-table--fixed-right-wrapper .vxe-body--column:first-child{box-shadow:inset 1px 0 0 var(--color-border),inset -1px 0 0 var(--color-border),inset 0 -1px 0 var(--color-border)!important}
+.demo-vxe-grid .vxe-body--row.row--stripe:not(.row--checked):not(.row--hover)>.vxe-body--column,
+.demo-vxe-grid .vxe-table--body-inner-wrapper .vxe-body--row:nth-child(even):not(.row--checked):not(.row--hover)>.vxe-body--column{background:var(--color-row-stripe)!important}
+.demo-vxe-grid .vxe-table--fixed-left-wrapper .vxe-body--row.row--stripe:not(.row--checked):not(.row--hover)>.vxe-body--column,
+.demo-vxe-grid .vxe-table--fixed-right-wrapper .vxe-body--row.row--stripe:not(.row--checked):not(.row--hover)>.vxe-body--column,
+.demo-vxe-grid .vxe-table--fixed-left-wrapper .vxe-body--row:nth-child(even):not(.row--checked):not(.row--hover)>.vxe-body--column,
+.demo-vxe-grid .vxe-table--fixed-right-wrapper .vxe-body--row:nth-child(even):not(.row--checked):not(.row--hover)>.vxe-body--column{background:var(--color-row-stripe)!important}
+.demo-vxe-grid .vxe-body--row.row--hover:not(.row--checked)>.vxe-body--column{background:var(--color-row-hover)}
+.demo-vxe-grid .vxe-body--row.row--checked>.vxe-body--column,
+.demo-vxe-grid .vxe-body--row.row--checked.row--hover>.vxe-body--column{background:var(--color-row-selected)!important}
+.demo-vxe-grid .vxe-table--fixed-left-wrapper .vxe-body--row.row--checked>.vxe-body--column,
+.demo-vxe-grid .vxe-table--fixed-right-wrapper .vxe-body--row.row--checked>.vxe-body--column{background:var(--color-row-selected)!important}
+/* 勾选框：VXE4 用 icon 的 color 着色，选中/半选为深蓝 #1A4099 */
+.demo-vxe-grid .vxe-checkbox .vxe-checkbox--icon{color:var(--vxe-ui-input-border-color)}
+.demo-vxe-grid .vxe-checkbox.is--checked .vxe-checkbox--icon,
+.demo-vxe-grid .vxe-checkbox.is--indeterminate .vxe-checkbox--icon{color:var(--color-btn-primary)!important}
+.demo-vxe-grid .vxe-checkbox:not(.is--disabled):not(.is--checked):not(.is--indeterminate):hover .vxe-checkbox--icon{color:var(--color-btn-primary-hover)}
+.cell-link{color:var(--color-btn-link);cursor:pointer}
+.cell-link:hover{color:var(--color-btn-link-hover)}
+.row-op{display:flex;gap:4px;flex-wrap:wrap}
+.row-op .el-dropdown .el-button.is-link{padding:0 4px;height:auto;vertical-align:baseline}
+/* §5 标签 */
+.tag{display:inline-block;padding:0 8px;height:22px;line-height:20px;font-size:12px;border-radius:4px;border:1px solid transparent}
+.tag-b{color:#1A4099;background:#EEF2F8;border-color:#C5D4EB}
+.tag-p{color:#C41D7F;background:#FFF0F6;border-color:#FFADD2}
+.tag-o{color:#FA8C16;background:#FFF7E6;border-color:#FFD591}
+.tag-g{color:#52C41A;background:#F6FFED;border-color:#B7EB8F}
+.tag-r{color:#FF4D4F;background:#FFF1F0;border-color:#FFA39E}
+.tag-w{color:#FA541C;background:#FFF2E8;border-color:#FFBB96}
+.tag-gr{color:#8C8C8C;background:#FAFAFA;border-color:#D9D9D9}
+/* §8.1 弹窗 */
+.demo-dialog--biz .el-dialog__body{padding:16px 20px;overflow:auto;max-height:min(70vh,640px)}
+.demo-dialog--biz .el-dialog__header{margin-right:0;padding-bottom:12px;border-bottom:none}
+.demo-dialog--biz .el-dialog__footer{padding-top:8px;border-top:none}
+.demo-form-section__title{display:flex;align-items:center;margin:24px 0 16px;font-size:14px;font-weight:600;color:var(--color-btn-primary);line-height:1}
+.demo-form-section__title::before,.demo-form-section__title::after{content:'';flex:1;height:1px;background:var(--color-border)}
+.demo-form-section__title>span{padding:0 16px;background:var(--color-bg-card);white-space:nowrap}
+.demo-form-section__title:first-child{margin-top:0}
+.demo-form-grid{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:0 24px}
+.demo-form-grid .el-form-item{min-width:0}
+.demo-form-grid .el-form-item__content{min-width:0}
+.demo-form-grid .span-2{grid-column:1/-1}
+/* 时长/有效期：数值 + 单位下拉（flex 并排；禁止 append 内嵌 select） */
+.demo-valid-period{display:flex;width:100%;min-width:0;align-items:stretch;gap:0;overflow:visible}
+.demo-valid-period__value,
+.demo-valid-period>.el-input,
+.demo-valid-period>.el-input-number{flex:1 1 0;min-width:0;width:auto!important}
+.demo-valid-period__value .el-input__wrapper,
+.demo-valid-period>.el-input .el-input__wrapper,
+.demo-valid-period>.el-input-number .el-input__wrapper{border-top-right-radius:0;border-bottom-right-radius:0}
+.demo-valid-period__unit,
+.demo-valid-period>.el-select{flex:0 0 88px;width:88px!important;min-width:88px!important;max-width:88px!important}
+.demo-valid-period__unit .el-select__wrapper,
+.demo-valid-period>.el-select .el-select__wrapper{width:100%!important;border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px}
+.demo-valid-period__suffix{flex:0 0 auto;display:flex;align-items:center;padding:0 12px;background:#fafafa;border:1px solid var(--color-border-input);border-left:none;border-radius:0 4px 4px 0;font-size:13px;color:var(--color-text-secondary);white-space:nowrap}
+.demo-valid-period-popper{z-index:4000!important}
+.demo-readonly{color:var(--color-text-secondary)}
+.demo-picker-input,.demo-picker-input .el-input__wrapper{cursor:pointer}
+.picker-query{margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.picker-query .el-input{width:220px}
+.ai-panel{position:fixed;right:20px;bottom:20px;width:400px;max-width:calc(100vw - 40px);height:480px;max-height:calc(100vh - 100px);background:#fff;border:1px solid var(--color-border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:2550;display:flex;flex-direction:column}
+.ai-panel__hd{padding:12px 16px;border-bottom:1px solid var(--color-border);font-weight:600;display:flex;justify-content:space-between}
+.ai-panel__bd{flex:1;padding:16px;overflow:auto;font-size:13px}
+.ai-bubble-user{display:inline-block;padding:8px 12px;background:var(--color-btn-primary);color:#fff;border-radius:8px;margin-bottom:8px;max-width:85%}
+.ai-bubble-bot{display:inline-block;padding:8px 12px;background:#F5F5F5;border-radius:8px;max-width:85%}
+</style>
+</head>
+<body>
+<div id="app" v-cloak>
+  <div class="app-shell">
+    <aside class="app-aside">
+      <div class="app-aside__logo">前端 UI 参考 Demo</div>
+      <el-menu default-active="qc-form" :default-openeds="['quality', 'qc-mgmt']" background-color="#FFFFFF" text-color="#262626" active-text-color="#1A4099">
+        <el-menu-item index="home">
+          <menu-icon name="home"></menu-icon>
+          <span class="menu-item-label">首页</span>
+        </el-menu-item>
+        <el-sub-menu index="basic">
+          <template #title>
+            <menu-icon name="database"></menu-icon>
+            <span class="menu-item-label">基础数据<span class="menu-badge">(99+)</span></span>
+          </template>
+          <el-menu-item index="basic-material" disabled>物料列表（占位）</el-menu-item>
+        </el-sub-menu>
+        <el-sub-menu index="quality">
+          <template #title>
+            <menu-icon name="shield"></menu-icon>
+            <span class="menu-item-label">质量管理<span class="menu-badge">(99+)</span></span>
+          </template>
+          <el-sub-menu index="qc-mgmt">
+            <template #title>
+              <menu-icon name="clipboard"></menu-icon>
+              <span class="menu-item-label">检验管理<span class="menu-badge">(99+)</span></span>
+            </template>
+            <el-menu-item index="qc-form">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">报检单<span class="menu-badge">(99+)</span></span>
+            </el-menu-item>
+            <el-menu-item index="qc-sample">
+              <menu-icon name="plus-circle"></menu-icon>
+              <span class="menu-item-label">加样申请<span class="menu-badge">(5)</span></span>
+            </el-menu-item>
+            <el-menu-item index="qc-pending">
+              <menu-icon name="hourglass"></menu-icon>
+              <span class="menu-item-label">待取样任务</span>
+            </el-menu-item>
+            <el-menu-item index="qc-ledger">
+              <menu-icon name="table"></menu-icon>
+              <span class="menu-item-label">样品检验台账<span class="menu-badge">(20)</span></span>
+            </el-menu-item>
+            <el-menu-item index="qc-entry-sample">
+              <menu-icon name="edit"></menu-icon>
+              <span class="menu-item-label">数据录入-按样品<span class="menu-badge">(61)</span></span>
+            </el-menu-item>
+            <el-menu-item index="qc-entry-type">
+              <menu-icon name="grid"></menu-icon>
+              <span class="menu-item-label">数据录入-按类型<span class="menu-badge">(26)</span></span>
+            </el-menu-item>
+          </el-sub-menu>
+        </el-sub-menu>
+      </el-menu>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-header">
+        <el-breadcrumb separator="/">
+          <el-breadcrumb-item>质量管理</el-breadcrumb-item>
+          <el-breadcrumb-item>检验管理</el-breadcrumb-item>
+          <el-breadcrumb-item>采购来料检</el-breadcrumb-item>
+        </el-breadcrumb>
+        <div class="app-header__actions">
+          <el-tooltip content="恢复初始数据"><button type="button" class="app-header__icon" @click="onReset">↺</button></el-tooltip>
+          <el-tooltip content="AI 助理"><button type="button" class="app-header__icon" :class="{ on: aiVisible }" @click="aiVisible = !aiVisible">✨</button></el-tooltip>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <div class="page-panel">
+        <div class="page-tabs">
+          <el-tabs v-model="activeTab">
+            <el-tab-pane name="tab1">
+              <template #label>采购来料检<span v-if="pendingInspectCount" class="tab-count tab-count--alert">({{ pendingInspectCount }})</span></template>
+            </el-tab-pane>
+            <el-tab-pane name="tab2">
+              <template #label>生产过程检<span class="tab-count tab-count--alert">(12)</span></template>
+            </el-tab-pane>
+            <el-tab-pane label="充装检验" name="tab3"></el-tab-pane>
+          </el-tabs>
+        </div>
+
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                <el-form-item label="报检单号"><el-input v-model="query.docNo" clearable placeholder="请输入" /></el-form-item>
+                <el-form-item label="物料编码"><el-input v-model="query.materialCode" clearable placeholder="请输入" /></el-form-item>
+                <el-form-item label="供应商编码"><el-input v-model="query.supplierCode" clearable placeholder="请输入" /></el-form-item>
+                <el-form-item label="样品状态">
+                  <el-select v-model="query.sampleStatus" clearable placeholder="全部">
+                    <el-option label="全部" value="" /><el-option label="检验中" value="检验中" /><el-option label="已完成" value="已完成" />
+                  </el-select>
+                </el-form-item>
+                <template v-if="queryExpanded">
+                  <el-form-item label="检验结论">
+                    <el-select v-model="query.inspectionResult" clearable placeholder="全部">
+                      <el-option label="全部" value="" /><el-option label="合格" value="合格" /><el-option label="不合格" value="不合格" />
+                    </el-select>
+                  </el-form-item>
+                  <el-form-item label="创建时间起"><el-date-picker v-model="query.createdAtStart" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" /></el-form-item>
+                  <el-form-item label="创建时间止"><el-date-picker v-model="query.createdAtEnd" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" /></el-form-item>
+                </template>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-dropdown split-button type="primary" @click="onQuery">
+                查询
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item @click="ElMessage.info('查询方案（示例）')">默认查询方案</el-dropdown-item>
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
+              <el-button @click="onResetQuery">重置</el-button>
+              <el-button link type="primary" @click="queryExpanded = !queryExpanded">{{ queryExpanded ? '收起' : '展开' }}</el-button>
+            </div>
+          </div>
+        </section>
+
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">采购来料检</span>
+              <span class="list-toolbar__sel">已选: {{ selectedIds.length }} (当页已选: {{ pageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+              <el-button type="primary" @click="onAdd">新增</el-button>
+              <el-button type="danger" @click="ElMessage.info('批量结束（示例）')">批量结束</el-button>
+              <el-button @click="ElMessage.success('导出任务已创建，请稍后在下载中心查看')">导出</el-button>
+              <div class="list-toolbar__icons">
+                <el-tooltip content="查询"><button type="button" class="icon-btn" @click="onQuery">⌕</button></el-tooltip>
+                <el-tooltip content="列设置"><button type="button" class="icon-btn" @click="pickerVisible = true">☰</button></el-tooltip>
+                <el-tooltip content="刷新"><button type="button" class="icon-btn" @click="ElMessage.success('已刷新')">⟳</button></el-tooltip>
+                <el-tooltip content="全屏"><button type="button" class="icon-btn" @click="onFullscreen">⛶</button></el-tooltip>
+                <el-tooltip content="密度"><button type="button" class="icon-btn">≡</button></el-tooltip>
+              </div>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="pagedData"
+              :columns="columns"
+              :selected-ids="selectedIds"
+              @update:selected-ids="selectedIds = $event"
+            >
+              <template #material_code="{ row }">
+                <span class="cell-link" @click="ElMessage.info('链接字段示例：' + row.materialCode)">{{ row.materialCode }}</span>
+              </template>
+              <template #supplier_code="{ row }">
+                <span class="cell-link">{{ row.supplierCode }}</span>
+              </template>
+              <template #sample_status_tag="{ row }">
+                <span class="tag" :class="sampleStatusTagClass(row.sampleStatus)">{{ row.sampleStatus }}</span>
+              </template>
+              <template #inspection_result_tag="{ row }">
+                <span class="tag" :class="row.inspectionResult === '合格' ? 'tag-g' : 'tag-r'">{{ row.inspectionResult }}</span>
+              </template>
+              <template #row_actions="{ row }">
+                <div class="row-op">
+                  <el-button link type="primary" @click="ElMessage.info('检验详情 ' + row.sampleNo)">检验详情</el-button>
+                  <el-button link type="primary" @click="onEdit(row)">编辑</el-button>
+                  <el-dropdown trigger="click" @command="(cmd) => ElMessage.info(cmd + ' ' + row.sampleNo)">
+                    <el-button link type="primary" class="row-op-more">更多</el-button>
+                    <template #dropdown>
+                      <el-dropdown-menu>
+                        <el-dropdown-item disabled>修改数据</el-dropdown-item>
+                        <el-dropdown-item command="变更记录">变更记录</el-dropdown-item>
+                      </el-dropdown-menu>
+                    </template>
+                  </el-dropdown>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="page"
+                v-model:page-size="pageSize"
+                :total="filtered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{ total }">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- §8.1.1 新增/编辑弹窗 960px -->
+  <el-dialog v-model="formVisible" class="demo-dialog--biz" :title="formMode === 'add' ? '新增' : '编辑'" width="960px" top="8vh" align-center destroy-on-close append-to-body>
+    <el-form label-width="128px">
+      <section class="demo-form-section">
+        <h4 class="demo-form-section__title"><span>基本信息</span></h4>
+        <div class="demo-form-grid">
+          <el-form-item label="报检单号" required><el-input model-value="系统自动生成" disabled /></el-form-item>
+          <el-form-item label="单据状态"><span class="demo-readonly">待执行</span></el-form-item>
+          <el-form-item label="供应商" required>
+            <el-input readonly class="demo-picker-input" placeholder="请点击选择" @click="pickerVisible = true" />
+          </el-form-item>
+          <el-form-item label="复核结论">
+            <el-select placeholder="请选择" style="width:100%"><el-option label="合格" value="合格" /><el-option label="不合格" value="不合格" /></el-select>
+          </el-form-item>
+        </div>
+      </section>
+      <section class="demo-form-section">
+        <h4 class="demo-form-section__title"><span>物料信息</span></h4>
+        <div class="demo-form-grid">
+          <el-form-item label="物料编码" required><el-input placeholder="请输入" /></el-form-item>
+          <el-form-item label="物料名称" required><el-input placeholder="请输入" /></el-form-item>
+          <el-form-item label="规格型号"><el-input placeholder="自动代入" disabled /></el-form-item>
+          <el-form-item label="单位"><el-input placeholder="自动代入" disabled /></el-form-item>
+          <el-form-item label="有效期">
+            <div class="demo-valid-period">
+              <el-input-number
+                v-model="form.validValue"
+                class="demo-valid-period__value"
+                :min="0"
+                :max="9999"
+                :precision="0"
+                :controls="false"
+                placeholder="选填，0～9999"
+              ></el-input-number>
+              <el-select v-model="form.validUnit" class="demo-valid-period__unit" teleported popper-class="demo-valid-period-popper">
+                <el-option label="天" value="天"></el-option>
+                <el-option label="月" value="月"></el-option>
+                <el-option label="年" value="年"></el-option>
+              </el-select>
+            </div>
+          </el-form-item>
+        </div>
+      </section>
+      <section class="demo-form-section">
+        <h4 class="demo-form-section__title"><span>抽样信息</span></h4>
+        <div class="demo-form-grid">
+          <el-form-item label="抽样数量"><el-input-number :min="0" :max="9999" style="width:100%" /></el-form-item>
+          <el-form-item label="抽样单位">
+            <el-select placeholder="请选择" style="width:100%"><el-option label="件" value="件" /><el-option label="瓶" value="瓶" /></el-select>
+          </el-form-item>
+          <el-form-item label="备注" class="span-2"><el-input type="textarea" :rows="2" placeholder="100 字符内" maxlength="100" show-word-limit /></el-form-item>
+        </div>
+      </section>
+    </el-form>
+    <template #footer>
+      <el-button @click="formVisible = false">取消</el-button>
+      <el-button type="primary" @click="onFormSave">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <!-- §8.1.3 选择器弹窗 1000px -->
+  <el-dialog v-model="pickerVisible" class="demo-dialog--biz" title="选择物料" width="1000px" top="8vh" align-center destroy-on-close append-to-body>
+    <div class="picker-query">
+      <el-input v-model="pickerKeyword" clearable placeholder="物料编码 / 名称" />
+      <el-button type="primary" @click="ElMessage.info('查询（示例）')">查询</el-button>
+    </div>
+    <vxe-grid border show-overflow="tooltip" :max-height="360" :row-config="{ keyField: 'id', isHover: true }" :radio-config="{ highlight: true }" :columns="pickerColumns" :data="pickerData"></vxe-grid>
+    <template #footer>
+      <el-button link type="primary" @click="pickerKeyword = ''">清除</el-button>
+      <el-button @click="pickerVisible = false">取消</el-button>
+      <el-button type="primary" @click="pickerVisible = false">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <div v-if="aiVisible" class="ai-panel">
+    <div class="ai-panel__hd"><span>AI 助理</span><el-button link type="primary" @click="aiVisible = false">关闭</el-button></div>
+    <div class="ai-panel__bd">
+      <div class="ai-bubble-user">示例用户消息</div>
+      <div class="ai-bubble-bot">示例助理回复（§10 气泡样式）</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/element-plus/dist/locale/zh-cn.min.js"></script>
+<script src="https://unpkg.com/element-plus"></script>
+<script src="https://cdn.jsdelivr.net/npm/xe-utils/dist/xe-utils.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vxe-pc-ui@4/lib/index.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vxe-table@4/lib/index.umd.min.js"></script>
+<script>
+/**
+ * 前端 UI 参考 Demo — 唯一权威：《06-通用模板/Demo技术规范/前端框架及UI规范.md》
+ * 后续业务 Demo 请复制本文件骨架，再接入 PRD 列/表单/数据。
+ */
+const { createApp, ref, computed, reactive, watch, onMounted, onBeforeUnmount, nextTick } = Vue;
+const { ElMessage, ElMessageBox } = ElementPlus;
+
+if (typeof VXETable !== 'undefined') {
+  VXETable.setConfig({ zIndex: 2500, table: { border: true, showOverflow: 'tooltip', rowConfig: { isHover: true } } });
+}
+
+/* §9.3 demoStorage — 项目 Demo 复制时保留，仅改 DEMO_PREFIX */
+const DEMO_PREFIX = 'ui-ref-demo-v1:';
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+function loadDemo(key, seed) {
+  try {
+    const raw = localStorage.getItem(DEMO_PREFIX + key);
+    return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(seed));
+  } catch {
+    return JSON.parse(JSON.stringify(seed));
+  }
+}
+
+function saveDemo(key, data) {
+  try {
+    localStorage.setItem(DEMO_PREFIX + key, JSON.stringify(data));
+  } catch (e) {
+    if (e?.name === 'QuotaExceededError') ElMessage.warning('本地存储已满，请先恢复初始数据');
+  }
+}
+
+function clearAllDemo() {
+  Object.keys(localStorage).filter((k) => k.startsWith(DEMO_PREFIX)).forEach((k) => localStorage.removeItem(k));
+}
+
+function usePersistedRef(key, seed) {
+  const state = ref(loadDemo(key, seed));
+  watch(state, debounce((v) => saveDemo(key, v), 400), { deep: true });
+  return state;
+}
+
+const SAMPLE_STATUSES = ['检验中', '已完成'];
+const INSPECTION_RESULTS = ['合格', '不合格'];
+const MATERIALS = [
+  ['ERP-10001', '无水乙醇 AR 500ml', 'AR 500ml', 'SUP-001'],
+  ['HCL36', '盐酸 36% 1L', '36% 1L', 'SUP-002'],
+  ['MAT-2024-003', '包装纸箱 40×30×25cm', '40×30×25cm', 'SUP-003'],
+  ['ERP-20001', '不锈钢桶 200L', '200L', 'SUP-001'],
+  ['ERP-10005', '丙酮 CP 2.5L', 'CP 2.5L', 'SUP-004'],
+];
+
+const SEED_ROWS = Array.from({ length: 35 }, (_, i) => {
+  const [materialCode, materialName, spec, supplierCode] = MATERIALS[i % MATERIALS.length];
+  const sampleStatus = SAMPLE_STATUSES[i % 3 === 0 ? 0 : 1];
+  const inspectionResult = INSPECTION_RESULTS[i % 4 === 1 ? 1 : 0];
+  const day = String((i % 28) + 1).padStart(2, '0');
+  return {
+    id: String(i + 1),
+    docNo: `BJ202406${String(i + 1).padStart(3, '0')}`,
+    sampleNo: `YP202406${String(i + 1).padStart(3, '0')}`,
+    sampleStatus,
+    inspectionResult,
+    deviationResult: inspectionResult === '不合格' ? '超差' : '—',
+    abnormalDesc: inspectionResult === '不合格' ? '含量偏低' : '—',
+    materialCode,
+    materialName,
+    spec,
+    supplierCode,
+    batchNo: `B2406${day}`,
+    createdAt: `2024-06-${day} ${10 + (i % 8)}:${String((i * 7) % 60).padStart(2, '0')}:00`,
+  };
+});
+
+const COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { type: 'seq', title: '序号', width: 60, fixed: 'left' },
+  { field: 'sampleStatus', title: '样品状态', width: 100, slots: { default: 'sample_status_tag' } },
+  { field: 'inspectionResult', title: '检验结论', width: 100, slots: { default: 'inspection_result_tag' } },
+  { field: 'deviationResult', title: '偏差结论', width: 100 },
+  { field: 'abnormalDesc', title: '异常描述', width: 140 },
+  { field: 'sampleNo', title: '样品编号', width: 140 },
+  { field: 'materialCode', title: '物料编码', width: 140, slots: { default: 'material_code' } },
+  { field: 'materialName', title: '物料名称', width: 180 },
+  { field: 'spec', title: '规格型号', width: 120 },
+  { field: 'supplierCode', title: '供应商编码', width: 120, slots: { default: 'supplier_code' } },
+  { field: 'batchNo', title: '批号', width: 120 },
+  { field: 'createdAt', title: '创建时间', width: 170 },
+  { title: '操作', width: 220, fixed: 'right', slots: { default: 'row_actions' } },
+];
+
+const PICKER_COLUMNS = [
+  { type: 'radio', width: 48 },
+  { field: 'code', title: '物料编码', width: 140 },
+  { field: 'name', title: '物料名称', width: 200 },
+  { field: 'spec', title: '规格', width: 140 },
+  { field: 'status', title: '启用状态', width: 100 },
+];
+
+const PICKER_DATA = [
+  { id: 'p1', code: 'ERP-10001', name: '无水乙醇', spec: 'AR 500ml', status: '启用' },
+  { id: 'p2', code: 'HCL36', name: '盐酸', spec: '36% 1L', status: '启用' },
+  { id: 'p3', code: 'MAT-2024-003', name: '包装纸箱', spec: '40×30×25cm', status: '启用' },
+];
+
+const MENU_ICON_PATHS = {
+  home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z',
+  database: 'M4 6h16v3H4V6zm0 5h16v3H4v-3zm0 5h16v3H4v-3z M6 6v12 M18 6v12',
+  shield: 'M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3zm3 7l-4 4-2-2',
+  clipboard: 'M9 5H7a2 2 0 0 0-2 2v12h12V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 5h6m-3 8h.01',
+  doc: 'M8 4h6l4 4v12H8V4zm6 0v4h4M10 13h6M10 17h4',
+  'plus-circle': 'M12 8v8M8 12h8M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+  hourglass: 'M6 3h12v3l-4 5 4 5v3H6v-3l4-5-4-5V3z',
+  table: 'M4 6h16v12H4V6zm0 4h16M8 6v12M12 6v12M16 6v12',
+  edit: 'M4 20h4l10-10-4-4L4 16v4zM14 6l4 4',
+  grid: 'M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z',
+};
+
+const MenuIcon = {
+  name: 'MenuIcon',
+  props: { name: { type: String, required: true } },
+  template: '<svg class="menu-icon" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path :d="MENU_ICON_PATHS[name]" /></svg>',
+  setup() { return { MENU_ICON_PATHS }; },
+};
+
+const DemoVxeGrid = {
+  name: 'DemoVxeGrid',
+  props: {
+    data: { type: Array, default: () => [] },
+    columns: { type: Array, default: () => [] },
+    selectedIds: { type: Array, default: () => [] },
+    emptyText: { type: String, default: '暂无数据' },
+  },
+  emits: ['update:selectedIds'],
+  template: `
+    <div ref="wrapRef" class="demo-vxe-wrap">
+      <vxe-grid v-if="data.length" ref="gridRef" class="demo-vxe-grid" border stripe show-overflow="tooltip"
+        scroll-x="max-content" :height="gridHeight" :row-config="rowConfig" :column-config="columnConfig"
+        :checkbox-config="checkboxConfig" :columns="columns" :data="data"
+        @checkbox-change="sync" @checkbox-all="sync">
+        <template v-for="(_, name) in $slots" #[name]="scope">
+          <slot :name="name" v-bind="scope || {}"></slot>
+        </template>
+      </vxe-grid>
+      <el-empty v-else :description="emptyText" />
+    </div>
+  `,
+  setup(props, { emit }) {
+    const gridRef = ref(null);
+    const wrapRef = ref(null);
+    const gridHeight = ref(280);
+    let resizeObserver = null;
+    const rowConfig = { keyField: 'id', isHover: true };
+    const columnConfig = { resizable: true };
+    const checkboxConfig = computed(() => ({ highlight: true, reserve: true, checkRowKeys: [...props.selectedIds] }));
+    function sync() {
+      const rows = gridRef.value?.getCheckboxRecords?.() || [];
+      emit('update:selectedIds', rows.map((r) => r.id));
+    }
+    function updateGridHeight() {
+      if (!wrapRef.value) return;
+      gridHeight.value = Math.max(200, wrapRef.value.clientHeight);
+      nextTick(() => gridRef.value?.recalculate?.());
+    }
+    onMounted(() => {
+      updateGridHeight();
+      resizeObserver = new ResizeObserver(updateGridHeight);
+      if (wrapRef.value) resizeObserver.observe(wrapRef.value);
+      window.addEventListener('resize', updateGridHeight);
+    });
+    watch(() => props.data, () => nextTick(() => gridRef.value?.recalculate?.()));
+    onBeforeUnmount(() => {
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', updateGridHeight);
+    });
+    return { gridRef, wrapRef, gridHeight, rowConfig, columnConfig, checkboxConfig, sync };
+  },
+};
+
+const app = createApp({
+  components: { DemoVxeGrid, MenuIcon },
+  setup() {
+    const activeTab = ref('tab1');
+    const queryExpanded = ref(false);
+    const aiVisible = ref(loadDemo('ui:ai-mode', false));
+    watch(aiVisible, (v) => saveDemo('ui:ai-mode', v));
+    const formVisible = ref(false);
+    const formMode = ref('add');
+    const form = reactive({ validValue: null, validUnit: '天' });
+    const pickerVisible = ref(false);
+    const pickerKeyword = ref('');
+    const selectedIds = ref([]);
+    const page = ref(1);
+    const pageSize = ref(20);
+    const tableData = usePersistedRef('sampleRows', SEED_ROWS);
+    const query = reactive({ docNo: '', sampleStatus: '', inspectionResult: '', materialCode: '', supplierCode: '', createdAtStart: '', createdAtEnd: '' });
+    const columns = COLUMNS;
+    const pickerColumns = PICKER_COLUMNS;
+    const pickerData = PICKER_DATA;
+
+    const filtered = computed(() => tableData.value.filter((r) => {
+      if (query.docNo && !r.docNo.includes(query.docNo)) return false;
+      if (query.sampleStatus && r.sampleStatus !== query.sampleStatus) return false;
+      if (query.inspectionResult && r.inspectionResult !== query.inspectionResult) return false;
+      if (query.materialCode && !r.materialCode.includes(query.materialCode)) return false;
+      return true;
+    }));
+
+    const pagedData = computed(() => {
+      const s = (page.value - 1) * pageSize.value;
+      return filtered.value.slice(s, s + pageSize.value);
+    });
+
+    const pageSelectedCount = computed(() => {
+      const pageIds = new Set(pagedData.value.map((r) => r.id));
+      return selectedIds.value.filter((id) => pageIds.has(id)).length;
+    });
+
+    const pendingInspectCount = computed(() => tableData.value.filter((r) => r.sampleStatus === '检验中').length);
+
+    function sampleStatusTagClass(s) {
+      return { 检验中: 'tag-p', 已完成: 'tag-g', 待执行: 'tag-b' }[s] || 'tag-gr';
+    }
+
+    function onQuery() { page.value = 1; selectedIds.value = []; ElMessage.success('已查询'); }
+    function onResetQuery() {
+      Object.assign(query, { docNo: '', sampleStatus: '', inspectionResult: '', materialCode: '', supplierCode: '', createdAtStart: '', createdAtEnd: '' });
+      queryExpanded.value = false; page.value = 1; selectedIds.value = [];
+    }
+    function onBatchDelete() {
+      if (!selectedIds.value.length) { ElMessage.warning('请先勾选数据'); return; }
+      ElMessageBox.confirm('确认删除所选记录？删除后不可恢复。', '删除确认', { confirmButtonText: '确认删除', cancelButtonText: '取消', type: 'warning' })
+        .then(() => {
+          tableData.value = tableData.value.filter((r) => !selectedIds.value.includes(r.id));
+          selectedIds.value = []; page.value = 1; ElMessage.success('删除成功');
+        }).catch(() => {});
+    }
+    function onAdd() { formMode.value = 'add'; formVisible.value = true; }
+    function onEdit() { formMode.value = 'edit'; formVisible.value = true; }
+    function onFormSave() { formVisible.value = false; ElMessage.success('保存成功'); }
+    function onFullscreen() {
+      const el = document.querySelector('.list-area');
+      if (document.fullscreenElement) document.exitFullscreen();
+      else el?.requestFullscreen?.();
+    }
+    function onReset() {
+      clearAllDemo();
+      location.reload();
+    }
+
+    return {
+      ElMessage, activeTab, queryExpanded, aiVisible,
+      formVisible, formMode, form, pickerVisible, pickerKeyword,
+      selectedIds, page, pageSize, query, filtered, pagedData, pageSelectedCount, pendingInspectCount,
+      columns, pickerColumns, pickerData,
+      sampleStatusTagClass, onQuery, onResetQuery, onBatchDelete, onAdd, onEdit, onFormSave, onFullscreen, onReset,
+    };
+  },
+}).use(ElementPlus, { locale: ElementPlusLocaleZhCn });
+if (typeof VxeUI !== 'undefined') app.use(VxeUI);
+if (typeof VXETable !== 'undefined') app.use(VXETable);
+app.mount('#app');
+</script>
+</body>
+</html>

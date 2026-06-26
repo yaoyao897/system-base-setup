@@ -1,0 +1,243 @@
+  <!-- SPC · 规则编辑 -->
+  <el-dialog v-model="spcrFormVisible" title="编辑" width="480px" align-center destroy-on-close append-to-body @closed="resetSpcrForm">
+    <el-form ref="spcrFormRef" :model="spcrForm" label-width="96px" v-if="spcrEditing">
+      <p style="margin:0 0 12px;color:#666">{{ spcrEditing.ruleName }} · {{ spcrEditing.basis }}</p>
+      <el-form-item v-if="spcrEditing.ruleType === 'outer'" label="*[m] =">
+        <el-input-number v-model="spcrForm.m" :min="1" :step="1" :precision="0" controls-position="right" style="width:100%" :placeholder="'输入数字，整数，初始默认为“' + spcrEditing.defaultM + '”'" />
+      </el-form-item>
+      <template v-else-if="spcrEditing.ruleType === 'mnA' || spcrEditing.ruleType === 'mnC'">
+        <el-form-item label="*[n] =">
+          <el-input-number v-model="spcrForm.n" :min="1" :step="1" :precision="0" controls-position="right" style="width:100%" :placeholder="'输入数字，整数，初始默认为“' + spcrEditing.defaultN + '”'" />
+        </el-form-item>
+        <el-form-item label="*[m] =">
+          <el-input-number v-model="spcrForm.m" :min="1" :step="1" :precision="0" controls-position="right" style="width:100%" :placeholder="'输入数字，整数，初始默认为“' + spcrEditing.defaultM + '”'" />
+        </el-form-item>
+      </template>
+      <el-form-item v-else label="*[n] =">
+        <el-input-number v-model="spcrForm.n" :min="1" :step="1" :precision="0" controls-position="right" style="width:100%" :placeholder="'输入数字，整数，初始默认为“' + spcrEditing.defaultN + '”'" />
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="spcrFormVisible = false">取消</el-button>
+      <el-button type="primary" @click="onSpcrFormSave">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <!-- SPC · 检验-判异授权 -->
+  <el-dialog v-model="spciaFormVisible" class="demo-dialog--biz" :title="spciaFormMode === 'edit' ? '编辑' : '新增'" :width="'min(96vw, 1280px)'" top="4vh" align-center destroy-on-close append-to-body @closed="resetSpciaForm">
+    <el-form ref="spciaFormRef" :model="spciaForm" label-width="108px">
+      <el-row :gutter="16">
+        <el-col :span="8"><el-form-item label="启用状态" required><el-switch v-model="spciaForm.enableStatus" active-value="启用" inactive-value="禁用" /></el-form-item></el-col>
+        <el-col :span="8"><el-form-item label="授权编码" required><el-input v-model="spciaForm.code" :disabled="spciaFormMode === 'edit'" placeholder="请输入" /></el-form-item></el-col>
+        <el-col :span="8"><el-form-item label="授权名称" required><el-input v-model="spciaForm.name" placeholder="请输入" /></el-form-item></el-col>
+      </el-row>
+      <el-form-item label="备注"><el-input v-model="spciaForm.remark" type="textarea" :rows="2" placeholder="选填" /></el-form-item>
+      <el-form-item label="授权规则" required>
+        <el-checkbox-group v-model="spciaForm.rules">
+          <el-checkbox v-for="n in spcrRuleCurrentNames" :key="n" :label="n">{{ n }}</el-checkbox>
+        </el-checkbox-group>
+      </el-form-item>
+      <div class="demo-form-section__title"><span>检验方案 + 检验项目</span></div>
+      <el-row :gutter="12" class="demo-spc-auth-panels">
+        <el-col :span="10">
+          <div style="border:1px solid #e8e8e8;border-radius:8px;padding:8px">
+            <div class="demo-form-list-title">检验方案</div>
+            <spcia-plan-panel
+              :plans="spciaDisplayPlans"
+              :plan-columns="spciaPlanColumns"
+              :active-plan-id="spciaActivePlanId"
+              :keyword="spciaPlanKeyword"
+              :plan-check-state="spciaPlanCheckState"
+              @update:keyword="spciaPlanKeyword = $event"
+              @select="onSpciaSelectPlan"
+              @toggle-check="onSpciaPlanCheckToggle"
+            ></spcia-plan-panel>
+          </div>
+        </el-col>
+        <el-col :span="14">
+          <div style="border:1px solid #e8e8e8;border-radius:8px;padding:8px">
+            <div class="demo-form-list-title">检验项目<span v-if="spciaVisiblePlanIds.length" style="margin-left:8px;font-weight:400;color:#909399;font-size:12px">已展示 {{ spciaVisiblePlanIds.length }} 个方案<span v-if="spciaActivePlanId"> · 当前：{{ spciaActivePlanName }}</span></span></div>
+            <template v-if="spciaVisiblePlanIds.length">
+              <el-row :gutter="8" style="margin-bottom:8px">
+                <el-col :span="6"><el-input v-model="spciaItemPlanKeyword" clearable placeholder="所属方案（模糊查询）" /></el-col>
+                <el-col :span="6"><el-input v-model="spciaItemCodeKeyword" clearable placeholder="检验项编码（模糊查询）" /></el-col>
+                <el-col :span="6"><el-input v-model="spciaItemNameKeyword" clearable placeholder="检验项名称（模糊查询）" /></el-col>
+                <el-col :span="6">
+                  <el-select v-model="spciaItemCategoryFilter" multiple collapse-tags filterable clearable placeholder="所属检验类（模糊查询，多选）" style="width:100%">
+                    <el-option v-for="c in IQIT_CATEGORY_NAMES" :key="c" :label="c" :value="c" />
+                  </el-select>
+                </el-col>
+              </el-row>
+              <demo-vxe-grid
+                :data="spciaDisplayItems"
+                :columns="spciaItemColumns"
+                :selected-ids="spciaSelectedItemRowKeys"
+                :fixed-height="320"
+                empty-text="暂无检验项"
+                @update:selected-ids="onSpciaDisplayItemIdsChange"
+              />
+            </template>
+            <p v-else class="demo-hint">请先在左侧勾选检验方案，或点击方案行后勾选检验项</p>
+          </div>
+        </el-col>
+      </el-row>
+      <template v-if="spciaFormMode === 'edit'">
+        <el-form-item label="创建人"><span class="demo-readonly">{{ spciaForm.createdBy }}</span></el-form-item>
+        <el-form-item label="创建时间"><span class="demo-readonly">{{ spciaForm.createdAt }}</span></el-form-item>
+      </template>
+    </el-form>
+    <template #footer>
+      <el-button @click="spciaFormVisible = false">取消</el-button>
+      <el-button type="primary" @click="onSpciaFormSave">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <!-- SPC · 中控-判异授权 -->
+  <el-dialog v-model="spccaFormVisible" class="demo-dialog--biz" :title="spccaFormMode === 'edit' ? '编辑' : '新增'" :width="'min(96vw, 1280px)'" top="4vh" align-center destroy-on-close append-to-body @closed="resetSpccaForm">
+    <el-form ref="spccaFormRef" :model="spccaForm" label-width="108px">
+      <el-row :gutter="16">
+        <el-col :span="8"><el-form-item label="启用状态" required><el-switch v-model="spccaForm.enableStatus" active-value="启用" inactive-value="禁用" /></el-form-item></el-col>
+        <el-col :span="8"><el-form-item label="授权编码" required><el-input v-model="spccaForm.code" :disabled="spccaFormMode === 'edit'" placeholder="请输入" /></el-form-item></el-col>
+        <el-col :span="8"><el-form-item label="授权名称" required><el-input v-model="spccaForm.name" placeholder="请输入" /></el-form-item></el-col>
+      </el-row>
+      <el-form-item label="备注"><el-input v-model="spccaForm.remark" type="textarea" :rows="2" placeholder="选填" /></el-form-item>
+      <el-form-item label="授权规则" required>
+        <el-checkbox-group v-model="spccaForm.rules">
+          <el-checkbox v-for="n in spcrRuleCurrentNames" :key="'c'+n" :label="n">{{ n }}</el-checkbox>
+        </el-checkbox-group>
+      </el-form-item>
+      <div class="demo-hint" style="margin-bottom:8px">采集方案 + 采集项目</div>
+      <el-row :gutter="12">
+        <el-col :span="10">
+          <div style="border:1px solid #e8e8e8;border-radius:8px;padding:8px">
+            <el-input v-model="spccaPlanKeyword" clearable placeholder="采集方案（模糊）" style="margin-bottom:8px" />
+            <div v-for="p in spccaFilteredPlans" :key="p.id" style="padding:6px 8px;cursor:pointer;border-radius:6px;margin-bottom:4px" :style="spccaActivePlanId === p.id ? 'background:#ecf5ff' : ''" @click="onSpccaSelectPlan(p)">
+              <span>{{ p.name }}</span>
+              <el-tag size="small" type="info" style="margin-left:8px">{{ spccaPlanSelectedCount[p.id] || 0 }}</el-tag>
+            </div>
+          </div>
+        </el-col>
+        <el-col :span="14">
+          <div style="border:1px solid #e8e8e8;border-radius:8px;padding:8px" v-if="spccaActivePlanId">
+            <el-input v-model="spccaItemKeyword" clearable placeholder="采集项名称（模糊）" style="margin-bottom:8px" />
+            <el-checkbox-group v-model="spccaBindingForPlan(spccaActivePlanId).itemIds">
+              <div v-for="it in spccaActivePlanItems" :key="it.id" style="margin-bottom:4px">
+                <el-checkbox :label="it.id">{{ it.code }} / {{ it.name }} / {{ it.unit || '—' }}</el-checkbox>
+              </div>
+            </el-checkbox-group>
+          </div>
+          <p v-else class="demo-hint">请先在左侧选择采集方案</p>
+        </el-col>
+      </el-row>
+      <template v-if="spccaFormMode === 'edit'">
+        <el-form-item label="创建人"><span class="demo-readonly">{{ spccaForm.createdBy }}</span></el-form-item>
+        <el-form-item label="创建时间"><span class="demo-readonly">{{ spccaForm.createdAt }}</span></el-form-item>
+      </template>
+    </el-form>
+    <template #footer>
+      <el-button @click="spccaFormVisible = false">取消</el-button>
+      <el-button type="primary" @click="onSpccaFormSave">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <!-- SPC · 检验-SPC查询方案 -->
+  <el-dialog v-model="spciqFormVisible" class="demo-dialog--biz" :title="spciqFormMode === 'edit' ? '编辑' : '新增'" :width="'min(96vw, 1280px)'" top="4vh" align-center destroy-on-close append-to-body @closed="resetSpciqForm">
+    <el-form ref="spciqFormRef" :model="spciqForm" label-width="128px">
+      <el-row :gutter="16">
+        <el-col :span="8"><el-form-item label="方案编码" required><el-input v-model="spciqForm.code" :disabled="spciqFormMode === 'edit'" placeholder="输入,唯一" /></el-form-item></el-col>
+        <el-col :span="8"><el-form-item label="方案名称" required><el-input v-model="spciqForm.name" placeholder="请输入" /></el-form-item></el-col>
+        <el-col :span="8"><el-form-item label="备注"><el-input v-model="spciqForm.remark" placeholder="选填" /></el-form-item></el-col>
+      </el-row>
+      <div class="demo-hint" style="margin:8px 0">条件配置</div>
+      <el-table :data="spciqForm.conditions" border size="small" style="width:100%">
+        <el-table-column label="节点名称" min-width="100"><template #default="{ row }"><el-input v-model="row.nodeName" placeholder="必填" /></template></el-table-column>
+        <el-table-column label="报检单类型" min-width="120"><template #default="{ row }">
+          <el-select v-model="row.inspectDocType" placeholder="必选" style="width:100%">
+            <el-option v-for="t in IQSP_INSPECT_DOC_TYPES" :key="t" :label="t" :value="t" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="日期范围" min-width="200"><template #default="{ row }">
+          <el-date-picker v-model="row.dateRange" type="daterange" value-format="YYYY-MM-DD" range-separator="至" start-placeholder="起" end-placeholder="止" style="width:100%" />
+        </template></el-table-column>
+        <el-table-column label="物料信息" min-width="140"><template #default="{ row }">
+          <el-select v-model="row.materialId" clearable filterable placeholder="选填" style="width:100%">
+            <el-option v-for="m in spciqMaterialOptions" :key="m.id" :label="m.code + ' ' + m.name" :value="m.id" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="采样点" min-width="120"><template #default="{ row }">
+          <el-select v-model="row.samplePointId" clearable filterable placeholder="选填" style="width:100%">
+            <el-option v-for="s in spciqSamplePointOptions" :key="s.id" :label="s.name" :value="s.id" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="检验方案" min-width="120"><template #default="{ row }">
+          <el-select v-model="row.planId" clearable filterable placeholder="选择" style="width:100%" @change="row.itemIds = []">
+            <el-option v-for="p in spciqEnabledPlans" :key="p.id" :label="p.name" :value="p.id" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="检验项" min-width="160"><template #default="{ row }">
+          <el-select v-model="row.itemIds" multiple collapse-tags filterable :disabled="!row.planId" placeholder="随方案" style="width:100%">
+            <el-option v-for="it in spciqPlanItems(row.planId)" :key="it.id" :label="it.name" :value="it.id" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="操作" width="64" fixed="right"><template #default="{ $index }">
+          <el-button link type="danger" @click="onSpciqRemoveCondition($index)">删</el-button>
+        </template></el-table-column>
+      </el-table>
+      <el-button style="margin-top:8px" @click="onSpciqAddCondition">增行</el-button>
+    </el-form>
+    <template #footer>
+      <el-button @click="spciqFormVisible = false">取消</el-button>
+      <el-button type="primary" @click="onSpciqFormSave">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <!-- SPC · 中控-SPC查询方案 -->
+  <el-dialog v-model="spccqFormVisible" class="demo-dialog--biz" :title="spccqFormMode === 'edit' ? '编辑' : '新增'" :width="'min(96vw, 1280px)'" top="4vh" align-center destroy-on-close append-to-body @closed="resetSpccqForm">
+    <el-form ref="spccqFormRef" :model="spccqForm" label-width="128px">
+      <el-row :gutter="16">
+        <el-col :span="8"><el-form-item label="方案编码" required><el-input v-model="spccqForm.code" :disabled="spccqFormMode === 'edit'" placeholder="输入,唯一" /></el-form-item></el-col>
+        <el-col :span="8"><el-form-item label="方案名称" required><el-input v-model="spccqForm.name" placeholder="请输入" /></el-form-item></el-col>
+        <el-col :span="8"><el-form-item label="备注"><el-input v-model="spccqForm.remark" placeholder="选填" /></el-form-item></el-col>
+      </el-row>
+      <div class="demo-hint" style="margin:8px 0">条件配置（采集方案 / 采集项）</div>
+      <el-table :data="spccqForm.conditions" border size="small" style="width:100%">
+        <el-table-column label="节点名称" min-width="100"><template #default="{ row }"><el-input v-model="row.nodeName" placeholder="必填" /></template></el-table-column>
+        <el-table-column label="报检单类型" min-width="120"><template #default="{ row }">
+          <el-select v-model="row.inspectDocType" placeholder="必选" style="width:100%">
+            <el-option v-for="t in IQSP_INSPECT_DOC_TYPES" :key="'cq'+t" :label="t" :value="t" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="日期范围" min-width="200"><template #default="{ row }">
+          <el-date-picker v-model="row.dateRange" type="daterange" value-format="YYYY-MM-DD" range-separator="至" style="width:100%" />
+        </template></el-table-column>
+        <el-table-column label="物料信息" min-width="140"><template #default="{ row }">
+          <el-select v-model="row.materialId" clearable filterable style="width:100%">
+            <el-option v-for="m in spciqMaterialOptions" :key="'cm'+m.id" :label="m.code + ' ' + m.name" :value="m.id" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="采样点" min-width="120"><template #default="{ row }">
+          <el-select v-model="row.samplePointId" clearable filterable style="width:100%">
+            <el-option v-for="s in spciqSamplePointOptions" :key="'cs'+s.id" :label="s.name" :value="s.id" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="采集方案" min-width="120"><template #default="{ row }">
+          <el-select v-model="row.planId" clearable filterable style="width:100%" @change="row.itemIds = []">
+            <el-option v-for="p in SEED_SPC_CAPTURE_PLANS" :key="p.id" :label="p.name" :value="p.id" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="采集项" min-width="160"><template #default="{ row }">
+          <el-select v-model="row.itemIds" multiple collapse-tags :disabled="!row.planId" style="width:100%">
+            <el-option v-for="it in spccqPlanItems(row.planId)" :key="it.id" :label="it.name" :value="it.id" />
+          </el-select>
+        </template></el-table-column>
+        <el-table-column label="操作" width="64"><template #default="{ $index }">
+          <el-button link type="danger" @click="onSpccqRemoveCondition($index)">删</el-button>
+        </template></el-table-column>
+      </el-table>
+      <el-button style="margin-top:8px" @click="onSpccqAddCondition">增行</el-button>
+    </el-form>
+    <template #footer>
+      <el-button @click="spccqFormVisible = false">取消</el-button>
+      <el-button type="primary" @click="onSpccqFormSave">确定</el-button>
+    </template>
+  </el-dialog>

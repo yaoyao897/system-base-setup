@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="130px" height="130px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="BGPattern" patternUnits="userSpaceOnUse" alignment="0 0" imageRepeat="None" />
+    <mask fill="white" id="Clip163">
+      <path d="M 24 94  L 36 94  L 36 106  L 24 106  L 24 94  Z M 24 24  L 36 24  L 36 36  L 24 36  L 24 24  Z M 94 24  L 106 24  L 106 36  L 94 36  L 94 24  Z M 12 82  L 12 118  L 48 118  L 48 82  L 12 82  Z M 12 12  L 12 48  L 48 48  L 48 12  L 12 12  Z M 82 12  L 82 48  L 118 48  L 118 12  L 82 12  Z M 0 71  L 59 71  L 59 130  L 0 130  L 0 71  Z M 94 118  L 106 118  L 106 130  L 94 130  L 94 118  Z M 118 118  L 130 118  L 130 130  L 118 130  L 118 118  Z M 118 71  L 130 71  L 130 106  L 94 106  L 94 94  L 82 94  L 82 130  L 71 130  L 71 71  L 106 71  L 106 82  L 118 82  L 118 71  Z M 0 0  L 59 0  L 59 59  L 0 59  L 0 0  Z M 71 0  L 130 0  L 130 59  L 71 59  L 71 0  Z " fill-rule="evenodd" />
+    </mask>
+  </defs>
+  <g transform="matrix(1 0 0 1 -356 -117 )">
+    <path d="M 24 94  L 36 94  L 36 106  L 24 106  L 24 94  Z M 24 24  L 36 24  L 36 36  L 24 36  L 24 24  Z M 94 24  L 106 24  L 106 36  L 94 36  L 94 24  Z M 12 82  L 12 118  L 48 118  L 48 82  L 12 82  Z M 12 12  L 12 48  L 48 48  L 48 12  L 12 12  Z M 82 12  L 82 48  L 118 48  L 118 12  L 82 12  Z M 0 71  L 59 71  L 59 130  L 0 130  L 0 71  Z M 94 118  L 106 118  L 106 130  L 94 130  L 94 118  Z M 118 118  L 130 118  L 130 130  L 118 130  L 118 118  Z M 118 71  L 130 71  L 130 106  L 94 106  L 94 94  L 82 94  L 82 130  L 71 130  L 71 71  L 106 71  L 106 82  L 118 82  L 118 71  Z M 0 0  L 59 0  L 59 59  L 0 59  L 0 0  Z M 71 0  L 130 0  L 130 59  L 71 59  L 71 0  Z " fill-rule="nonzero" fill="rgba(85, 85, 85, 1)" stroke="none" transform="matrix(1 0 0 1 356 117 )" class="fill" />
+    <path d="M 24 94  L 36 94  L 36 106  L 24 106  L 24 94  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 24 24  L 36 24  L 36 36  L 24 36  L 24 24  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 94 24  L 106 24  L 106 36  L 94 36  L 94 24  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 12 82  L 12 118  L 48 118  L 48 82  L 12 82  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 12 12  L 12 48  L 48 48  L 48 12  L 12 12  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 82 12  L 82 48  L 118 48  L 118 12  L 82 12  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 0 71  L 59 71  L 59 130  L 0 130  L 0 71  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 94 118  L 106 118  L 106 130  L 94 130  L 94 118  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 118 118  L 130 118  L 130 130  L 118 130  L 118 118  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 118 71  L 130 71  L 130 106  L 94 106  L 94 94  L 82 94  L 82 130  L 71 130  L 71 71  L 106 71  L 106 82  L 118 82  L 118 71  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 0 0  L 59 0  L 59 59  L 0 59  L 0 0  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+    <path d="M 71 0  L 130 0  L 130 59  L 71 59  L 71 0  Z " stroke-width="0" stroke-dasharray="0" stroke="rgba(255, 255, 255, 0)" fill="none" transform="matrix(1 0 0 1 356 117 )" class="stroke" mask="url(#Clip163)" />
+  </g>
+</svg>

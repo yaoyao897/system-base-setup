@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="330px" height="115px" viewBox="109 20 330 115" xmlns="http://www.w3.org/2000/svg">
+  <path d="M 1 1  L 329 1  L 329 114  L 1 114  L 1 1  Z " fill-rule="nonzero" fill="rgba(255, 255, 255, 1)" stroke="none" transform="matrix(1 0 0 1 109 20 )" class="fill" />
+  <path d="M 0.5 1  L 0.5 114  " stroke-width="1" stroke-dasharray="0" stroke="rgba(121, 121, 121, 1)" fill="none" transform="matrix(1 0 0 1 109 20 )" class="stroke" />
+  <path d="M 0 0.5  L 330 0.5  " stroke-width="1" stroke-dasharray="0" stroke="rgba(121, 121, 121, 1)" fill="none" transform="matrix(1 0 0 1 109 20 )" class="stroke" />
+  <path d="M 329.5 1  L 329.5 114  " stroke-width="1" stroke-dasharray="0" stroke="rgba(121, 121, 121, 1)" fill="none" transform="matrix(1 0 0 1 109 20 )" class="stroke" />
+  <path d="M 0 114.5  L 330 114.5  " stroke-width="1" stroke-dasharray="0" stroke="rgba(121, 121, 121, 1)" fill="none" transform="matrix(1 0 0 1 109 20 )" class="stroke" />
+</svg>

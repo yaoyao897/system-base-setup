@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="22px" height="20px" preserveAspectRatio="xMinYMid meet" viewBox="1770 375 22 18" xmlns="http://www.w3.org/2000/svg">
+  <g transform="matrix(-1 -0 -0 -1 3562 768 )">
+    <path d="M 0 0.5  L 1477.9999944702622 0.5  " stroke-width="1" stroke-dasharray="0" stroke="rgba(121, 121, 121, 1)" fill="none" transform="matrix(1 0 0 1 303 384 )" class="stroke" />
+    <path d="M 1472.9464466094066 -4.146446609406726  L 1477.5928932188133 0.5  L 1472.9464466094066 5.146446609406726  L 1473.6535533905933 5.853553390593274  L 1478.6535533905933 0.8535533905932737  L 1479.0071067811866 0.5  L 1478.6535533905933 0.14644660940672627  L 1473.6535533905933 -4.853553390593274  L 1472.9464466094066 -4.146446609406726  Z " fill-rule="nonzero" fill="rgba(121, 121, 121, 1)" stroke="none" transform="matrix(1 0 0 1 303 384 )" class="arrowhead" />
+  </g>
+</svg>
