@@ -2984,50 +2984,18 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
 
         <!-- 仓库（含库位 Tab） -->
         <div class="page-panel" v-else-if="currentMenu === 'warehouse'">
-          <div class="page-tabs">
-            <el-tabs v-model="whActiveTab" @tab-change="onWhTabChange">
-              <el-tab-pane name="warehouse" label="仓库" />
-              <el-tab-pane name="location" label="库位" />
-            </el-tabs>
-          </div>
           <section class="query-area">
             <div class="query-area__row">
               <div class="query-area__fields">
-                <el-form :inline="true" class="query-form" v-if="whActiveTab === 'warehouse'">
-                  <el-form-item label="仓库编码"><el-input v-model="whWhQuery.code" clearable placeholder="请输入" /></el-form-item>
-                  <el-form-item label="仓库名称"><el-input v-model="whWhQuery.name" clearable placeholder="请输入" /></el-form-item>
+                <el-form :inline="true" class="query-form">
+                  <el-form-item label="仓库编码"><el-input v-model="whQuery.code" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仓库名称"><el-input v-model="whQuery.name" clearable placeholder="请输入" /></el-form-item>
                   <template v-if="whQueryExpanded">
-                    <el-form-item label="仓库位置"><el-input v-model="whWhQuery.location" clearable placeholder="请输入" /></el-form-item>
                     <el-form-item label="启用状态">
-                      <el-select v-model="whWhQuery.enableStatus" clearable placeholder="全部" style="width:180px">
+                      <el-select v-model="whQuery.enableStatus" clearable placeholder="全部" style="width:180px">
                         <el-option label="全部" value="" /><el-option label="启用" value="启用" /><el-option label="禁用" value="禁用" />
                       </el-select>
                     </el-form-item>
-                    <el-form-item label="创建人"><el-input v-model="whWhQuery.createdBy" clearable placeholder="请输入" /></el-form-item>
-                    <el-form-item label="创建时间起"><el-date-picker v-model="whWhQuery.createdAtStart" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:180px" /></el-form-item>
-                    <el-form-item label="创建时间止"><el-date-picker v-model="whWhQuery.createdAtEnd" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:180px" /></el-form-item>
-                  </template>
-                </el-form>
-                <el-form :inline="true" class="query-form" v-else>
-                  <el-form-item label="库位编码"><el-input v-model="whLocQuery.code" clearable placeholder="请输入" /></el-form-item>
-                  <el-form-item label="库位名称"><el-input v-model="whLocQuery.name" clearable placeholder="请输入" /></el-form-item>
-                  <template v-if="whQueryExpanded">
-                    <el-form-item label="所属仓库">
-                      <el-select v-model="whLocQuery.warehouseId" clearable filterable placeholder="全部" style="width:180px">
-                        <el-option label="全部" value="" />
-                        <el-option v-for="w in whWarehouseTableData" :key="w.id" :label="`${w.code} / ${w.name}`" :value="w.id" />
-                      </el-select>
-                    </el-form-item>
-                    <el-form-item label="库位位置"><el-input v-model="whLocQuery.location" clearable placeholder="请输入" /></el-form-item>
-                    <el-form-item label="ERP仓库编码"><el-input v-model="whLocQuery.erpWarehouseCode" clearable placeholder="请输入" /></el-form-item>
-                    <el-form-item label="启用状态">
-                      <el-select v-model="whLocQuery.enableStatus" clearable placeholder="全部" style="width:180px">
-                        <el-option label="全部" value="" /><el-option label="启用" value="启用" /><el-option label="禁用" value="禁用" />
-                      </el-select>
-                    </el-form-item>
-                    <el-form-item label="创建人"><el-input v-model="whLocQuery.createdBy" clearable placeholder="请输入" /></el-form-item>
-                    <el-form-item label="创建时间起"><el-date-picker v-model="whLocQuery.createdAtStart" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:180px" /></el-form-item>
-                    <el-form-item label="创建时间止"><el-date-picker v-model="whLocQuery.createdAtEnd" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:180px" /></el-form-item>
                   </template>
                 </el-form>
               </div>
@@ -3041,19 +3009,12 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <section class="list-area">
             <div class="list-toolbar">
               <div class="list-toolbar__info">
-                <span class="list-toolbar__title">{{ whActiveTab === 'warehouse' ? '仓库' : '库位' }}</span>
+                <span class="list-toolbar__title">仓库列表</span>
                 <span class="list-toolbar__sel">已选: {{ whSelectedIds.length }} (当页已选: {{ whPageSelectedCount }})</span>
               </div>
               <div class="list-toolbar__actions">
                 <el-button type="primary" @click="onWhAdd">新增</el-button>
-                <el-button @click="ElMessage.info('模板导入（示例）')">导入数据</el-button>
-                <el-button @click="onWhExport">导出数据</el-button>
-                <el-button type="danger" @click="onWhBatchDelete">批量删除</el-button>
-                <div class="list-toolbar__icons">
-                  <el-tooltip content="刷新"><button type="button" class="icon-btn" @click="onWhQuery">⟳</button></el-tooltip>
-                  <el-tooltip content="列设置"><button type="button" class="icon-btn" @click="ElMessage.info('列设置（基线能力）')">☰</button></el-tooltip>
-                  <el-tooltip content="表格设置"><button type="button" class="icon-btn" @click="ElMessage.info('表格设置（基线能力）')">⚙</button></el-tooltip>
-                </div>
+                <el-button type="danger" :disabled="!whSelectedIds.length" @click="onWhBatchDelete">批量删除</el-button>
               </div>
             </div>
             <div class="list-body">
@@ -3066,15 +3027,16 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 <template #dash="{ row, column }">
                   <span>{{ row[column.field] || '—' }}</span>
                 </template>
-                <template #warehouse_ref="{ row }">
-                  <span>{{ formatWarehouseRef(row.warehouseId) }}</span>
-                </template>
                 <template #enable_status_tag="{ row }">
                   <span class="tag" :class="row.enableStatus === '启用' ? 'tag-g' : 'tag-gr'">{{ row.enableStatus }}</span>
                 </template>
                 <template #wh_row_actions="{ row }">
                   <div class="row-op">
                     <el-button link type="primary" @click="onWhEdit(row)">编辑</el-button>
+                    <el-button link type="primary" @click="onWhCopy(row)">复制</el-button>
+                    <el-button link type="primary" @click="onWhDetail(row)">详情</el-button>
+                    <el-button v-if="row.enableStatus === '启用'" link type="primary" @click="onWhToggleStatus(row)">禁用</el-button>
+                    <el-button v-else link type="primary" @click="onWhToggleStatus(row)">启用</el-button>
                   </div>
                 </template>
               </demo-vxe-grid>
@@ -3083,8 +3045,8 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   v-model:current-page="whPage"
                   v-model:page-size="whPageSize"
                   :total="whFiltered.length"
-                    :page-sizes="[20, 50, 100]"
-                  layout="prev, pager, next, sizes, jumper, ->, total"
+                  :page-sizes="[20, 50, 100]"
+                  layout="total, sizes, prev, pager, next, jumper"
                 >
                   <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
@@ -6414,72 +6376,58 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
     </template>
   </el-dialog>
 
-  <el-dialog v-model="whFormVisible" class="demo-dialog--biz" :title="whFormTitle" width="720px" top="10vh" align-center destroy-on-close append-to-body @closed="resetWhForm">
-    <el-form v-if="whActiveTab === 'warehouse'" ref="whWarehouseFormRef" :model="whWarehouseForm" :rules="whWarehouseRules" label-width="110px">
-      <el-form-item label="仓库编码" prop="code">
-        <el-input v-model="whWarehouseForm.code" :disabled="whFormMode === 'edit'" placeholder="请输入" />
-      </el-form-item>
-      <el-form-item label="仓库名称" prop="name">
-        <el-input v-model="whWarehouseForm.name" placeholder="请输入" />
-      </el-form-item>
-      <el-form-item label="仓库位置">
-        <el-input v-model="whWarehouseForm.location" placeholder="选填" />
-      </el-form-item>
-      <el-form-item label="仓库用途">
-        <el-input v-model="whWarehouseForm.purpose" placeholder="选填" />
-      </el-form-item>
-      <el-form-item label="启用状态" prop="enableStatus">
-        <el-radio-group v-model="whWarehouseForm.enableStatus">
-          <el-radio label="启用">启用</el-radio>
-          <el-radio label="禁用">禁用</el-radio>
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item label="备注">
-        <el-input v-model="whWarehouseForm.remark" type="textarea" :rows="2" placeholder="选填" />
-      </el-form-item>
-      <template v-if="whFormMode === 'edit'">
-        <el-form-item label="创建人"><span class="demo-readonly">{{ whWarehouseForm.createdBy }}</span></el-form-item>
-        <el-form-item label="创建时间"><span class="demo-readonly">{{ whWarehouseForm.createdAt }}</span></el-form-item>
-      </template>
-    </el-form>
-    <el-form v-else ref="whLocationFormRef" :model="whLocationForm" :rules="whLocationRules" label-width="110px">
-      <el-form-item label="库位编码" prop="code">
-        <el-input v-model="whLocationForm.code" :disabled="whFormMode === 'edit'" placeholder="请输入" />
-      </el-form-item>
-      <el-form-item label="库位名称" prop="name">
-        <el-input v-model="whLocationForm.name" placeholder="请输入" />
-      </el-form-item>
-      <el-form-item label="所属仓库" prop="warehouseId">
-        <el-select v-model="whLocationForm.warehouseId" filterable placeholder="请选择启用仓库" style="width:100%">
-          <el-option v-for="w in whLocationWarehouseOptions" :key="w.id" :label="`${w.code} / ${w.name}`" :value="w.id" />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="库位位置">
-        <el-input v-model="whLocationForm.location" placeholder="选填" />
-      </el-form-item>
-      <el-form-item label="库位用途">
-        <el-input v-model="whLocationForm.purpose" placeholder="选填" />
-      </el-form-item>
-      <el-form-item label="ERP仓库编码">
-        <el-input v-model="whLocationForm.erpWarehouseCode" placeholder="选填" />
-      </el-form-item>
-      <el-form-item label="启用状态" prop="enableStatus">
-        <el-radio-group v-model="whLocationForm.enableStatus">
-          <el-radio label="启用">启用</el-radio>
-          <el-radio label="禁用">禁用</el-radio>
-        </el-radio-group>
-      </el-form-item>
-      <el-form-item label="备注">
-        <el-input v-model="whLocationForm.remark" type="textarea" :rows="2" placeholder="选填" />
-      </el-form-item>
-      <template v-if="whFormMode === 'edit'">
-        <el-form-item label="创建人"><span class="demo-readonly">{{ whLocationForm.createdBy }}</span></el-form-item>
-        <el-form-item label="创建时间"><span class="demo-readonly">{{ whLocationForm.createdAt }}</span></el-form-item>
-      </template>
+  <el-dialog v-model="whFormVisible" class="demo-dialog--biz" :title="whFormTitle" width="960px" top="8vh" align-center destroy-on-close append-to-body @closed="resetWhForm">
+    <el-form ref="whFormRef" :model="whForm" :rules="whRules" label-width="128px">
+      <div class="demo-form-grid">
+        <el-form-item label="仓库编码" prop="code">
+          <el-input v-model="whForm.code" placeholder="请输入" />
+        </el-form-item>
+        <el-form-item label="仓库名称" prop="name">
+          <el-input v-model="whForm.name" placeholder="请输入" />
+        </el-form-item>
+        <el-form-item label="仓库位置">
+          <el-input v-model="whForm.location" placeholder="选填" />
+        </el-form-item>
+        <el-form-item label="仓库用途">
+          <el-input v-model="whForm.purpose" placeholder="选填" />
+        </el-form-item>
+        <el-form-item label="启用状态" prop="enableStatus">
+          <el-switch v-model="whForm.enableStatus" active-value="启用" inactive-value="禁用" active-text="启用" inactive-text="禁用"></el-switch>
+        </el-form-item>
+        <el-form-item label="备注" class="span-2">
+          <el-input v-model="whForm.remark" type="textarea" :rows="2" maxlength="100" show-word-limit placeholder="100字符内" />
+        </el-form-item>
+        <template v-if="whFormMode === 'edit'">
+          <el-form-item label="创建人"><span class="demo-readonly">{{ whForm.createdBy }}</span></el-form-item>
+          <el-form-item label="创建时间"><span class="demo-readonly">{{ whForm.createdAt }}</span></el-form-item>
+          <el-form-item label="新增人"><span class="demo-readonly">{{ whForm.lastModifiedBy || whForm.createdBy }}</span></el-form-item>
+          <el-form-item label="新增时间"><span class="demo-readonly">{{ whForm.lastModifiedAt || whForm.createdAt }}</span></el-form-item>
+        </template>
+      </div>
     </el-form>
     <template #footer>
       <el-button @click="whFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onWhFormSave">确定</el-button>
+    </template>
+  </el-dialog>
+
+  <el-dialog v-model="whDetailVisible" class="demo-dialog--biz" title="仓库详情" width="960px" top="8vh" align-center destroy-on-close append-to-body>
+    <div class="demo-form-grid">
+      <el-form-item label="仓库编码"><span class="demo-readonly">{{ whDetail.code }}</span></el-form-item>
+      <el-form-item label="仓库名称"><span class="demo-readonly">{{ whDetail.name }}</span></el-form-item>
+      <el-form-item label="仓库位置"><span class="demo-readonly">{{ whDetail.location || '—' }}</span></el-form-item>
+      <el-form-item label="仓库用途"><span class="demo-readonly">{{ whDetail.purpose || '—' }}</span></el-form-item>
+      <el-form-item label="备注" class="span-2"><span class="demo-readonly">{{ whDetail.remark || '—' }}</span></el-form-item>
+      <el-form-item label="启用状态">
+        <span class="tag" :class="whDetail.enableStatus === '启用' ? 'tag-g' : 'tag-gr'">{{ whDetail.enableStatus }}</span>
+      </el-form-item>
+      <el-form-item label="创建人"><span class="demo-readonly">{{ whDetail.createdBy }}</span></el-form-item>
+      <el-form-item label="创建时间"><span class="demo-readonly">{{ whDetail.createdAt }}</span></el-form-item>
+      <el-form-item label="新增人"><span class="demo-readonly">{{ whDetail.lastModifiedBy || whDetail.createdBy }}</span></el-form-item>
+      <el-form-item label="新增时间"><span class="demo-readonly">{{ whDetail.lastModifiedAt || whDetail.createdAt }}</span></el-form-item>
+    </div>
+    <template #footer>
+      <el-button @click="whDetailVisible = false">关闭</el-button>
     </template>
   </el-dialog>
 
@@ -11066,33 +11014,19 @@ function emptyDictItemForm() {
 
 const WH_WAREHOUSE_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
-  { type: 'seq', title: '序号', width: 60 },
-  { field: 'code', title: '仓库编码', width: 140, fixed: 'left', showOverflow: 'tooltip' },
+  { field: 'code', title: '仓库编码', width: 140, showOverflow: 'tooltip' },
   { field: 'name', title: '仓库名称', width: 160, showOverflow: 'tooltip' },
-  { field: 'location', title: '仓库位置', width: 160, showOverflow: 'tooltip' },
-  { field: 'purpose', title: '仓库用途', width: 120, slots: { default: 'dash' } },
+  { field: 'location', title: '仓库位置', width: 200, showOverflow: 'tooltip' },
+  { field: 'purpose', title: '仓库用途', width: 200, showOverflow: 'tooltip' },
+  { field: 'remark', title: '备注', width: 160, slots: { default: 'dash' }, showOverflow: 'tooltip' },
   { field: 'enableStatus', title: '启用状态', width: 100, slots: { default: 'enable_status_tag' } },
-  { field: 'remark', title: '备注', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
   { field: 'createdBy', title: '创建人', width: 100 },
-  { field: 'createdAt', title: '创建时间', width: 170 },
-  { title: '操作', width: 100, fixed: 'right', slots: { default: 'wh_row_actions' } },
+  { field: 'createdAt', title: '创建时间', width: 160 },
+  { field: 'lastModifiedBy', title: '新增人', width: 100, slots: { default: 'dash' } },
+  { field: 'lastModifiedAt', title: '新增时间', width: 160, slots: { default: 'dash' } },
+  { title: '操作', width: 180, fixed: 'right', slots: { default: 'wh_row_actions' } },
 ];
 
-const WH_LOCATION_COLUMNS = [
-  { type: 'checkbox', width: 48, fixed: 'left' },
-  { type: 'seq', title: '序号', width: 60 },
-  { field: 'code', title: '库位编码', width: 140, fixed: 'left', showOverflow: 'tooltip' },
-  { field: 'name', title: '库位名称', width: 160, showOverflow: 'tooltip' },
-  { field: 'warehouseId', title: '所属仓库', width: 160, slots: { default: 'warehouse_ref' }, showOverflow: 'tooltip' },
-  { field: 'location', title: '库位位置', width: 140, showOverflow: 'tooltip' },
-  { field: 'purpose', title: '库位用途', width: 120, slots: { default: 'dash' } },
-  { field: 'erpWarehouseCode', title: 'ERP仓库编码', width: 140, slots: { default: 'dash' } },
-  { field: 'enableStatus', title: '启用状态', width: 100, slots: { default: 'enable_status_tag' } },
-  { field: 'remark', title: '备注', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
-  { field: 'createdBy', title: '创建人', width: 100 },
-  { field: 'createdAt', title: '创建时间', width: 170 },
-  { title: '操作', width: 100, fixed: 'right', slots: { default: 'wh_row_actions' } },
-];
 
 function buildSeedWarehouses() {
   const templates = [
@@ -11110,51 +11044,20 @@ function buildSeedWarehouses() {
     enableStatus,
     remark,
     createdBy: ['张三', '李四', '王五'][i % 3],
-    createdAt: `2023-08-${String(7 + i).padStart(2, '0')} ${9 + i}:10`,
-    referenced: i === 0,
-  })).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
-}
-
-function buildSeedLocations(warehouses) {
-  const whRaw = warehouses.find((w) => w.code === 'WH-RAW')?.id || warehouses[0]?.id;
-  const whFg = warehouses.find((w) => w.code === 'WH-FG')?.id || warehouses[1]?.id;
-  const templates = [
-    [whRaw, 'LOC-A01', 'A-01-01', 'A区1排1列', '存储', 'ERP-RAW-01', '启用', ''],
-    [whRaw, 'LOC-A02', 'A-01-02', 'A区1排2列', '存储', '', '启用', ''],
-    [whFg, 'LOC-B01', 'B-01-01', 'B区1排1列', '拣货', 'ERP-FG-01', '启用', ''],
-    [whFg, 'LOC-B02', 'B-01-02', 'B区1排2列', '存储', '', '禁用', ''],
-  ];
-  return templates.map(([warehouseId, code, name, location, purpose, erpWarehouseCode, enableStatus, remark], i) => ({
-    id: `loc-${i + 1}`,
-    warehouseId,
-    code,
-    name,
-    location,
-    purpose,
-    erpWarehouseCode,
-    enableStatus,
-    remark,
-    createdBy: ['张三', '李四'][i % 2],
-    createdAt: `2023-09-${String(10 + i).padStart(2, '0')} 14:${String(20 + i * 5).padStart(2, '0')}`,
+    createdAt: `2023-08-${String(7 + i).padStart(2, '0')} ${9 + i}:10:00`,
+    lastModifiedBy: ['李四', '王五', '张三'][i % 3],
+    lastModifiedAt: `2024-03-${String(12 + i).padStart(2, '0')} 14:${String(30 + i * 5).padStart(2, '0')}:00`,
     referenced: i === 0,
   })).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
 
 const SEED_WAREHOUSES = buildSeedWarehouses();
-const SEED_LOCATIONS = buildSeedLocations(SEED_WAREHOUSES);
 
 function emptyWhWarehouseForm() {
   return {
     id: '', code: '', name: '', location: '', purpose: '', remark: '',
-    enableStatus: '启用', createdBy: '当前用户', createdAt: '', referenced: false,
-  };
-}
-
-function emptyWhLocationForm() {
-  return {
-    id: '', warehouseId: '', code: '', name: '', location: '', purpose: '',
-    erpWarehouseCode: '', remark: '', enableStatus: '启用',
-    createdBy: '当前用户', createdAt: '', referenced: false,
+    enableStatus: '启用', createdBy: '当前用户', createdAt: '',
+    lastModifiedBy: '', lastModifiedAt: '', referenced: false,
   };
 }
 
@@ -15720,118 +15623,42 @@ const app = createApp({
       return '暂无数据';
     });
 
-    const whActiveTab = ref('warehouse');
     const whQueryExpanded = ref(false);
     const whFormVisible = ref(false);
     const whFormMode = ref('add');
-    const whWarehouseFormRef = ref(null);
-    const whLocationFormRef = ref(null);
-    const whWarehouseForm = reactive(emptyWhWarehouseForm());
-    const whLocationForm = reactive(emptyWhLocationForm());
-    const whWarehouseTableData = usePersistedRef('warehouses', SEED_WAREHOUSES);
-    const whLocationTableData = usePersistedRef('locations', SEED_LOCATIONS);
-    const whWhQuery = reactive({
-      code: '', name: '', location: '', enableStatus: '',
-      createdBy: '', createdAtStart: '', createdAtEnd: '',
+    const whFormRef = ref(null);
+    const whForm = reactive(emptyWhWarehouseForm());
+    const whTableData = usePersistedRef('warehouses', SEED_WAREHOUSES);
+    const whQuery = reactive({
+      code: '', name: '', enableStatus: '',
     });
-    const whLocQuery = reactive({
-      code: '', name: '', warehouseId: '', location: '', erpWarehouseCode: '',
-      enableStatus: '', createdBy: '', createdAtStart: '', createdAtEnd: '',
-    });
-    const whWhSelectedIds = ref([]);
-    const whLocSelectedIds = ref([]);
-    const whWhPage = ref(1);
-    const whLocPage = ref(1);
-    const whWhPageSize = ref(20);
-    const whLocPageSize = ref(20);
+    const whSelectedIds = ref([]);
+    const whPage = ref(1);
+    const whPageSize = ref(20);
 
-    const whColumns = computed(() => (
-      whActiveTab.value === 'warehouse' ? WH_WAREHOUSE_COLUMNS : WH_LOCATION_COLUMNS
-    ));
-    const whSelectedIds = computed({
-      get() { return whActiveTab.value === 'warehouse' ? whWhSelectedIds.value : whLocSelectedIds.value; },
-      set(v) {
-        if (whActiveTab.value === 'warehouse') whWhSelectedIds.value = v;
-        else whLocSelectedIds.value = v;
-      },
-    });
-    const whPage = computed({
-      get() { return whActiveTab.value === 'warehouse' ? whWhPage.value : whLocPage.value; },
-      set(v) {
-        if (whActiveTab.value === 'warehouse') whWhPage.value = v;
-        else whLocPage.value = v;
-      },
-    });
-    const whPageSize = computed({
-      get() { return whActiveTab.value === 'warehouse' ? whWhPageSize.value : whLocPageSize.value; },
-      set(v) {
-        if (whActiveTab.value === 'warehouse') whWhPageSize.value = v;
-        else whLocPageSize.value = v;
-      },
-    });
+    const whColumns = WH_WAREHOUSE_COLUMNS;
 
     const whFormTitle = computed(() => {
-      const isWh = whActiveTab.value === 'warehouse';
-      const entity = isWh ? '仓库' : '库位';
-      return whFormMode.value === 'edit' ? `编辑${entity}` : `新增${entity}`;
+      if (whFormMode.value === 'edit') return '编辑仓库';
+      if (whFormMode.value === 'copy') return '复制仓库';
+      return '新增仓库';
     });
 
-    const whWarehouseRules = {
-      code: [{ required: true, message: '请输入仓库编码', trigger: 'blur' }],
-      name: [{ required: true, message: '请输入仓库名称', trigger: 'blur' }],
-      enableStatus: [{ required: true, message: '请选择启用状态', trigger: 'change' }],
-    };
-    const whLocationRules = {
-      code: [{ required: true, message: '请输入库位编码', trigger: 'blur' }],
-      name: [{ required: true, message: '请输入库位名称', trigger: 'blur' }],
-      warehouseId: [{ required: true, message: '请选择所属仓库', trigger: 'change' }],
-      enableStatus: [{ required: true, message: '请选择启用状态', trigger: 'change' }],
+    const whRules = {
+      code: [{ required: true, message: '请填写仓库编码', trigger: 'blur' }],
+      name: [{ required: true, message: '请填写仓库名称', trigger: 'blur' }],
+      enableStatus: [{ required: true, message: '请设置启用状态', trigger: 'change' }],
     };
 
-    const whEnabledWarehouses = computed(() => whWarehouseTableData.value.filter((w) => w.enableStatus === '启用'));
-
-    const whLocationWarehouseOptions = computed(() => {
-      const enabled = whEnabledWarehouses.value;
-      if (whFormMode.value === 'edit' && whLocationForm.warehouseId) {
-        const cur = whWarehouseTableData.value.find((w) => w.id === whLocationForm.warehouseId);
-        if (cur && !enabled.some((w) => w.id === cur.id)) return [cur, ...enabled];
-      }
-      return enabled;
-    });
-
-    const whWhFiltered = computed(() => {
-      const list = whWarehouseTableData.value.filter((r) => {
-        if (whWhQuery.code && !r.code.includes(whWhQuery.code)) return false;
-        if (whWhQuery.name && !r.name.includes(whWhQuery.name)) return false;
-        if (whWhQuery.location && !(r.location || '').includes(whWhQuery.location)) return false;
-        if (whWhQuery.enableStatus && r.enableStatus !== whWhQuery.enableStatus) return false;
-        if (whWhQuery.createdBy && !r.createdBy.includes(whWhQuery.createdBy)) return false;
-        if (whWhQuery.createdAtStart && r.createdAt.slice(0, 10) < whWhQuery.createdAtStart) return false;
-        if (whWhQuery.createdAtEnd && r.createdAt.slice(0, 10) > whWhQuery.createdAtEnd) return false;
+    const whFiltered = computed(() => {
+      const list = whTableData.value.filter((r) => {
+        if (whQuery.code && !r.code.includes(whQuery.code)) return false;
+        if (whQuery.name && !r.name.includes(whQuery.name)) return false;
+        if (whQuery.enableStatus && r.enableStatus !== whQuery.enableStatus) return false;
         return true;
       });
       return [...list].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
     });
-
-    const whLocFiltered = computed(() => {
-      const list = whLocationTableData.value.filter((r) => {
-        if (whLocQuery.code && !r.code.includes(whLocQuery.code)) return false;
-        if (whLocQuery.name && !r.name.includes(whLocQuery.name)) return false;
-        if (whLocQuery.warehouseId && r.warehouseId !== whLocQuery.warehouseId) return false;
-        if (whLocQuery.location && !(r.location || '').includes(whLocQuery.location)) return false;
-        if (whLocQuery.erpWarehouseCode && !(r.erpWarehouseCode || '').includes(whLocQuery.erpWarehouseCode)) return false;
-        if (whLocQuery.enableStatus && r.enableStatus !== whLocQuery.enableStatus) return false;
-        if (whLocQuery.createdBy && !r.createdBy.includes(whLocQuery.createdBy)) return false;
-        if (whLocQuery.createdAtStart && r.createdAt.slice(0, 10) < whLocQuery.createdAtStart) return false;
-        if (whLocQuery.createdAtEnd && r.createdAt.slice(0, 10) > whLocQuery.createdAtEnd) return false;
-        return true;
-      });
-      return [...list].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
-    });
-
-    const whFiltered = computed(() => (
-      whActiveTab.value === 'warehouse' ? whWhFiltered.value : whLocFiltered.value
-    ));
 
     const whPagedData = computed(() => {
       const s = (whPage.value - 1) * whPageSize.value;
@@ -15841,6 +15668,13 @@ const app = createApp({
     const whPageSelectedCount = computed(() => {
       const pageIds = new Set(whPagedData.value.map((r) => r.id));
       return whSelectedIds.value.filter((id) => pageIds.has(id)).length;
+    });
+
+    const whDetailVisible = ref(false);
+    const whDetail = reactive({
+      code: '', name: '', location: '', purpose: '', remark: '',
+      enableStatus: '', createdBy: '', createdAt: '',
+      lastModifiedBy: '', lastModifiedAt: '',
     });
 
     const swActiveTab = ref('warehouse');
@@ -15913,7 +15747,7 @@ const app = createApp({
 
     const swAvailableWarehouses = computed(() => {
       const configured = new Set(swWhTableData.value.map((r) => r.warehouseId));
-      return whWarehouseTableData.value.filter((w) => w.enableStatus === '启用' && !configured.has(w.id));
+      return whTableData.value.filter((w) => w.enableStatus === '启用' && !configured.has(w.id));
     });
 
     const swAvailableMaterials = computed(() => {
@@ -16148,7 +15982,7 @@ const app = createApp({
     }
 
     function formatWarehouseRef(warehouseId) {
-      const w = whWarehouseTableData.value.find((x) => x.id === warehouseId);
+      const w = whTableData.value.find((x) => x.id === warehouseId);
       return w ? `${w.code} / ${w.name}` : '—';
     }
 
@@ -18313,149 +18147,88 @@ const app = createApp({
       });
     }
 
-    function onWhTabChange() {
-      whQueryExpanded.value = false;
-      whWhPage.value = 1;
-      whLocPage.value = 1;
-      whWhSelectedIds.value = [];
-      whLocSelectedIds.value = [];
-      Object.assign(whWhQuery, {
-        code: '', name: '', location: '', enableStatus: '',
-        createdBy: '', createdAtStart: '', createdAtEnd: '',
-      });
-      Object.assign(whLocQuery, {
-        code: '', name: '', warehouseId: '', location: '', erpWarehouseCode: '',
-        enableStatus: '', createdBy: '', createdAtStart: '', createdAtEnd: '',
-      });
-    }
     function onWhQuery() {
       whPage.value = 1;
       whSelectedIds.value = [];
     }
     function onWhResetQuery() {
-      if (whActiveTab.value === 'warehouse') {
-        Object.assign(whWhQuery, {
-          code: '', name: '', location: '', enableStatus: '',
-          createdBy: '', createdAtStart: '', createdAtEnd: '',
-        });
-      } else {
-        Object.assign(whLocQuery, {
-          code: '', name: '', warehouseId: '', location: '', erpWarehouseCode: '',
-          enableStatus: '', createdBy: '', createdAtStart: '', createdAtEnd: '',
-        });
-      }
+      Object.assign(whQuery, { code: '', name: '', enableStatus: '' });
       whQueryExpanded.value = false;
       whPage.value = 1;
       whSelectedIds.value = [];
     }
     function onWhBatchDelete() {
-      if (!whSelectedIds.value.length) { ElMessage.warning('请先勾选数据'); return; }
-      const isWh = whActiveTab.value === 'warehouse';
-      if (isWh) {
-        const blocked = whWarehouseTableData.value.filter((r) => {
-          if (!whSelectedIds.value.includes(r.id)) return false;
-          if (r.referenced) return true;
-          return whLocationTableData.value.some((l) => l.warehouseId === r.id);
-        });
-        if (blocked.length) { ElMessage.warning('当前数据已被业务引用，不可删除'); return; }
-      } else {
-        const blocked = whLocationTableData.value.filter((r) => whSelectedIds.value.includes(r.id) && r.referenced);
-        if (blocked.length) { ElMessage.warning('当前数据已被业务引用，不可删除'); return; }
-      }
-      ElMessageBox.confirm('确认删除所选数据？删除后不可恢复。', '删除确认', {
+      if (!whSelectedIds.value.length) { ElMessage.warning('请先勾选要删除的数据'); return; }
+      const blocked = whTableData.value.filter((r) => whSelectedIds.value.includes(r.id) && r.referenced);
+      if (blocked.length) { ElMessage.warning('此数据正在使用，不可删除'); return; }
+      ElMessageBox.confirm('确认删除所选仓库？删除后不可恢复。若数据被其他业务引用，则无法删除。', '删除确认', {
         confirmButtonText: '确认删除', cancelButtonText: '取消', type: 'warning',
       }).then(() => {
-        if (isWh) {
-          whWarehouseTableData.value = whWarehouseTableData.value.filter((r) => !whSelectedIds.value.includes(r.id));
-        } else {
-          whLocationTableData.value = whLocationTableData.value.filter((r) => !whSelectedIds.value.includes(r.id));
-        }
+        whTableData.value = whTableData.value.filter((r) => !whSelectedIds.value.includes(r.id));
         whSelectedIds.value = [];
         whPage.value = 1;
-        ElMessage.success('删除成功');
+        ElMessage.success('仓库已删除');
       }).catch(() => {});
     }
-    function onWhExport() {
-      const count = whSelectedIds.value.length || whFiltered.value.length;
-      if (!count) { ElMessage.warning('暂无数据可导出'); return; }
-      ElMessage.success('导出任务已创建，请稍后在下载中心查看');
-    }
     function resetWhForm() {
-      Object.assign(whWarehouseForm, emptyWhWarehouseForm());
-      Object.assign(whLocationForm, emptyWhLocationForm());
-      whWarehouseFormRef.value?.clearValidate?.();
-      whLocationFormRef.value?.clearValidate?.();
+      Object.assign(whForm, emptyWhWarehouseForm());
+      whFormRef.value?.clearValidate?.();
     }
     function onWhAdd() {
       whFormMode.value = 'add';
       resetWhForm();
-      if (whActiveTab.value === 'location' && whEnabledWarehouses.value.length) {
-        whLocationForm.warehouseId = whEnabledWarehouses.value[0].id;
-      }
       whFormVisible.value = true;
     }
     function onWhEdit(row) {
       whFormMode.value = 'edit';
-      resetWhForm();
-      if (whActiveTab.value === 'warehouse') {
-        Object.assign(whWarehouseForm, emptyWhWarehouseForm(), JSON.parse(JSON.stringify(row)));
-      } else {
-        Object.assign(whLocationForm, emptyWhLocationForm(), JSON.parse(JSON.stringify(row)));
-      }
+      Object.assign(whForm, emptyWhWarehouseForm(), JSON.parse(JSON.stringify(row)));
       whFormVisible.value = true;
     }
+    function onWhCopy(row) {
+      whFormMode.value = 'copy';
+      Object.assign(whForm, emptyWhWarehouseForm(), JSON.parse(JSON.stringify(row)));
+      whForm.code = '';
+      whForm.id = '';
+      whFormVisible.value = true;
+    }
+    function onWhDetail(row) {
+      Object.assign(whDetail, JSON.parse(JSON.stringify(row)));
+      whDetailVisible.value = true;
+    }
+    function onWhToggleStatus(row) {
+      const idx = whTableData.value.findIndex((r) => r.id === row.id);
+      if (idx < 0) return;
+      const newStatus = row.enableStatus === '启用' ? '禁用' : '启用';
+      whTableData.value[idx].enableStatus = newStatus;
+      ElMessage.success(newStatus === '启用' ? '仓库已启用' : '仓库已禁用');
+    }
     function onWhFormSave() {
-      const isWh = whActiveTab.value === 'warehouse';
-      const formRef = isWh ? whWarehouseFormRef : whLocationFormRef;
-      formRef.value?.validate?.((ok) => {
+      whFormRef.value?.validate?.((ok) => {
         if (!ok) return;
-        if (isWh) {
-          const scope = whWarehouseTableData.value;
-          if (whFormMode.value !== 'edit') {
-            if (scope.find((r) => r.code === whWarehouseForm.code)) { ElMessage.warning('仓库编码已存在'); return; }
-          }
-          if (scope.find((r) => r.name === whWarehouseForm.name && r.id !== whWarehouseForm.id)) {
-            ElMessage.warning('仓库名称已存在'); return;
-          }
-          const payload = JSON.parse(JSON.stringify(whWarehouseForm));
-          if (whFormMode.value === 'edit') {
-            const idx = scope.findIndex((r) => r.id === whWarehouseForm.id);
-            if (idx >= 0) whWarehouseTableData.value[idx] = payload;
-          } else {
-            payload.id = `wh-${Date.now()}`;
-            payload.createdAt = formatDemoDateTime(new Date());
-            payload.createdBy = '当前用户';
-            payload.referenced = false;
-            whWarehouseTableData.value.unshift(payload);
-          }
+        const scope = whTableData.value;
+        const dupCode = scope.find((r) => r.code === whForm.code && r.id !== whForm.id);
+        if (dupCode) { ElMessage.warning('仓库编码已存在，请重新输入'); return; }
+        const payload = JSON.parse(JSON.stringify(whForm));
+        if (whFormMode.value === 'edit') {
+          payload.lastModifiedBy = '当前用户';
+          payload.lastModifiedAt = formatDemoDateTime(new Date());
+          const idx = scope.findIndex((r) => r.id === whForm.id);
+          if (idx >= 0) whTableData.value[idx] = payload;
+          ElMessage.success('仓库已保存');
         } else {
-          const enabled = whEnabledWarehouses.value.some((w) => w.id === whLocationForm.warehouseId);
-          const original = whFormMode.value === 'edit'
-            ? whLocationTableData.value.find((r) => r.id === whLocationForm.id) : null;
-          const keepOriginalWh = original && whLocationForm.warehouseId === original.warehouseId;
-          if (!enabled && !keepOriginalWh) { ElMessage.warning('请选择启用状态的所属仓库'); return; }
-          const scope = whLocationTableData.value;
-          if (whFormMode.value !== 'edit') {
-            if (scope.find((r) => r.code === whLocationForm.code)) { ElMessage.warning('库位编码已存在'); return; }
-          }
-          if (scope.find((r) => r.name === whLocationForm.name && r.id !== whLocationForm.id)) {
-            ElMessage.warning('库位名称已存在'); return;
-          }
-          const payload = JSON.parse(JSON.stringify(whLocationForm));
-          if (whFormMode.value === 'edit') {
-            const idx = scope.findIndex((r) => r.id === whLocationForm.id);
-            if (idx >= 0) whLocationTableData.value[idx] = payload;
-          } else {
-            payload.id = `loc-${Date.now()}`;
-            payload.createdAt = formatDemoDateTime(new Date());
-            payload.createdBy = '当前用户';
-            payload.referenced = false;
-            whLocationTableData.value.unshift(payload);
-          }
+          payload.id = `wh-${Date.now()}`;
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          payload.createdAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+          payload.createdBy = '当前用户';
+          payload.lastModifiedBy = '当前用户';
+          payload.lastModifiedAt = payload.createdAt;
+          payload.referenced = false;
+          whTableData.value.unshift(payload);
+          ElMessage.success(whFormMode.value === 'copy' ? '仓库已复制新增' : '仓库已新增');
         }
         whFormVisible.value = false;
         whPage.value = 1;
-        ElMessage.success('保存成功');
       });
     }
 
@@ -18523,7 +18296,7 @@ const app = createApp({
       swMatFormRef.value?.clearValidate?.();
     }
     function onSwWhWarehousePick(warehouseId) {
-      const w = whWarehouseTableData.value.find((x) => x.id === warehouseId);
+      const w = whTableData.value.find((x) => x.id === warehouseId);
       if (!w) return;
       swWhForm.code = w.code;
       swWhForm.name = w.name;
@@ -18567,7 +18340,7 @@ const app = createApp({
               ElMessage.warning('该仓库已配置预警');
               return;
             }
-            const w = whWarehouseTableData.value.find((x) => x.id === swWhForm.warehouseId);
+            const w = whTableData.value.find((x) => x.id === swWhForm.warehouseId);
             if (!w || w.enableStatus !== '启用') {
               ElMessage.warning('请选择启用状态的仓库');
               return;
@@ -21139,7 +20912,7 @@ const app = createApp({
     const biqCustomerOptions = computed(() => cusTableData.value.filter((c) => c.enableStatus === '启用'));
     const biqTeamOptions = computed(() => iqtTableData.value.filter((t) => t.enableStatus === '启用'));
     const biqSamplePointOptions = computed(() => iqspTableData.value.filter((p) => p.enableStatus === '启用'));
-    const biqWarehouseOptions = computed(() => whWarehouseTableData.value.filter((w) => w.enableStatus === '启用').map((w) => w.name));
+    const biqWarehouseOptions = computed(() => whTableData.value.filter((w) => w.enableStatus === '启用').map((w) => w.name));
     const biqEnabledMaterials = computed(() => tableData.value.filter((m) => m.enableStatus === '启用').map((m) => ({
       ...m, categoryName: CATEGORIES.find((c) => c.id === m.categoryId)?.name || '—',
     })));
@@ -23162,12 +22935,12 @@ const app = createApp({
       onDictTypeQuery, onSelectDictType, onDictTypeAdd, onDictTypeEdit, onDictTypeFormSave, resetDictTypeForm, onDictTypeDelete,
       onDictQuery, onDictResetQuery, onDictBatchDelete, onDictExport,
       onDictAdd, onDictEdit, onDictItemFormSave, resetDictItemForm,
-      whActiveTab, whQueryExpanded, whWhQuery, whLocQuery, whWarehouseTableData,
+      whQueryExpanded, whQuery, whTableData,
       whFiltered, whPagedData, whColumns, whSelectedIds, whPage, whPageSize, whPageSelectedCount,
-      whFormVisible, whFormMode, whFormTitle, whWarehouseFormRef, whLocationFormRef,
-      whWarehouseForm, whLocationForm, whWarehouseRules, whLocationRules, whEnabledWarehouses, whLocationWarehouseOptions,
-      formatWarehouseRef, onWhTabChange, onWhQuery, onWhResetQuery, onWhBatchDelete, onWhExport,
-      onWhAdd, onWhEdit, onWhFormSave, resetWhForm,
+      whFormVisible, whFormMode, whFormTitle, whFormRef, whForm, whRules,
+      whDetailVisible, whDetail,
+      onWhQuery, onWhResetQuery, onWhBatchDelete,
+      onWhAdd, onWhEdit, onWhCopy, onWhDetail, onWhToggleStatus, onWhFormSave, resetWhForm,
       swActiveTab, swQueryExpanded, swWhQuery, swMatQuery, swFiltered, swPagedData, swColumns,
       swSelectedIds, swPage, swPageSize, swPageSelectedCount,
       swFormVisible, swFormMode, swFormTitle, swWhFormRef, swMatFormRef,
