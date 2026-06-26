@@ -847,6 +847,44 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </el-menu-item>
           </el-sub-menu>
         </el-sub-menu>
+        <el-sub-menu index="cylinder-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">钢瓶管理</span>
+          </template>
+          <el-menu-item index="cyl-flow-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">钢瓶流转履历</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-order-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">充装订单</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-frame-assembly-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">瓶框拆装</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-valve-assembly-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">阀门拆装</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-fill-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">钢瓶充装</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-pack-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">钢瓶包装</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-annual-inspect-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">待年检清单</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-annual-do-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">钢瓶年检</span>
+          </el-menu-item>
+        </el-sub-menu>
       </el-menu>
       <el-menu v-else :key="'app-' + menuActive" :default-active="menuActive" :default-openeds="['wms-mgmt', 'wms-empty-pack']" background-color="#FFFFFF" text-color="#262626" active-text-color="#1A4099" @select="onMenuSelect">
         <el-menu-item index="app-home" disabled>
@@ -5247,6 +5285,785 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           </el-dialog>
         </div>
 
+
+<!-- 钢瓶流转履历 -->
+      <div class="page-panel" v-else-if="currentMenu === 'cylflow'">
+        <div class="query-card">
+          <el-form :model="cylFlowQuery" label-width="100px">
+            <el-form-item label="条码号">
+              <el-input v-model="cylFlowQuery.barcode" placeholder="请输入条码号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="钢瓶编号">
+              <el-input v-model="cylFlowQuery.cylNo" placeholder="请输入钢瓶编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="业务类型">
+              <el-select v-model="cylFlowQuery.bizType" placeholder="请选择" clearable>
+                <el-option v-for="t in CYL_FLOW_BIZ_TYPES" :key="t" :label="t" :value="t"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="单号">
+              <el-input v-model="cylFlowQuery.docNo" placeholder="请输入单号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="客户信息">
+              <el-input v-model="cylFlowQuery.custInfo" placeholder="请输入客供信息" clearable></el-input>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="onCylFlowQuery">查询</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
+        <div class="list-card">
+          <div class="list-toolbar">
+            <div class="left">
+              <el-alert v-for="(n,i) in DEV_NOTES_CYL_FLOW" :key="i" :title="n" type="info" :closable="false" style="margin-right:8px;margin-bottom:0;padding:0 10px;font-size:12px;height:28px;line-height:28px;" show-icon></el-alert>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid ref="cylFlowGridRef" v-model:data="cylFlowPagedData" :columns="CYL_FLOW_COLUMNS" :loading="false" :highlight-current-row="false" :show-header-overflow="true" :show-overflow="'tooltip'" row-key="id" class="vxe-grid-round-stripe" column-key-flag>
+              <template #cylflow_biztype="{ row }">
+                <span class="tag" :class="CYL_FLOW_BIZ_TYPE_TAG[row.bizType] || 'tag-gray'">{{ row.bizType }}</span>
+              </template>
+              <template #cylflow_docno="{ row }">
+                <template v-if="row.docNo">
+                  <el-link type="primary" @click="onCylFlowRowQuery(row)">{{ row.docNo }}</el-link>
+                </template>
+                <template v-else>-</template>
+              </template>
+              <template #dash="{ row }">
+                <template v-if="row.batchNo">{{ row.batchNo }}</template>
+                <template v-else>-</template>
+              </template>
+              <template #cylflow_row_op="{ row }">
+                <el-button type="primary" size="small" link @click="onCylFlowRowQuery(row)">关联查询</el-button>
+              </template>
+              <template #empty>
+                <el-empty description="暂无数据"></el-empty>
+              </template>
+            </demo-vxe-grid>
+          </div>
+          <div class="list-pager">
+            <el-pagination
+              v-model:current-page="cylFlowPage"
+              v-model:page-size="cylFlowPageSize"
+              :page-sizes="[10,20,50,100]"
+              layout="total,sizes,prev,pager,next,jumper"
+              :total="cylFlowFiltered.length">
+            </el-pagination>
+          </div>
+        </div>
+        <el-dialog v-model="cylFlowDialogVisible" :title="cylFlowDialogMode === 'detail' ? '关联查询详情' : ''" width="700px" :align-center="true" destroy-on-close>
+          <el-descriptions :column="2" border size="small">
+            <el-descriptions-item label="条码号">{{ cylFlowDialogData.barcode }}</el-descriptions-item>
+            <el-descriptions-item label="钢瓶编号">{{ cylFlowDialogData.cylNo }}</el-descriptions-item>
+            <el-descriptions-item label="业务类型">{{ cylFlowDialogData.bizType }}</el-descriptions-item>
+            <el-descriptions-item label="业务名称">{{ cylFlowDialogData.bizName }}</el-descriptions-item>
+            <el-descriptions-item label="单号">{{ cylFlowDialogData.docNo }}</el-descriptions-item>
+            <el-descriptions-item label="批号">{{ cylFlowDialogData.batchNo || '-' }}</el-descriptions-item>
+            <el-descriptions-item label="关联客供信息">{{ cylFlowDialogData.custInfo || '-' }}</el-descriptions-item>
+            <el-descriptions-item label="操作人">{{ cylFlowDialogData.operator }}</el-descriptions-item>
+            <el-descriptions-item label="操作时间" :span="2">{{ cylFlowDialogData.operateAt }}</el-descriptions-item>
+          </el-descriptions>
+        </el-dialog>
+      </div>
+
+<!-- 充装订单 -->
+      <div class="page-panel" v-else-if="currentMenu === 'cylorder'">
+        <div class="query-card">
+          <el-form :model="cylOrderQuery" label-width="100px">
+            <el-form-item label="订单编号">
+              <el-input v-model="cylOrderQuery.orderNo" placeholder="请输入订单编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="客户名称">
+              <el-input v-model="cylOrderQuery.custName" placeholder="请输入客户名称" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="单据状态">
+              <el-select v-model="cylOrderQuery.status" placeholder="请选择" clearable>
+                <el-option v-for="o in CYL_ORDER_STATUS_OPTIONS" :key="o.value" :label="o.label" :value="o.value"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="物料名称">
+              <el-input v-model="cylOrderQuery.productName" placeholder="请输入物料名称" clearable></el-input>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="onCylOrderQuery">查询</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
+        <div class="list-card">
+          <div class="list-toolbar">
+            <div class="left">
+              <el-button type="primary" @click="onCylOrderAdd">新增</el-button>
+              <el-alert v-for="(n,i) in DEV_NOTES_CYL_ORDER" :key="i" :title="n" type="info" :closable="false" style="margin-right:8px;margin-bottom:0;padding:0 10px;font-size:12px;height:28px;line-height:28px;" show-icon></el-alert>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid ref="cylOrderGridRef" v-model:data="cylOrderPagedData" :columns="CYL_ORDER_COLUMNS" :loading="false" :highlight-current-row="false" :show-header-overflow="true" :show-overflow="'tooltip'" row-key="id" class="vxe-grid-round-stripe" column-key-flag>
+              <template #dash="{ row }">
+                <template v-if="row.orderType">{{ row.orderType }}</template>
+                <template v-else>-</template>
+              </template>
+              <template #cylorder_status="{ row }">
+                <span class="tag" :class="CYL_ORDER_STATUS_TAG[row.status] || 'tag-gray'">{{ CYL_ORDER_STATUS_OPTIONS.find(o=>o.value===row.status)?.label || row.status }}</span>
+              </template>
+              <template #cylorder_row_op="{ row }">
+                <el-button type="primary" size="small" link @click="onCylOrderDetail(row)">详情</el-button>
+                <el-button type="primary" size="small" link @click="onCylOrderEdit(row)">编辑</el-button>
+                <el-button v-if="row.status === 'pending'" type="success" size="small" link @click="onCylOrderAudit(row)">审核</el-button>
+                <el-button type="danger" size="small" link @click="onCylOrderDelete(row)">删除</el-button>
+              </template>
+              <template #empty>
+                <el-empty description="暂无数据"></el-empty>
+              </template>
+            </demo-vxe-grid>
+          </div>
+          <div class="list-pager">
+            <el-pagination
+              v-model:current-page="cylOrderPage"
+              v-model:page-size="cylOrderPageSize"
+              :page-sizes="[10,20,50,100]"
+              layout="total,sizes,prev,pager,next,jumper"
+              :total="cylOrderFiltered.length">
+            </el-pagination>
+          </div>
+        </div>
+        <el-dialog v-model="cylOrderDialogVisible" :title="cylOrderDialogMode === 'add' ? '新增充装订单' : cylOrderDialogMode === 'edit' ? '编辑充装订单' : '充装订单详情'" width="800px" :align-center="true" destroy-on-close>
+          <el-form :model="cylOrderDialogData" label-width="100px" :disabled="cylOrderDialogMode === 'detail'">
+            <el-row :gutter="20">
+              <el-col :span="12">
+                <el-form-item label="订单编号">
+                  <el-input v-model="cylOrderDialogData.orderNo" placeholder="请输入订单编号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="订单类型">
+                  <el-input v-model="cylOrderDialogData.orderType" placeholder="请输入订单类型"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="客户名称">
+                  <el-input v-model="cylOrderDialogData.custName" placeholder="请输入客户名称"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="单据状态">
+                  <el-select v-model="cylOrderDialogData.status" placeholder="请选择">
+                    <el-option v-for="o in CYL_ORDER_STATUS_OPTIONS" :key="o.value" :label="o.label" :value="o.value"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="物料编码">
+                  <el-input v-model="cylOrderDialogData.productCode" placeholder="请输入物料编码"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="物料名称">
+                  <el-input v-model="cylOrderDialogData.productName" placeholder="请输入物料名称"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="规格">
+                  <el-input v-model="cylOrderDialogData.spec" placeholder="请输入规格"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="6">
+                <el-form-item label="计划数量">
+                  <el-input-number v-model="cylOrderDialogData.planQty" :min="0"></el-input-number>
+                </el-form-item>
+              </el-col>
+              <el-col :span="6">
+                <el-form-item label="完成数量">
+                  <el-input-number v-model="cylOrderDialogData.doneQty" :min="0"></el-input-number>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="下单日期">
+                  <el-date-picker v-model="cylOrderDialogData.orderDate" type="date" placeholder="请选择"></el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="交付日期">
+                  <el-date-picker v-model="cylOrderDialogData.deliverDate" type="date" placeholder="请选择"></el-date-picker>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form>
+          <template #footer>
+            <el-button @click="cylOrderDialogVisible = false">取消</el-button>
+            <el-button v-if="cylOrderDialogMode !== 'detail'" type="primary" @click="onCylOrderSave">保存</el-button>
+          </template>
+        </el-dialog>
+      </div>
+
+<!-- 瓶框拆装 -->
+      <div class="page-panel" v-else-if="currentMenu === 'cylframeassembly'">
+        <div class="query-card">
+          <el-form :model="cylFrameQuery" label-width="100px">
+            <el-form-item label="操作单号">
+              <el-input v-model="cylFrameQuery.opNo" placeholder="请输入操作单号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="钢瓶编号">
+              <el-input v-model="cylFrameQuery.cylNo" placeholder="请输入钢瓶编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="业务类型">
+              <el-select v-model="cylFrameQuery.bizType" placeholder="请选择" clearable>
+                <el-option v-for="t in CYL_FRAME_BIZ_TYPES" :key="t" :label="t" :value="t"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="状态">
+              <el-select v-model="cylFrameQuery.status" placeholder="请选择" clearable>
+                <el-option v-for="o in CYL_FRAME_STATUS_OPTIONS" :key="o.value" :label="o.label" :value="o.value"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="onCylFrameQuery">查询</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
+        <div class="list-card">
+          <div class="list-toolbar">
+            <div class="left">
+              <el-button type="primary" @click="onCylFrameAdd">新增</el-button>
+              <el-alert v-for="(n,i) in DEV_NOTES_CYL_FRAME" :key="i" :title="n" type="info" :closable="false" style="margin-right:8px;margin-bottom:0;padding:0 10px;font-size:12px;height:28px;line-height:28px;" show-icon></el-alert>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid ref="cylFrameGridRef" v-model:data="cylFramePagedData" :columns="CYL_FRAME_COLUMNS" :loading="false" :highlight-current-row="false" :show-header-overflow="true" :show-overflow="'tooltip'" row-key="id" class="vxe-grid-round-stripe" column-key-flag>
+              <template #cylframe_biztype="{ row }">
+                <span class="tag" :class="{'tag-b':row.bizType==='瓶框装配','tag-o':row.bizType==='瓶框拆卸','tag-c':row.bizType==='更换瓶框','tag-p':row.bizType==='维修瓶框'}">{{ row.bizType }}</span>
+              </template>
+              <template #cylframe_status="{ row }">
+                <span class="tag" :class="{'tag-o':row.status==='pending','tag-c':row.status==='inprog','tag-g':row.status==='done'}">{{ CYL_FRAME_STATUS_OPTIONS.find(o=>o.value===row.status)?.label || row.status }}</span>
+              </template>
+              <template #cylframe_row_op="{ row }">
+                <el-button type="primary" size="small" link @click="onCylFrameDetail(row)">详情</el-button>
+              </template>
+              <template #empty>
+                <el-empty description="暂无数据"></el-empty>
+              </template>
+            </demo-vxe-grid>
+          </div>
+          <div class="list-pager">
+            <el-pagination
+              v-model:current-page="cylFramePage"
+              v-model:page-size="cylFramePageSize"
+              :page-sizes="[10,20,50,100]"
+              layout="total,sizes,prev,pager,next,jumper"
+              :total="cylFrameFiltered.length">
+            </el-pagination>
+          </div>
+        </div>
+        <el-dialog v-model="cylFrameDialogVisible" :title="cylFrameDialogMode === 'add' ? '新增瓶框拆装' : '瓶框拆装详情'" width="700px" :align-center="true" destroy-on-close>
+          <el-form :model="cylFrameDialogData" label-width="100px" :disabled="cylFrameDialogMode === 'detail'">
+            <el-row :gutter="20">
+              <el-col :span="12">
+                <el-form-item label="操作单号">
+                  <el-input v-model="cylFrameDialogData.opNo" placeholder="自动生成"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="业务类型">
+                  <el-select v-model="cylFrameDialogData.bizType" placeholder="请选择">
+                    <el-option v-for="t in CYL_FRAME_BIZ_TYPES" :key="t" :label="t" :value="t"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="钢瓶编号">
+                  <el-input v-model="cylFrameDialogData.cylNo" placeholder="请输入钢瓶编号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="瓶框编号">
+                  <el-input v-model="cylFrameDialogData.frameNo" placeholder="请输入瓶框编号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="瓶框条码">
+                  <el-input v-model="cylFrameDialogData.frameCode" placeholder="请输入瓶框条码"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="状态">
+                  <el-select v-model="cylFrameDialogData.status" placeholder="请选择">
+                    <el-option v-for="o in CYL_FRAME_STATUS_OPTIONS" :key="o.value" :label="o.label" :value="o.value"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="操作人">
+                  <el-input v-model="cylFrameDialogData.operator" placeholder="请输入操作人"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="24">
+                <el-form-item label="备注">
+                  <el-input v-model="cylFrameDialogData.remark" type="textarea" :rows="3" placeholder="请输入备注"></el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form>
+          <template #footer>
+            <el-button @click="cylFrameDialogVisible = false">取消</el-button>
+            <el-button v-if="cylFrameDialogMode !== 'detail'" type="primary" @click="onCylFrameSave">保存</el-button>
+          </template>
+        </el-dialog>
+      </div>
+
+<!-- 阀门拆装 -->
+      <div class="page-panel" v-else-if="currentMenu === 'cylvalveassembly'">
+        <div class="query-card">
+          <el-form :model="cylValveQuery" label-width="100px">
+            <el-form-item label="操作单号">
+              <el-input v-model="cylValveQuery.opNo" placeholder="请输入操作单号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="钢瓶编号">
+              <el-input v-model="cylValveQuery.cylNo" placeholder="请输入钢瓶编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="业务类型">
+              <el-select v-model="cylValveQuery.bizType" placeholder="请选择" clearable>
+                <el-option v-for="t in CYL_VALVE_BIZ_TYPES" :key="t" :label="t" :value="t"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="阀门编号">
+              <el-input v-model="cylValveQuery.valveNo" placeholder="请输入阀门编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="onCylValveQuery">查询</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
+        <div class="list-card">
+          <div class="list-toolbar">
+            <div class="left">
+              <el-button type="primary" @click="onCylValveAdd">新增</el-button>
+              <el-alert v-for="(n,i) in DEV_NOTES_CYL_VALVE" :key="i" :title="n" type="info" :closable="false" style="margin-right:8px;margin-bottom:0;padding:0 10px;font-size:12px;height:28px;line-height:28px;" show-icon></el-alert>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid ref="cylValveGridRef" v-model:data="cylValvePagedData" :columns="CYL_VALVE_COLUMNS" :loading="false" :highlight-current-row="false" :show-header-overflow="true" :show-overflow="'tooltip'" row-key="id" class="vxe-grid-round-stripe" column-key-flag>
+              <template #cylvalve_biztype="{ row }">
+                <span class="tag" :class="{'tag-b':row.bizType==='阀门安装','tag-o':row.bizType==='阀门拆卸','tag-c':row.bizType==='阀门更换','tag-p':row.bizType==='阀门维修'}">{{ row.bizType }}</span>
+              </template>
+              <template #cylvalve_row_op="{ row }">
+                <el-button type="primary" size="small" link @click="onCylValveDetail(row)">详情</el-button>
+                <el-button type="primary" size="small" link @click="onCylValveEdit(row)">编辑</el-button>
+              </template>
+              <template #empty>
+                <el-empty description="暂无数据"></el-empty>
+              </template>
+            </demo-vxe-grid>
+          </div>
+          <div class="list-pager">
+            <el-pagination
+              v-model:current-page="cylValvePage"
+              v-model:page-size="cylValvePageSize"
+              :page-sizes="[10,20,50,100]"
+              layout="total,sizes,prev,pager,next,jumper"
+              :total="cylValveFiltered.length">
+            </el-pagination>
+          </div>
+        </div>
+        <el-dialog v-model="cylValveDialogVisible" :title="cylValveDialogMode === 'add' ? '新增阀门拆装' : cylValveDialogMode === 'edit' ? '编辑阀门拆装' : '阀门拆装详情'" width="700px" :align-center="true" destroy-on-close>
+          <el-form :model="cylValveDialogData" label-width="100px" :disabled="cylValveDialogMode === 'detail'">
+            <el-row :gutter="20">
+              <el-col :span="12">
+                <el-form-item label="操作单号">
+                  <el-input v-model="cylValveDialogData.opNo" placeholder="自动生成"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="业务类型">
+                  <el-select v-model="cylValveDialogData.bizType" placeholder="请选择">
+                    <el-option v-for="t in CYL_VALVE_BIZ_TYPES" :key="t" :label="t" :value="t"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="钢瓶编号">
+                  <el-input v-model="cylValveDialogData.cylNo" placeholder="请输入钢瓶编号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="阀门编号">
+                  <el-input v-model="cylValveDialogData.valveNo" placeholder="请输入阀门编号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="阀门条码">
+                  <el-input v-model="cylValveDialogData.valveCode" placeholder="请输入阀门条码"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="阀门型号">
+                  <el-input v-model="cylValveDialogData.valveType" placeholder="请输入阀门型号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="操作人">
+                  <el-input v-model="cylValveDialogData.operator" placeholder="请输入操作人"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="24">
+                <el-form-item label="备注">
+                  <el-input v-model="cylValveDialogData.remark" type="textarea" :rows="3" placeholder="请输入备注"></el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form>
+          <template #footer>
+            <el-button @click="cylValveDialogVisible = false">取消</el-button>
+            <el-button v-if="cylValveDialogMode !== 'detail'" type="primary" @click="onCylValveSave">保存</el-button>
+          </template>
+        </el-dialog>
+      </div>
+
+<!-- 钢瓶充装 -->
+      <div class="page-panel" v-else-if="currentMenu === 'cylfill'">
+        <div class="query-card">
+          <el-form :model="cylFillQuery" label-width="100px">
+            <el-form-item label="充装单号">
+              <el-input v-model="cylFillQuery.fillNo" placeholder="请输入充装单号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="钢瓶编号">
+              <el-input v-model="cylFillQuery.cylNo" placeholder="请输入钢瓶编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="气体名称">
+              <el-input v-model="cylFillQuery.gasName" placeholder="请输入气体名称" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="状态">
+              <el-select v-model="cylFillQuery.status" placeholder="请选择" clearable>
+                <el-option v-for="o in CYL_FILL_STATUS_OPTIONS" :key="o.value" :label="o.label" :value="o.value"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="onCylFillQuery">查询</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
+        <div class="list-card">
+          <div class="list-toolbar">
+            <div class="left">
+              <el-alert v-for="(n,i) in DEV_NOTES_CYL_FILL" :key="i" :title="n" type="info" :closable="false" style="margin-right:8px;margin-bottom:0;padding:0 10px;font-size:12px;height:28px;line-height:28px;" show-icon></el-alert>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid ref="cylFillGridRef" v-model:data="cylFillPagedData" :columns="CYL_FILL_COLUMNS" :loading="false" :highlight-current-row="false" :show-header-overflow="true" :show-overflow="'tooltip'" row-key="id" class="vxe-grid-round-stripe" column-key-flag>
+              <template #cylfill_status="{ row }">
+                <span class="tag" :class="{'tag-o':row.status==='pending','tag-c':row.status==='inprog','tag-g':row.status==='done','tag-r':row.status==='abnormal'}">{{ CYL_FILL_STATUS_OPTIONS.find(o=>o.value===row.status)?.label || row.status }}</span>
+              </template>
+              <template #cylfill_row_op="{ row }">
+                <el-button type="primary" size="small" link @click="onCylFillDetail(row)">详情</el-button>
+              </template>
+              <template #empty>
+                <el-empty description="暂无数据"></el-empty>
+              </template>
+            </demo-vxe-grid>
+          </div>
+          <div class="list-pager">
+            <el-pagination
+              v-model:current-page="cylFillPage"
+              v-model:page-size="cylFillPageSize"
+              :page-sizes="[10,20,50,100]"
+              layout="total,sizes,prev,pager,next,jumper"
+              :total="cylFillFiltered.length">
+            </el-pagination>
+          </div>
+        </div>
+        <el-dialog v-model="cylFillDialogVisible" title="钢瓶充装详情" width="700px" :align-center="true" destroy-on-close>
+          <el-descriptions :column="2" border size="small">
+            <el-descriptions-item label="充装单号">{{ cylFillDialogData.fillNo }}</el-descriptions-item>
+            <el-descriptions-item label="钢瓶编号">{{ cylFillDialogData.cylNo }}</el-descriptions-item>
+            <el-descriptions-item label="气体名称">{{ cylFillDialogData.gasName }}</el-descriptions-item>
+            <el-descriptions-item label="充装设备">{{ cylFillDialogData.fillEquip }}</el-descriptions-item>
+            <el-descriptions-item label="充装压力">{{ cylFillDialogData.fillPressure }} MPa</el-descriptions-item>
+            <el-descriptions-item label="充装量">{{ cylFillDialogData.fillQty }} {{ cylFillDialogData.fillUnit }}</el-descriptions-item>
+            <el-descriptions-item label="状态">{{ CYL_FILL_STATUS_OPTIONS.find(o=>o.value===cylFillDialogData.status)?.label || cylFillDialogData.status }}</el-descriptions-item>
+            <el-descriptions-item label="操作人">{{ cylFillDialogData.operator }}</el-descriptions-item>
+            <el-descriptions-item label="开始时间">{{ cylFillDialogData.startAt || '-' }}</el-descriptions-item>
+            <el-descriptions-item label="结束时间">{{ cylFillDialogData.endAt || '-' }}</el-descriptions-item>
+          </el-descriptions>
+        </el-dialog>
+      </div>
+
+<!-- 钢瓶包装 -->
+      <div class="page-panel" v-else-if="currentMenu === 'cylpack'">
+        <div class="query-card">
+          <el-form :model="cylPackQuery" label-width="100px">
+            <el-form-item label="包装单号">
+              <el-input v-model="cylPackQuery.packNo" placeholder="请输入包装单号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="钢瓶编号">
+              <el-input v-model="cylPackQuery.cylNo" placeholder="请输入钢瓶编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="状态">
+              <el-select v-model="cylPackQuery.status" placeholder="请选择" clearable>
+                <el-option v-for="o in CYL_PACK_STATUS_OPTIONS" :key="o.value" :label="o.label" :value="o.value"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="onCylPackQuery">查询</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
+        <div class="list-card">
+          <div class="list-toolbar">
+            <div class="left">
+              <el-button type="primary" @click="onCylPackAdd">新增</el-button>
+              <el-alert v-for="(n,i) in DEV_NOTES_CYL_PACK" :key="i" :title="n" type="info" :closable="false" style="margin-right:8px;margin-bottom:0;padding:0 10px;font-size:12px;height:28px;line-height:28px;" show-icon></el-alert>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid ref="cylPackGridRef" v-model:data="cylPackPagedData" :columns="CYL_PACK_COLUMNS" :loading="false" :highlight-current-row="false" :show-header-overflow="true" :show-overflow="'tooltip'" row-key="id" class="vxe-grid-round-stripe" column-key-flag>
+              <template #cylpack_status="{ row }">
+                <span class="tag" :class="{'tag-o':row.status==='pending','tag-c':row.status==='inprog','tag-g':row.status==='done'}">{{ CYL_PACK_STATUS_OPTIONS.find(o=>o.value===row.status)?.label || row.status }}</span>
+              </template>
+              <template #cylpack_row_op="{ row }">
+                <el-button type="primary" size="small" link @click="onCylPackDetail(row)">详情</el-button>
+              </template>
+              <template #empty>
+                <el-empty description="暂无数据"></el-empty>
+              </template>
+            </demo-vxe-grid>
+          </div>
+          <div class="list-pager">
+            <el-pagination
+              v-model:current-page="cylPackPage"
+              v-model:page-size="cylPackPageSize"
+              :page-sizes="[10,20,50,100]"
+              layout="total,sizes,prev,pager,next,jumper"
+              :total="cylPackFiltered.length">
+            </el-pagination>
+          </div>
+        </div>
+        <el-dialog v-model="cylPackDialogVisible" :title="cylPackDialogMode === 'add' ? '新增钢瓶包装' : '钢瓶包装详情'" width="700px" :align-center="true" destroy-on-close>
+          <el-form :model="cylPackDialogData" label-width="100px" :disabled="cylPackDialogMode === 'detail'">
+            <el-row :gutter="20">
+              <el-col :span="12">
+                <el-form-item label="包装单号">
+                  <el-input v-model="cylPackDialogData.packNo" placeholder="自动生成"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="钢瓶编号">
+                  <el-input v-model="cylPackDialogData.cylNo" placeholder="请输入钢瓶编号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="包装类型">
+                  <el-input v-model="cylPackDialogData.packType" placeholder="请输入包装类型"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="6">
+                <el-form-item label="装箱数量">
+                  <el-input-number v-model="cylPackDialogData.boxQty" :min="0"></el-input-number>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="包装材料">
+                  <el-input v-model="cylPackDialogData.packMaterial" placeholder="请输入包装材料"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="状态">
+                  <el-select v-model="cylPackDialogData.status" placeholder="请选择">
+                    <el-option v-for="o in CYL_PACK_STATUS_OPTIONS" :key="o.value" :label="o.label" :value="o.value"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="检验员">
+                  <el-input v-model="cylPackDialogData.inspector" placeholder="请输入检验员"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="24">
+                <el-form-item label="备注">
+                  <el-input v-model="cylPackDialogData.remark" type="textarea" :rows="3" placeholder="请输入备注"></el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form>
+          <template #footer>
+            <el-button @click="cylPackDialogVisible = false">取消</el-button>
+            <el-button v-if="cylPackDialogMode !== 'detail'" type="primary" @click="onCylPackSave">保存</el-button>
+          </template>
+        </el-dialog>
+      </div>
+
+<!-- 待年检清单 -->
+      <div class="page-panel" v-else-if="currentMenu === 'cylannualinspect'">
+        <div class="query-card">
+          <el-form :model="cylAnnualInspectQuery" label-width="100px">
+            <el-form-item label="钢瓶编号">
+              <el-input v-model="cylAnnualInspectQuery.cylNo" placeholder="请输入钢瓶编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="状态">
+              <el-select v-model="cylAnnualInspectQuery.status" placeholder="请选择" clearable>
+                <el-option v-for="o in CYL_AI_STATUS_OPTIONS" :key="o.value" :label="o.label" :value="o.value"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="所属客户">
+              <el-input v-model="cylAnnualInspectQuery.custName" placeholder="请输入客户名称" clearable></el-input>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="onCylAnnualInspectQuery">查询</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
+        <div class="list-card">
+          <div class="list-toolbar">
+            <div class="left">
+              <el-button type="primary" @click="onCylAnnualInspectSend">标记送检</el-button>
+              <el-alert v-for="(n,i) in DEV_NOTES_CYL_AI" :key="i" :title="n" type="info" :closable="false" style="margin-right:8px;margin-bottom:0;padding:0 10px;font-size:12px;height:28px;line-height:28px;" show-icon></el-alert>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid ref="cylAnnualInspectGridRef" v-model:data="cylAnnualInspectPagedData" :columns="CYL_AI_COLUMNS" :loading="false" :highlight-current-row="false" :show-header-overflow="true" :show-overflow="'tooltip'" row-key="id" class="vxe-grid-round-stripe" column-key-flag>
+              <template #cylai_status="{ row }">
+                <span class="tag" :class="{'tag-o':row.status==='pending','tag-c':row.status==='sent','tag-b':row.status==='inspecting','tag-g':row.status==='done'}">{{ CYL_AI_STATUS_OPTIONS.find(o=>o.value===row.status)?.label || row.status }}</span>
+              </template>
+              <template #cylai_daysleft="{ row }">
+                <span :style="{color: row.daysLeft < 0 ? '#f56c6c' : row.daysLeft <= 30 ? '#e6a23c' : '#67c23a'}">{{ row.daysLeft < 0 ? '已逾期' + Math.abs(row.daysLeft) + '天' : '剩余' + row.daysLeft + '天' }}</span>
+              </template>
+              <template #cylai_row_op="{ row }">
+                <template v-if="row.status === 'pending'">
+                  <el-button type="primary" size="small" link @click="cylAnnualInspectSelected = [row]; onCylAnnualInspectSend()">送检</el-button>
+                </template>
+              </template>
+              <template #empty>
+                <el-empty description="暂无数据"></el-empty>
+              </template>
+            </demo-vxe-grid>
+          </div>
+          <div class="list-pager">
+            <el-pagination
+              v-model:current-page="cylAnnualInspectPage"
+              v-model:page-size="cylAnnualInspectPageSize"
+              :page-sizes="[10,20,50,100]"
+              layout="total,sizes,prev,pager,next,jumper"
+              :total="cylAnnualInspectFiltered.length">
+            </el-pagination>
+          </div>
+        </div>
+      </div>
+
+<!-- 钢瓶年检 -->
+      <div class="page-panel" v-else-if="currentMenu === 'cylannualdo'">
+        <div class="query-card">
+          <el-form :model="cylAnnualDoQuery" label-width="100px">
+            <el-form-item label="年检单号">
+              <el-input v-model="cylAnnualDoQuery.inspectNo" placeholder="请输入年检单号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="钢瓶编号">
+              <el-input v-model="cylAnnualDoQuery.cylNo" placeholder="请输入钢瓶编号" clearable></el-input>
+            </el-form-item>
+            <el-form-item label="检验结论">
+              <el-select v-model="cylAnnualDoQuery.result" placeholder="请选择" clearable>
+                <el-option label="合格" value="合格"></el-option>
+                <el-option label="不合格" value="不合格"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="检验机构">
+              <el-input v-model="cylAnnualDoQuery.inspectOrg" placeholder="请输入检验机构" clearable></el-input>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" @click="onCylAnnualDoQuery">查询</el-button>
+            </el-form-item>
+          </el-form>
+        </div>
+        <div class="list-card">
+          <div class="list-toolbar">
+            <div class="left">
+              <el-button type="primary" @click="onCylAnnualDoAdd">新增</el-button>
+              <el-alert v-for="(n,i) in DEV_NOTES_CYL_AD" :key="i" :title="n" type="info" :closable="false" style="margin-right:8px;margin-bottom:0;padding:0 10px;font-size:12px;height:28px;line-height:28px;" show-icon></el-alert>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid ref="cylAnnualDoGridRef" v-model:data="cylAnnualDoPagedData" :columns="CYL_AD_COLUMNS" :loading="false" :highlight-current-row="false" :show-header-overflow="true" :show-overflow="'tooltip'" row-key="id" class="vxe-grid-round-stripe" column-key-flag>
+              <template #cylad_result="{ row }">
+                <span class="tag" :class="{'tag-g':row.result==='合格','tag-r':row.result==='不合格'}">{{ row.result }}</span>
+              </template>
+              <template #cylad_row_op="{ row }">
+                <el-button type="primary" size="small" link @click="onCylAnnualDoDetail(row)">详情</el-button>
+              </template>
+              <template #empty>
+                <el-empty description="暂无数据"></el-empty>
+              </template>
+            </demo-vxe-grid>
+          </div>
+          <div class="list-pager">
+            <el-pagination
+              v-model:current-page="cylAnnualDoPage"
+              v-model:page-size="cylAnnualDoPageSize"
+              :page-sizes="[10,20,50,100]"
+              layout="total,sizes,prev,pager,next,jumper"
+              :total="cylAnnualDoFiltered.length">
+            </el-pagination>
+          </div>
+        </div>
+        <el-dialog v-model="cylAnnualDoDialogVisible" :title="cylAnnualDoDialogMode === 'add' ? '新增钢瓶年检' : '钢瓶年检详情'" width="700px" :align-center="true" destroy-on-close>
+          <el-form :model="cylAnnualDoDialogData" label-width="110px" :disabled="cylAnnualDoDialogMode === 'detail'">
+            <el-row :gutter="20">
+              <el-col :span="12">
+                <el-form-item label="年检单号">
+                  <el-input v-model="cylAnnualDoDialogData.inspectNo" placeholder="自动生成"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="钢瓶编号">
+                  <el-input v-model="cylAnnualDoDialogData.cylNo" placeholder="请输入钢瓶编号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="条码号">
+                  <el-input v-model="cylAnnualDoDialogData.barcode" placeholder="请输入条码号"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="检验类型">
+                  <el-input v-model="cylAnnualDoDialogData.inspectType" placeholder="请输入检验类型"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="检验机构">
+                  <el-input v-model="cylAnnualDoDialogData.inspectOrg" placeholder="请输入检验机构"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="检验结论">
+                  <el-select v-model="cylAnnualDoDialogData.result" placeholder="请选择">
+                    <el-option label="合格" value="合格"></el-option>
+                    <el-option label="不合格" value="不合格"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="检验人">
+                  <el-input v-model="cylAnnualDoDialogData.inspector" placeholder="请输入检验人"></el-input>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="检验日期">
+                  <el-date-picker v-model="cylAnnualDoDialogData.inspectAt" type="date" placeholder="请选择"></el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="下次年检日期">
+                  <el-date-picker v-model="cylAnnualDoDialogData.nextInspAt" type="date" placeholder="请选择"></el-date-picker>
+                </el-form-item>
+              </el-col>
+              <el-col :span="12">
+                <el-form-item label="合格证号">
+                  <el-input v-model="cylAnnualDoDialogData.certNo" placeholder="请输入合格证号"></el-input>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </el-form>
+          <template #footer>
+            <el-button @click="cylAnnualDoDialogVisible = false">取消</el-button>
+            <el-button v-if="cylAnnualDoDialogMode !== 'detail'" type="primary" @click="onCylAnnualDoSave">保存</el-button>
+          </template>
+        </el-dialog>
+      </div>
         <!-- 表单设计器 -->
         <div class="page-panel demo-page-stub" v-else-if="isDemoStubMenu">
           <div class="list-card" style="min-height:420px;display:flex;align-items:center;justify-content:center">
@@ -14053,6 +14870,342 @@ const LABEL_CONFIG_MENU_KEYS = ['labeldatasource', 'labelconfig', 'printtask'];
 const BASIC_DATA_MENU_KEYS = ['material', 'matunitconv', 'customer', 'supplier', 'unit', 'dict'];
 const DEMO_STUB_MENU_KEYS = ['labeldatasource', 'labelconfig', 'printtask', 'formdatasource', 'appinfoconfig', 'packprocess', 'packcraft', 'valvess', 'valvecylinder', 'annualwarning', 'flowouterpack', 'fixedouterpack'];
 
+
+// ====== 钢瓶管理：钢瓶流转履历 ======
+const cylFlowTableData = usePersistedRef('cylFlow', SEED_CYL_FLOW);
+const cylFlowQuery = reactive({ barcode:'',cylNo:'',bizType:'',docNo:'',custInfo:'' });
+const cylFlowFiltered = computed(() => {
+  let list = cylFlowTableData.value;
+  const q = cylFlowQuery;
+  if (q.barcode) list = list.filter(r => r.barcode.includes(q.barcode));
+  if (q.cylNo) list = list.filter(r => r.cylNo.includes(q.cylNo));
+  if (q.bizType) list = list.filter(r => r.bizType === q.bizType);
+  if (q.docNo) list = list.filter(r => r.docNo && r.docNo.includes(q.docNo));
+  if (q.custInfo) list = list.filter(r => r.custInfo && r.custInfo.includes(q.custInfo));
+  return list;
+});
+const cylFlowPage = ref(1);
+const cylFlowPageSize = ref(10);
+const cylFlowPagedData = computed(() => {
+  const start = (cylFlowPage.value - 1) * cylFlowPageSize.value;
+  return cylFlowFiltered.value.slice(start, start + cylFlowPageSize.value);
+});
+const cylFlowQueryCount = computed(() => Math.ceil(cylFlowFiltered.value.length / cylFlowPageSize.value));
+const cylFlowDialogVisible = ref(false);
+const cylFlowDialogMode = ref('detail');
+const cylFlowDialogData = ref({});
+const onCylFlowQuery = () => { cylFlowPage.value = 1; };
+const onCylFlowRowQuery = (row) => { cylFlowDialogData.value = { ...row }; cylFlowDialogMode.value = 'detail'; cylFlowDialogVisible.value = true; };
+
+// ====== 钢瓶管理：钢瓶流转履历 ======
+const CYL_FLOW_BIZ_TYPES = ['充装','包装','回拔','处理','年检','报废','拆装'];
+const CYL_FLOW_BIZ_TYPE_TAG = {'充装':'tag-b','包装':'tag-g','回拔':'tag-o','处理':'tag-p','年检':'tag-c','报废':'tag-r','拆装':'tag-gr'};
+const DEV_NOTES_CYL_FLOW = ['钢瓶流转履历由系统自动记录，不提供手动新增/编辑/删除功能。','每当钢瓶完成一次业务操作，系统自动新增一条流转记录。','列表默认按操作时间倒序排列，最近操作在前。','支持通过关联查询弹窗查看关联单据的详情信息。'];
+const CYL_FLOW_COLUMNS = [{type:'seq',title:'序号',width:60},{field:'barcode',title:'条码号',width:140,showOverflow:'tooltip'},{field:'cylNo',title:'钢瓶编号',width:140,showOverflow:'tooltip'},{field:'bizType',title:'业务类型',width:110,slots:{default:'cylflow_biztype'}},{field:'bizName',title:'业务名称',width:160,showOverflow:'tooltip'},{field:'docNo',title:'单号',width:160,slots:{default:'cylflow_docno'},showOverflow:'tooltip'},{field:'batchNo',title:'批号',width:140,slots:{default:'dash'},showOverflow:'tooltip'},{field:'custInfo',title:'关联客供信息',width:160,showOverflow:'tooltip'},{field:'operator',title:'操作人',width:100},{field:'operateAt',title:'操作时间',width:170},{title:'操作',width:100,fixed:'right',slots:{default:'cylflow_row_op'}}];
+const SEED_CYL_FLOW = [{id:'cf1',barcode:'GP20250501',cylNo:'GP-2025-001',bizType:'充装',bizName:'充装工单',docNo:'CZ20250501001',batchNo:'CZ20250501B01',custInfo:'XX科技（销售备货）',operator:'张操作工',operateAt:'2025-05-10 08:30:00'},{id:'cf2',barcode:'GP20250501',cylNo:'GP-2025-001',bizType:'包装',bizName:'包装工单',docNo:'BZ20250502001',batchNo:'',custInfo:'XX科技（销售备货）',operator:'李操作工',operateAt:'2025-05-12 14:20:00'},{id:'cf3',barcode:'GP20250502',cylNo:'GP-2025-002',bizType:'处理',bizName:'处理工单',docNo:'CL20250601001',batchNo:'',custInfo:'内部流转（厂内备货）',operator:'王操作工',operateAt:'2025-06-01 09:00:00'},{id:'cf4',barcode:'GP20250503',cylNo:'GP-2025-003',bizType:'年检',bizName:'年检工单',docNo:'NJ20250605001',batchNo:'',custInfo:'',operator:'赵操作工',operateAt:'2025-06-05 11:00:00'},{id:'cf5',barcode:'GP20250504',cylNo:'GP-2025-004',bizType:'拆装',bizName:'阀门拆装工单',docNo:'CZ20250608001',batchNo:'',custInfo:'内部流转（厂内备货）',operator:'钱操作工',operateAt:'2025-06-08 16:00:00'},{id:'cf6',barcode:'GP20250505',cylNo:'GP-2025-005',bizType:'报废',bizName:'报废工单',docNo:'BF20250610001',batchNo:'',custInfo:'',operator:'孙操作工',operateAt:'2025-06-10 10:30:00'},{id:'cf7',barcode:'GP20250506',cylNo:'GP-2025-006',bizType:'回拔',bizName:'回拔工单',docNo:'HB20250612001',batchNo:'',custInfo:'XX科技（销售备货）',operator:'周操作工',operateAt:'2025-06-12 13:00:00'}];
+
+// ====== 钢瓶管理：充装订单 ======
+const CYL_ORDER_STATUS_OPTIONS = [{label:'待审核',value:'pending'},{label:'已审核',value:'audited'},{label:'生产中',value:'inprog'},{label:'已完成',value:'done'},{label:'已取消',value:'cancelled'}];
+const CYL_ORDER_STATUS_TAG = {pending:'tag-o',audited:'tag-b',inprog:'tag-c',done:'tag-g',cancelled:'tag-r'};
+const DEV_NOTES_CYL_ORDER = ['充装订单是钢瓶充装业务的入口单据，审核后生成充装工单。','支持新增、编辑、删除、审核、反审核操作。','已审核的订单不能编辑或删除。','取消订单只能在待审核或已审核状态下操作。'];
+const CYL_ORDER_COLUMNS = [{type:'checkbox',width:44},{type:'seq',title:'序号',width:60},{field:'orderNo',title:'订单编号',width:140,showOverflow:'tooltip'},{field:'orderType',title:'订单类型',width:110,slots:{default:'dash'}},{field:'custName',title:'客户名称',width:160,showOverflow:'tooltip'},{field:'status',title:'单据状态',width:100,slots:{default:'cylorder_status'}},{field:'productCode',title:'物料编码',width:130,showOverflow:'tooltip'},{field:'productName',title:'物料名称',width:160,showOverflow:'tooltip'},{field:'spec',title:'规格',width:100},{field:'planQty',title:'计划数量',width:100},{field:'doneQty',title:'完成数量',width:100},{field:'orderDate',title:'下单日期',width:120},{field:'deliverDate',title:'交付日期',width:120},{field:'creator',title:'创建人',width:100},{field:'createAt',title:'创建时间',width:170},{title:'操作',width:180,fixed:'right',slots:{default:'cylorder_row_op'}}];
+const SEED_CYL_ORDER = [{id:'co1',orderNo:'CYL-ORD-20250801',orderType:'生产订单',custName:'XX科技有限公司',status:'audited',productCode:'MAT-001',productName:'高纯氦气(钢瓶)',spec:'47L',planQty:120,doneQty:85,orderDate:'2025-08-01',deliverDate:'2025-08-15',creator:'陈订单员',createAt:'2025-08-01 09:00:00'},{id:'co2',orderNo:'CYL-ORD-20250802',orderType:'生产订单',custName:'YY半导体有限公司',status:'inprog',productCode:'MAT-002',productName:'高纯氮气(钢瓶)',spec:'47L',planQty:200,doneQty:150,orderDate:'2025-08-02',deliverDate:'2025-08-20',creator:'陈订单员',createAt:'2025-08-02 10:30:00'},{id:'co3',orderNo:'CYL-ORD-20250803',orderType:'生产订单',custName:'ZZ气体有限公司',status:'pending',productCode:'MAT-003',productName:'标准混合气(钢瓶)',spec:'40L',planQty:50,doneQty:0,orderDate:'2025-08-05',deliverDate:'2025-08-25',creator:'陈订单员',createAt:'2025-08-05 14:00:00'},{id:'co4',orderNo:'CYL-ORD-20250804',orderType:'生产订单',custName:'AA新材料有限公司',status:'done',productCode:'MAT-001',productName:'高纯氦气(钢瓶)',spec:'47L',planQty:80,doneQty:80,orderDate:'2025-08-01',deliverDate:'2025-08-10',creator:'陈订单员',createAt:'2025-08-01 08:00:00'},{id:'co5',orderNo:'CYL-ORD-20250805',orderType:'返修订单',custName:'BB化工有限公司',status:'cancelled',productCode:'MAT-004',productName:'氩气混合气(钢瓶)',spec:'50L',planQty:30,doneQty:0,orderDate:'2025-08-06',deliverDate:'2025-08-30',creator:'陈订单员',createAt:'2025-08-06 11:00:00'},{id:'co6',orderNo:'CYL-ORD-20250806',orderType:'生产订单',custName:'CC电子有限公司',status:'audited',productCode:'MAT-002',productName:'高纯氮气(钢瓶)',spec:'47L',planQty:150,doneQty:0,orderDate:'2025-08-07',deliverDate:'2025-08-28',creator:'陈订单员',createAt:'2025-08-07 15:00:00'}];
+
+// ====== 钢瓶管理：瓶框拆装 ======
+const CYL_FRAME_BIZ_TYPES = ['瓶框装配','瓶框拆卸','更换瓶框','维修瓶框'];
+const CYL_FRAME_STATUS_OPTIONS = [{label:'待执行',value:'pending'},{label:'执行中',value:'inprog'},{label:'已完成',value:'done'}];
+const DEV_NOTES_CYL_FRAME = ['瓶框拆装记录钢瓶与瓶框之间的装配和拆卸业务。','支持新增和查看详情操作，不支持删除。','列表显示装配/拆卸时间、操作人员、关联钢瓶/瓶框信息。'];
+const CYL_FRAME_COLUMNS = [{type:'seq',title:'序号',width:60},{field:'opNo',title:'操作单号',width:140,showOverflow:'tooltip'},{field:'bizType',title:'业务类型',width:110,slots:{default:'cylframe_biztype'}},{field:'cylNo',title:'钢瓶编号',width:140,showOverflow:'tooltip'},{field:'frameNo',title:'瓶框编号',width:140,showOverflow:'tooltip'},{field:'frameCode',title:'瓶框条码',width:140,showOverflow:'tooltip'},{field:'status',title:'状态',width:100,slots:{default:'cylframe_status'}},{field:'operator',title:'操作人',width:100},{field:'operateAt',title:'操作时间',width:170},{field:'remark',title:'备注',width:200,showOverflow:'tooltip'},{title:'操作',width:120,fixed:'right',slots:{default:'cylframe_row_op'}}];
+const SEED_CYL_FRAME = [{id:'cfa1',opNo:'PCZ20250801001',bizType:'瓶框装配',cylNo:'GP-2025-001',frameNo:'PK-01-001',frameCode:'PK20250801-001',status:'done',operator:'张操作工',operateAt:'2025-08-10 09:00:00',remark:'批量装配10支钢瓶'},{id:'cfa2',opNo:'PCZ20250802001',bizType:'瓶框拆卸',cylNo:'GP-2025-002',frameNo:'PK-01-001',frameCode:'PK20250802-001',status:'done',operator:'李操作工',operateAt:'2025-08-11 14:00:00',remark:'拆卸送出充装'},{id:'cfa3',opNo:'PCZ20250803001',bizType:'更换瓶框',cylNo:'GP-2025-003',frameNo:'PK-02-001',frameCode:'PK20250803-001',status:'done',operator:'王操作工',operateAt:'2025-08-12 10:30:00',remark:'原瓶框已装满'},{id:'cfa4',opNo:'PCZ20250804001',bizType:'维修瓶框',cylNo:'GP-2025-004',frameNo:'PK-01-001',frameCode:'PK20250804-001',status:'inprog',operator:'赵操作工',operateAt:'2025-08-13 08:00:00',remark:'瓶框框架变形维修'},{id:'cfa5',opNo:'PCZ20250805001',bizType:'瓶框装配',cylNo:'GP-2025-005',frameNo:'PK-03-001',frameCode:'PK20250805-001',status:'pending',operator:'钱操作工',operateAt:'2025-08-14 16:00:00',remark:'新瓶框首次装配'}];
+
+// ====== 钢瓶管理：阀门拆装 ======
+const CYL_VALVE_BIZ_TYPES = ['阀门安装','阀门拆卸','阀门更换','阀门维修'];
+const DEV_NOTES_CYL_VALVE = ['阀门拆装记录钢瓶阀门的安装、拆卸、更换、维修操作。','支持新增、详情和编辑功能。','拆装完成后需更新钢瓶阀门状态。'];
+const CYL_VALVE_COLUMNS = [{type:'seq',title:'序号',width:60},{field:'opNo',title:'操作单号',width:140,showOverflow:'tooltip'},{field:'bizType',title:'业务类型',width:110,slots:{default:'cylvalve_biztype'}},{field:'cylNo',title:'钢瓶编号',width:140,showOverflow:'tooltip'},{field:'valveNo',title:'阀门编号',width:140,showOverflow:'tooltip'},{field:'valveCode',title:'阀门条码',width:140,showOverflow:'tooltip'},{field:'valveType',title:'阀门型号',width:120},{field:'operator',title:'操作人',width:100},{field:'operateAt',title:'操作时间',width:170},{field:'remark',title:'备注',width:200,showOverflow:'tooltip'},{title:'操作',width:120,fixed:'right',slots:{default:'cylvalve_row_op'}}];
+const SEED_CYL_VALVE = [{id:'cva1',opNo:'FMZ20250801001',bizType:'阀门安装',cylNo:'GP-2025-001',valveNo:'FM-01-001',valveCode:'FM20250801-001',valveType:'J21W-160P',operator:'张操作工',operateAt:'2025-08-10 09:30:00',remark:'新瓶装配标准阀门'},{id:'cva2',opNo:'FMZ20250802001',bizType:'阀门拆卸',cylNo:'GP-2025-002',valveNo:'FM-01-002',valveCode:'FM20250802-001',valveType:'J21W-160P',operator:'李操作工',operateAt:'2025-08-11 15:00:00',remark:'送出年检拆卸'},{id:'cva3',opNo:'FMZ20250803001',bizType:'阀门更换',cylNo:'GP-2025-003',valveNo:'FM-02-001',valveCode:'FM20250803-001',valveType:'J21W-250P',operator:'王操作工',operateAt:'2025-08-12 11:00:00',remark:'阀门内部渗漏更换'},{id:'cva4',opNo:'FMZ20250804001',bizType:'阀门维修',cylNo:'GP-2025-004',valveNo:'FM-01-003',valveCode:'FM20250804-001',valveType:'J21W-160P',operator:'赵操作工',operateAt:'2025-08-13 09:00:00',remark:'阀门密封圈更换'},{id:'cva5',opNo:'FMZ20250805001',bizType:'阀门安装',cylNo:'GP-2025-006',valveNo:'FM-03-001',valveCode:'FM20250805-001',valveType:'J21W-160P',operator:'钱操作工',operateAt:'2025-08-14 17:00:00',remark:'年检完成后重新安装阀门'}];
+
+// ====== 钢瓶管理：钢瓶充装 ======
+const CYL_FILL_STATUS_OPTIONS = [{label:'待执行',value:'pending'},{label:'执行中',value:'inprog'},{label:'已完成',value:'done'},{label:'异常',value:'abnormal'}];
+const DEV_NOTES_CYL_FILL = ['钢瓶充装记录钢瓶内气体的充装作业信息。','关联充装订单和生产工单，支持查看充装设备、充装量等工艺参数。'];
+const CYL_FILL_COLUMNS = [{type:'seq',title:'序号',width:60},{field:'fillNo',title:'充装单号',width:140,showOverflow:'tooltip'},{field:'cylNo',title:'钢瓶编号',width:140,showOverflow:'tooltip'},{field:'gasName',title:'气体名称',width:120},{field:'fillEquip',title:'充装设备',width:140,showOverflow:'tooltip'},{field:'fillPressure',title:'充装压力(MPa)',width:120},{field:'fillQty',title:'充装量',width:100},{field:'fillUnit',title:'单位',width:80},{field:'status',title:'状态',width:100,slots:{default:'cylfill_status'}},{field:'operator',title:'操作人',width:100},{field:'startAt',title:'开始时间',width:170},{field:'endAt',title:'结束时间',width:170},{title:'操作',width:100,fixed:'right',slots:{default:'cylfill_row_op'}}];
+const SEED_CYL_FILL = [{id:'cfi1',fillNo:'CZ20250801001',cylNo:'GP-2025-001',gasName:'高纯氦气',fillEquip:'充装泵P-01',fillPressure:'15.0',fillQty:47,fillUnit:'L',status:'done',operator:'张操作工',startAt:'2025-08-10 08:00:00',endAt:'2025-08-10 08:30:00'},{id:'cfi2',fillNo:'CZ20250802001',cylNo:'GP-2025-002',gasName:'高纯氮气',fillEquip:'充装泵P-02',fillPressure:'15.0',fillQty:47,fillUnit:'L',status:'done',operator:'李操作工',startAt:'2025-08-11 09:00:00',endAt:'2025-08-11 09:35:00'},{id:'cfi3',fillNo:'CZ20250803001',cylNo:'GP-2025-003',gasName:'标准混合气',fillEquip:'充装泵P-01',fillPressure:'12.5',fillQty:40,fillUnit:'L',status:'inprog',operator:'王操作工',startAt:'2025-08-12 10:00:00',endAt:''},{id:'cfi4',fillNo:'CZ20250804001',cylNo:'GP-2025-004',gasName:'高纯氦气',fillEquip:'充装泵P-03',fillPressure:'15.0',fillQty:47,fillUnit:'L',status:'pending',operator:'赵操作工',startAt:'',endAt:''},{id:'cfi5',fillNo:'CZ20250805001',cylNo:'GP-2025-005',gasName:'氩气混合气',fillEquip:'充装泵P-02',fillPressure:'13.0',fillQty:50,fillUnit:'L',status:'abnormal',operator:'钱操作工',startAt:'2025-08-13 14:00:00',endAt:'2025-08-13 14:20:00'},{id:'cfi6',fillNo:'CZ20250806001',cylNo:'GP-2025-006',gasName:'高纯氮气',fillEquip:'充装泵P-01',fillPressure:'15.0',fillQty:47,fillUnit:'L',status:'done',operator:'周操作工',startAt:'2025-08-14 08:00:00',endAt:'2025-08-14 08:25:00'}];
+
+// ====== 钢瓶管理：钢瓶包装 ======
+const CYL_PACK_STATUS_OPTIONS = [{label:'待包装',value:'pending'},{label:'包装中',value:'inprog'},{label:'已完成',value:'done'}];
+const DEV_NOTES_CYL_PACK = ['钢瓶包装记录充装后钢瓶的包装作业信息。','支持新增、详情功能，可记录包装材料、数量、检验信息。'];
+const CYL_PACK_COLUMNS = [{type:'seq',title:'序号',width:60},{field:'packNo',title:'包装单号',width:140,showOverflow:'tooltip'},{field:'cylNo',title:'钢瓶编号',width:140,showOverflow:'tooltip'},{field:'packType',title:'包装类型',width:110},{field:'boxQty',title:'装箱数量',width:100},{field:'packMaterial',title:'包装材料',width:120},{field:'status',title:'状态',width:100,slots:{default:'cylpack_status'}},{field:'inspector',title:'检验员',width:100},{field:'packAt',title:'包装时间',width:170},{field:'remark',title:'备注',width:200,showOverflow:'tooltip'},{title:'操作',width:120,fixed:'right',slots:{default:'cylpack_row_op'}}];
+const SEED_CYL_PACK = [{id:'cp1',packNo:'BZ20250801001',cylNo:'GP-2025-001',packType:'木箱包装',boxQty:10,packMaterial:'木箱+泡沫',status:'done',inspector:'张检验员',packAt:'2025-08-10 09:00:00',remark:'出口标准包装'},{id:'cp2',packNo:'BZ20250802001',cylNo:'GP-2025-002',packType:'纸箱包装',boxQty:20,packMaterial:'纸箱+珍珠棉',status:'done',inspector:'李检验员',packAt:'2025-08-11 14:00:00',remark:'国内运输标准包装'},{id:'cp3',packNo:'BZ20250803001',cylNo:'GP-2025-003',packType:'木箱包装',boxQty:5,packMaterial:'木箱+气泡膜',status:'inprog',inspector:'王检验员',packAt:'2025-08-12 10:00:00',remark:''},{id:'cp4',packNo:'BZ20250804001',cylNo:'GP-2025-004',packType:'铁箱包装',boxQty:15,packMaterial:'铁箱+橡胶垫',status:'pending',inspector:'赵检验员',packAt:'',remark:'重型钢瓶加固包装'},{id:'cp5',packNo:'BZ20250805001',cylNo:'GP-2025-005',packType:'纸箱包装',boxQty:8,packMaterial:'纸箱+泡沫',status:'done',inspector:'钱检验员',packAt:'2025-08-13 16:00:00',remark:''}];
+
+// ====== 钢瓶管理：待年检清单 ======
+const CYL_AI_STATUS_OPTIONS = [{label:'待年检',value:'pending'},{label:'已送检',value:'sent'},{label:'年检中',value:'inspecting'},{label:'已完成',value:'done'}];
+const DEV_NOTES_CYL_AI = ['待年检清单自动汇总所有已到期或即将到期的钢瓶年检信息。','由系统自动生成，不提供手动新增功能。','支持标记送检状态，生成年检工单。','勾选钢瓶后可批量生成年检工单。'];
+const CYL_AI_COLUMNS = [{type:'checkbox',width:44},{type:'seq',title:'序号',width:60},{field:'cylNo',title:'钢瓶编号',width:140,showOverflow:'tooltip'},{field:'barcode',title:'条码号',width:140,showOverflow:'tooltip'},{field:'lastInspAt',title:'上次年检日期',width:140},{field:'nextInspAt',title:'下次年检日期',width:140},{field:'inspCycle',title:'年检周期(月)',width:120},{field:'status',title:'状态',width:100,slots:{default:'cylai_status'}},{field:'daysLeft',title:'剩余天数',width:100,slots:{default:'cylai_daysleft'}},{field:'custName',title:'所属客户',width:160,showOverflow:'tooltip'},{field:'currentLoc',title:'当前位置',width:140,showOverflow:'tooltip'},{title:'操作',width:100,fixed:'right',slots:{default:'cylai_row_op'}}];
+const SEED_CYL_AI = [{id:'cai1',cylNo:'GP-2020-010',barcode:'GP2020010',lastInspAt:'2023-06-15',nextInspAt:'2025-06-15',inspCycle:24,status:'sent',daysLeft:-12,custName:'XX科技有限公司',currentLoc:'年检车间'},{id:'cai2',cylNo:'GP-2021-020',barcode:'GP2021020',lastInspAt:'2023-08-20',nextInspAt:'2025-08-20',inspCycle:24,status:'pending',daysLeft:54,custName:'YY半导体有限公司',currentLoc:'备货仓库'},{id:'cai3',cylNo:'GP-2022-030',barcode:'GP2022030',lastInspAt:'2022-09-10',nextInspAt:'2024-09-10',inspCycle:24,status:'inspecting',daysLeft:-292,custName:'ZZ气体有限公司',currentLoc:'年检车间'},{id:'cai4',cylNo:'GP-2021-015',barcode:'GP2021015',lastInspAt:'2023-10-01',nextInspAt:'2025-10-01',inspCycle:24,status:'pending',daysLeft:96,custName:'AA新材料有限公司',currentLoc:'备货仓库'},{id:'cai5',cylNo:'GP-2020-025',barcode:'GP2020025',lastInspAt:'2023-12-05',nextInspAt:'2025-12-05',inspCycle:24,status:'done',daysLeft:161,custName:'BB化工有限公司',currentLoc:'备货仓库'},{id:'cai6',cylNo:'GP-2022-005',barcode:'GP2022005',lastInspAt:'2024-01-15',nextInspAt:'2026-01-15',inspCycle:24,status:'pending',daysLeft:202,custName:'CC电子有限公司',currentLoc:'备货仓库'}];
+
+// ====== 钢瓶管理：钢瓶年检 ======
+const CYL_AD_STATUS_OPTIONS = [{label:'待执行',value:'pending'},{label:'执行中',value:'inprog'},{label:'已完成',value:'done'},{label:'不合格',value:'unqualified'}];
+const DEV_NOTES_CYL_AD = ['钢瓶年检记录钢瓶定期检验的详细信息。','支持新增、详情和查看检测报告功能。','年检结果直接影响钢瓶是否可继续使用。','不合格钢瓶需标记为报废或返修。'];
+const CYL_AD_COLUMNS = [{type:'seq',title:'序号',width:60},{field:'inspectNo',title:'年检单号',width:140,showOverflow:'tooltip'},{field:'cylNo',title:'钢瓶编号',width:140,showOverflow:'tooltip'},{field:'barcode',title:'条码号',width:140,showOverflow:'tooltip'},{field:'inspectType',title:'检验类型',width:110},{field:'inspectOrg',title:'检验机构',width:160,showOverflow:'tooltip'},{field:'result',title:'检验结论',width:100,slots:{default:'cylad_result'}},{field:'inspector',title:'检验人',width:100},{field:'inspectAt',title:'检验日期',width:120},{field:'nextInspAt',title:'下次年检日期',width:140},{field:'certNo',title:'合格证号',width:140,showOverflow:'tooltip'},{title:'操作',width:120,fixed:'right',slots:{default:'cylad_row_op'}}];
+const SEED_CYL_AD = [{id:'cad1',inspectNo:'NJ20250801001',cylNo:'GP-2020-010',barcode:'GP2020010',inspectType:'定期检验',inspectOrg:'国家气瓶检验中心',result:'合格',inspector:'张检验员',inspectAt:'2025-08-10',nextInspAt:'2027-08-10',certNo:'NJ-CERT-2025-0100'},{id:'cad2',inspectNo:'NJ20250802001',cylNo:'GP-2021-020',barcode:'GP2021020',inspectType:'定期检验',inspectOrg:'国家气瓶检验中心',result:'合格',inspector:'李检验员',inspectAt:'2025-08-11',nextInspAt:'2027-08-11',certNo:'NJ-CERT-2025-0101'},{id:'cad3',inspectNo:'NJ20250803001',cylNo:'GP-2022-030',barcode:'GP2022030',inspectType:'定期检验',inspectOrg:'XX市气瓶检验站',result:'不合格',inspector:'王检验员',inspectAt:'2025-08-12',nextInspAt:'',certNo:''},{id:'cad4',inspectNo:'NJ20250804001',cylNo:'GP-2021-015',barcode:'GP2021015',inspectType:'定期检验',inspectOrg:'国家气瓶检验中心',result:'合格',inspector:'赵检验员',inspectAt:'2025-08-13',nextInspAt:'2027-08-13',certNo:'NJ-CERT-2025-0102'},{id:'cad5',inspectNo:'NJ20250805001',cylNo:'GP-2020-025',barcode:'GP2020025',inspectType:'年度检查',inspectOrg:'XX省特检院',result:'合格',inspector:'钱检验员',inspectAt:'2025-08-14',nextInspAt:'2026-08-14',certNo:'NJ-CERT-2025-0103'}];
+
+// ====== 钢瓶管理：充装订单 ======
+const emptyCylOrderForm = () => ({ orderNo:'',orderType:'生产订单',custName:'',status:'pending',productCode:'',productName:'',spec:'',planQty:0,doneQty:0,orderDate:'',deliverDate:'',creator:'',createAt:'' });
+const cylOrderTableData = usePersistedRef('cylOrder', SEED_CYL_ORDER);
+const cylOrderQuery = reactive({ orderNo:'',custName:'',status:'',productName:'' });
+const cylOrderFiltered = computed(() => {
+  let list = cylOrderTableData.value;
+  const q = cylOrderQuery;
+  if (q.orderNo) list = list.filter(r => r.orderNo.includes(q.orderNo));
+  if (q.custName) list = list.filter(r => r.custName.includes(q.custName));
+  if (q.status) list = list.filter(r => r.status === q.status);
+  if (q.productName) list = list.filter(r => r.productName.includes(q.productName));
+  return list;
+});
+const cylOrderPage = ref(1);
+const cylOrderPageSize = ref(10);
+const cylOrderPagedData = computed(() => {
+  const start = (cylOrderPage.value - 1) * cylOrderPageSize.value;
+  return cylOrderFiltered.value.slice(start, start + cylOrderPageSize.value);
+});
+const cylOrderQueryCount = computed(() => Math.ceil(cylOrderFiltered.value.length / cylOrderPageSize.value));
+const cylOrderDialogVisible = ref(false);
+const cylOrderDialogMode = ref('add');
+const cylOrderDialogData = ref(emptyCylOrderForm());
+const cylOrderSelected = ref([]);
+const onCylOrderQuery = () => { cylOrderPage.value = 1; };
+const onCylOrderAdd = () => { cylOrderDialogData.value = emptyCylOrderForm(); cylOrderDialogMode.value = 'add'; cylOrderDialogVisible.value = true; };
+const onCylOrderEdit = (row) => { cylOrderDialogData.value = { ...row }; cylOrderDialogMode.value = 'edit'; cylOrderDialogVisible.value = true; };
+const onCylOrderDetail = (row) => { cylOrderDialogData.value = { ...row }; cylOrderDialogMode.value = 'detail'; cylOrderDialogVisible.value = true; };
+const onCylOrderSave = () => {
+  const d = cylOrderDialogData.value;
+  if (!d.orderNo || !d.custName) { ElMessage.warning('请填写订单编号和客户名称'); return; }
+  if (cylOrderDialogMode.value === 'add') {
+    d.id = 'co' + Date.now();
+    d.createAt = new Date().toISOString().slice(0,19).replace('T',' ');
+    cylOrderTableData.value = [d, ...cylOrderTableData.value];
+  } else {
+    const idx = cylOrderTableData.value.findIndex(r => r.id === d.id);
+    if (idx >= 0) cylOrderTableData.value[idx] = { ...d };
+  }
+  cylOrderDialogVisible.value = false;
+};
+const onCylOrderDelete = (row) => {
+  ElMessageBox.confirm('确认删除该订单？','提示',{ confirmButtonText:'确定',cancelButtonText:'取消',type:'warning' }).then(() => {
+    cylOrderTableData.value = cylOrderTableData.value.filter(r => r.id !== row.id);
+    ElMessage.success('删除成功');
+  }).catch(() => {});
+};
+const onCylOrderAudit = (row) => {
+  const idx = cylOrderTableData.value.findIndex(r => r.id === row.id);
+  if (idx >= 0 && cylOrderTableData.value[idx].status === 'pending') {
+    cylOrderTableData.value[idx].status = 'audited';
+    ElMessage.success('审核成功');
+  }
+};
+
+// ====== 钢瓶管理：瓶框拆装 ======
+const emptyCylFrameForm = () => ({ opNo:'',bizType:'瓶框装配',cylNo:'',frameNo:'',frameCode:'',status:'pending',operator:'',operateAt:'',remark:'' });
+const cylFrameTableData = usePersistedRef('cylFrame', SEED_CYL_FRAME);
+const cylFrameQuery = reactive({ opNo:'',cylNo:'',bizType:'',status:'' });
+const cylFrameFiltered = computed(() => {
+  let list = cylFrameTableData.value;
+  const q = cylFrameQuery;
+  if (q.opNo) list = list.filter(r => r.opNo.includes(q.opNo));
+  if (q.cylNo) list = list.filter(r => r.cylNo.includes(q.cylNo));
+  if (q.bizType) list = list.filter(r => r.bizType === q.bizType);
+  if (q.status) list = list.filter(r => r.status === q.status);
+  return list;
+});
+const cylFramePage = ref(1);
+const cylFramePageSize = ref(10);
+const cylFramePagedData = computed(() => {
+  const start = (cylFramePage.value - 1) * cylFramePageSize.value;
+  return cylFrameFiltered.value.slice(start, start + cylFramePageSize.value);
+});
+const cylFrameQueryCount = computed(() => Math.ceil(cylFrameFiltered.value.length / cylFramePageSize.value));
+const cylFrameDialogVisible = ref(false);
+const cylFrameDialogMode = ref('add');
+const cylFrameDialogData = ref(emptyCylFrameForm());
+const onCylFrameQuery = () => { cylFramePage.value = 1; };
+const onCylFrameAdd = () => { cylFrameDialogData.value = emptyCylFrameForm(); cylFrameDialogMode.value = 'add'; cylFrameDialogVisible.value = true; };
+const onCylFrameDetail = (row) => { cylFrameDialogData.value = { ...row }; cylFrameDialogMode.value = 'detail'; cylFrameDialogVisible.value = true; };
+const onCylFrameSave = () => {
+  const d = cylFrameDialogData.value;
+  if (!d.cylNo || !d.frameNo) { ElMessage.warning('请填写钢瓶编号和瓶框编号'); return; }
+  if (cylFrameDialogMode.value === 'add') {
+    d.id = 'cfa' + Date.now();
+    d.operateAt = new Date().toISOString().slice(0,19).replace('T',' ');
+    cylFrameTableData.value = [d, ...cylFrameTableData.value];
+  }
+  cylFrameDialogVisible.value = false;
+};
+
+// ====== 钢瓶管理：阀门拆装 ======
+const emptyCylValveForm = () => ({ opNo:'',bizType:'阀门安装',cylNo:'',valveNo:'',valveCode:'',valveType:'',operator:'',operateAt:'',remark:'' });
+const cylValveTableData = usePersistedRef('cylValve', SEED_CYL_VALVE);
+const cylValveQuery = reactive({ opNo:'',cylNo:'',bizType:'',valveNo:'' });
+const cylValveFiltered = computed(() => {
+  let list = cylValveTableData.value;
+  const q = cylValveQuery;
+  if (q.opNo) list = list.filter(r => r.opNo.includes(q.opNo));
+  if (q.cylNo) list = list.filter(r => r.cylNo.includes(q.cylNo));
+  if (q.bizType) list = list.filter(r => r.bizType === q.bizType);
+  if (q.valveNo) list = list.filter(r => r.valveNo.includes(q.valveNo));
+  return list;
+});
+const cylValvePage = ref(1);
+const cylValvePageSize = ref(10);
+const cylValvePagedData = computed(() => {
+  const start = (cylValvePage.value - 1) * cylValvePageSize.value;
+  return cylValveFiltered.value.slice(start, start + cylValvePageSize.value);
+});
+const cylValveQueryCount = computed(() => Math.ceil(cylValveFiltered.value.length / cylValvePageSize.value));
+const cylValveDialogVisible = ref(false);
+const cylValveDialogMode = ref('add');
+const cylValveDialogData = ref(emptyCylValveForm());
+const onCylValveQuery = () => { cylValvePage.value = 1; };
+const onCylValveAdd = () => { cylValveDialogData.value = emptyCylValveForm(); cylValveDialogMode.value = 'add'; cylValveDialogVisible.value = true; };
+const onCylValveDetail = (row) => { cylValveDialogData.value = { ...row }; cylValveDialogMode.value = 'detail'; cylValveDialogVisible.value = true; };
+const onCylValveEdit = (row) => { cylValveDialogData.value = { ...row }; cylValveDialogMode.value = 'edit'; cylValveDialogVisible.value = true; };
+const onCylValveSave = () => {
+  const d = cylValveDialogData.value;
+  if (!d.cylNo || !d.valveNo) { ElMessage.warning('请填写钢瓶编号和阀门编号'); return; }
+  if (cylValveDialogMode.value === 'add') {
+    d.id = 'cva' + Date.now();
+    d.operateAt = new Date().toISOString().slice(0,19).replace('T',' ');
+    cylValveTableData.value = [d, ...cylValveTableData.value];
+  } else {
+    const idx = cylValveTableData.value.findIndex(r => r.id === d.id);
+    if (idx >= 0) cylValveTableData.value[idx] = { ...d };
+  }
+  cylValveDialogVisible.value = false;
+};
+
+// ====== 钢瓶管理：钢瓶充装 ======
+const emptyCylFillForm = () => ({ fillNo:'',cylNo:'',gasName:'',fillEquip:'',fillPressure:'',fillQty:0,fillUnit:'L',status:'pending',operator:'',startAt:'',endAt:'' });
+const cylFillTableData = usePersistedRef('cylFill', SEED_CYL_FILL);
+const cylFillQuery = reactive({ fillNo:'',cylNo:'',gasName:'',status:'' });
+const cylFillFiltered = computed(() => {
+  let list = cylFillTableData.value;
+  const q = cylFillQuery;
+  if (q.fillNo) list = list.filter(r => r.fillNo.includes(q.fillNo));
+  if (q.cylNo) list = list.filter(r => r.cylNo.includes(q.cylNo));
+  if (q.gasName) list = list.filter(r => r.gasName.includes(q.gasName));
+  if (q.status) list = list.filter(r => r.status === q.status);
+  return list;
+});
+const cylFillPage = ref(1);
+const cylFillPageSize = ref(10);
+const cylFillPagedData = computed(() => {
+  const start = (cylFillPage.value - 1) * cylFillPageSize.value;
+  return cylFillFiltered.value.slice(start, start + cylFillPageSize.value);
+});
+const cylFillQueryCount = computed(() => Math.ceil(cylFillFiltered.value.length / cylFillPageSize.value));
+const cylFillDialogVisible = ref(false);
+const cylFillDialogMode = ref('detail');
+const cylFillDialogData = ref({});
+const onCylFillQuery = () => { cylFillPage.value = 1; };
+const onCylFillDetail = (row) => { cylFillDialogData.value = { ...row }; cylFillDialogMode.value = 'detail'; cylFillDialogVisible.value = true; };
+
+// ====== 钢瓶管理：钢瓶包装 ======
+const emptyCylPackForm = () => ({ packNo:'',cylNo:'',packType:'',boxQty:0,packMaterial:'',status:'pending',inspector:'',packAt:'',remark:'' });
+const cylPackTableData = usePersistedRef('cylPack', SEED_CYL_PACK);
+const cylPackQuery = reactive({ packNo:'',cylNo:'',status:'' });
+const cylPackFiltered = computed(() => {
+  let list = cylPackTableData.value;
+  const q = cylPackQuery;
+  if (q.packNo) list = list.filter(r => r.packNo.includes(q.packNo));
+  if (q.cylNo) list = list.filter(r => r.cylNo.includes(q.cylNo));
+  if (q.status) list = list.filter(r => r.status === q.status);
+  return list;
+});
+const cylPackPage = ref(1);
+const cylPackPageSize = ref(10);
+const cylPackPagedData = computed(() => {
+  const start = (cylPackPage.value - 1) * cylPackPageSize.value;
+  return cylPackFiltered.value.slice(start, start + cylPackPageSize.value);
+});
+const cylPackQueryCount = computed(() => Math.ceil(cylPackFiltered.value.length / cylPackPageSize.value));
+const cylPackDialogVisible = ref(false);
+const cylPackDialogMode = ref('add');
+const cylPackDialogData = ref(emptyCylPackForm());
+const onCylPackQuery = () => { cylPackPage.value = 1; };
+const onCylPackAdd = () => { cylPackDialogData.value = emptyCylPackForm(); cylPackDialogMode.value = 'add'; cylPackDialogVisible.value = true; };
+const onCylPackDetail = (row) => { cylPackDialogData.value = { ...row }; cylPackDialogMode.value = 'detail'; cylPackDialogVisible.value = true; };
+const onCylPackSave = () => {
+  const d = cylPackDialogData.value;
+  if (!d.cylNo) { ElMessage.warning('请填写钢瓶编号'); return; }
+  if (cylPackDialogMode.value === 'add') {
+    d.id = 'cp' + Date.now();
+    d.packAt = new Date().toISOString().slice(0,19).replace('T',' ');
+    cylPackTableData.value = [d, ...cylPackTableData.value];
+  }
+  cylPackDialogVisible.value = false;
+};
+
+// ====== 钢瓶管理：待年检清单 ======
+const cylAnnualInspectTableData = usePersistedRef('cylAnnualInspect', SEED_CYL_AI);
+const cylAnnualInspectQuery = reactive({ cylNo:'',status:'',custName:'' });
+const cylAnnualInspectFiltered = computed(() => {
+  let list = cylAnnualInspectTableData.value;
+  const q = cylAnnualInspectQuery;
+  if (q.cylNo) list = list.filter(r => r.cylNo.includes(q.cylNo));
+  if (q.status) list = list.filter(r => r.status === q.status);
+  if (q.custName) list = list.filter(r => r.custName.includes(q.custName));
+  return list;
+});
+const cylAnnualInspectPage = ref(1);
+const cylAnnualInspectPageSize = ref(10);
+const cylAnnualInspectPagedData = computed(() => {
+  const start = (cylAnnualInspectPage.value - 1) * cylAnnualInspectPageSize.value;
+  return cylAnnualInspectFiltered.value.slice(start, start + cylAnnualInspectPageSize.value);
+});
+const cylAnnualInspectQueryCount = computed(() => Math.ceil(cylAnnualInspectFiltered.value.length / cylAnnualInspectPageSize.value));
+const cylAnnualInspectSelected = ref([]);
+const onCylAnnualInspectQuery = () => { cylAnnualInspectPage.value = 1; };
+const onCylAnnualInspectSend = () => {
+  const ids = cylAnnualInspectSelected.value.map(r => r.id);
+  if (ids.length === 0) { ElMessage.warning('请先勾选钢瓶'); return; }
+  cylAnnualInspectTableData.value = cylAnnualInspectTableData.value.map(r => ids.includes(r.id) ? { ...r, status: 'sent' } : r);
+  ElMessage.success('已标记为已送检');
+  cylAnnualInspectSelected.value = [];
+};
+
+// ====== 钢瓶管理：钢瓶年检 ======
+const emptyCylAnnualDoForm = () => ({ inspectNo:'',cylNo:'',barcode:'',inspectType:'定期检验',inspectOrg:'',result:'合格',inspector:'',inspectAt:'',nextInspAt:'',certNo:'' });
+const cylAnnualDoTableData = usePersistedRef('cylAnnualDo', SEED_CYL_AD);
+const cylAnnualDoQuery = reactive({ inspectNo:'',cylNo:'',result:'',inspectOrg:'' });
+const cylAnnualDoFiltered = computed(() => {
+  let list = cylAnnualDoTableData.value;
+  const q = cylAnnualDoQuery;
+  if (q.inspectNo) list = list.filter(r => r.inspectNo.includes(q.inspectNo));
+  if (q.cylNo) list = list.filter(r => r.cylNo.includes(q.cylNo));
+  if (q.result) list = list.filter(r => r.result === q.result);
+  if (q.inspectOrg) list = list.filter(r => r.inspectOrg.includes(q.inspectOrg));
+  return list;
+});
+const cylAnnualDoPage = ref(1);
+const cylAnnualDoPageSize = ref(10);
+const cylAnnualDoPagedData = computed(() => {
+  const start = (cylAnnualDoPage.value - 1) * cylAnnualDoPageSize.value;
+  return cylAnnualDoFiltered.value.slice(start, start + cylAnnualDoPageSize.value);
+});
+const cylAnnualDoQueryCount = computed(() => Math.ceil(cylAnnualDoFiltered.value.length / cylAnnualDoPageSize.value));
+const cylAnnualDoDialogVisible = ref(false);
+const cylAnnualDoDialogMode = ref('add');
+const cylAnnualDoDialogData = ref(emptyCylAnnualDoForm());
+const onCylAnnualDoQuery = () => { cylAnnualDoPage.value = 1; };
+const onCylAnnualDoAdd = () => { cylAnnualDoDialogData.value = emptyCylAnnualDoForm(); cylAnnualDoDialogMode.value = 'add'; cylAnnualDoDialogVisible.value = true; };
+const onCylAnnualDoDetail = (row) => { cylAnnualDoDialogData.value = { ...row }; cylAnnualDoDialogMode.value = 'detail'; cylAnnualDoDialogVisible.value = true; };
+const onCylAnnualDoSave = () => {
+  const d = cylAnnualDoDialogData.value;
+  if (!d.cylNo) { ElMessage.warning('请填写钢瓶编号'); return; }
+  if (cylAnnualDoDialogMode.value === 'add') {
+    d.id = 'cad' + Date.now();
+    cylAnnualDoTableData.value = [d, ...cylAnnualDoTableData.value];
+  }
+  cylAnnualDoDialogVisible.value = false;
+};
 // ====== 采集资料：点位配置 ======
 const CP_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
@@ -15718,6 +16871,14 @@ const app = createApp({
       const codeKw = spciaItemCodeKeyword.value.trim();
       const nameKw = spciaItemNameKeyword.value.trim();
       const cats = spciaItemCategoryFilter.value;
+      else if (index === 'cyl-flow-list') currentMenu.value = 'cylflow';
+      else if (index === 'cyl-order-list') currentMenu.value = 'cylorder';
+      else if (index === 'cyl-frame-assembly-list') currentMenu.value = 'cylframeassembly';
+      else if (index === 'cyl-valve-assembly-list') currentMenu.value = 'cylvalveassembly';
+      else if (index === 'cyl-fill-list') currentMenu.value = 'cylfill';
+      else if (index === 'cyl-pack-list') currentMenu.value = 'cylpack';
+      else if (index === 'cyl-annual-inspect-list') currentMenu.value = 'cylannualinspect';
+      else if (index === 'cyl-annual-do-list') currentMenu.value = 'cylannualdo';
       const selected = new Set(spciaSelectedItemRowKeys.value);
       const rows = [];
       spciaVisiblePlanIds.value.forEach((planId) => {
@@ -24343,6 +25504,41 @@ const app = createApp({
       onCplAddItem, onCplBatchDeleteItems, onCplFormSave, onCplToggle,
       onCplExport, onCplImport, onCplColumnSetting, onCplRefresh, onCplHeight,
 
+
+       // 钢瓶管理
+       CYL_FLOW_BIZ_TYPES, CYL_FLOW_COLUMNS, CYL_FLOW_BIZ_TYPE_TAG, DEV_NOTES_CYL_FLOW,
+       cylFlowTableData, cylFlowQuery, cylFlowFiltered, cylFlowPagedData, cylFlowPage, cylFlowPageSize, cylFlowQueryCount,
+       cylFlowDialogVisible, cylFlowDialogMode, cylFlowDialogData,
+       onCylFlowQuery, onCylFlowRowQuery,
+       CYL_ORDER_STATUS_OPTIONS, CYL_ORDER_STATUS_TAG, CYL_ORDER_COLUMNS, DEV_NOTES_CYL_ORDER, emptyCylOrderForm,
+       cylOrderTableData, cylOrderQuery, cylOrderFiltered, cylOrderPagedData, cylOrderPage, cylOrderPageSize, cylOrderQueryCount,
+       cylOrderDialogVisible, cylOrderDialogMode, cylOrderDialogData, cylOrderSelected,
+       onCylOrderQuery, onCylOrderAdd, onCylOrderEdit, onCylOrderDetail, onCylOrderSave, onCylOrderDelete, onCylOrderAudit,
+       CYL_FRAME_BIZ_TYPES, CYL_FRAME_STATUS_OPTIONS, CYL_FRAME_COLUMNS, DEV_NOTES_CYL_FRAME, emptyCylFrameForm,
+       cylFrameTableData, cylFrameQuery, cylFrameFiltered, cylFramePagedData, cylFramePage, cylFramePageSize, cylFrameQueryCount,
+       cylFrameDialogVisible, cylFrameDialogMode, cylFrameDialogData,
+       onCylFrameQuery, onCylFrameAdd, onCylFrameDetail, onCylFrameSave,
+       CYL_VALVE_BIZ_TYPES, CYL_VALVE_COLUMNS, DEV_NOTES_CYL_VALVE, emptyCylValveForm,
+       cylValveTableData, cylValveQuery, cylValveFiltered, cylValvePagedData, cylValvePage, cylValvePageSize, cylValveQueryCount,
+       cylValveDialogVisible, cylValveDialogMode, cylValveDialogData,
+       onCylValveQuery, onCylValveAdd, onCylValveDetail, onCylValveEdit, onCylValveSave,
+       CYL_FILL_STATUS_OPTIONS, CYL_FILL_COLUMNS, DEV_NOTES_CYL_FILL,
+       cylFillTableData, cylFillQuery, cylFillFiltered, cylFillPagedData, cylFillPage, cylFillPageSize, cylFillQueryCount,
+       cylFillDialogVisible, cylFillDialogMode, cylFillDialogData,
+       onCylFillQuery, onCylFillDetail,
+       CYL_PACK_STATUS_OPTIONS, CYL_PACK_COLUMNS, DEV_NOTES_CYL_PACK, emptyCylPackForm,
+       cylPackTableData, cylPackQuery, cylPackFiltered, cylPackPagedData, cylPackPage, cylPackPageSize, cylPackQueryCount,
+       cylPackDialogVisible, cylPackDialogMode, cylPackDialogData,
+       onCylPackQuery, onCylPackAdd, onCylPackDetail, onCylPackSave,
+       CYL_AI_STATUS_OPTIONS, CYL_AI_COLUMNS, DEV_NOTES_CYL_AI,
+       cylAnnualInspectTableData, cylAnnualInspectQuery, cylAnnualInspectFiltered, cylAnnualInspectPagedData,
+       cylAnnualInspectPage, cylAnnualInspectPageSize, cylAnnualInspectQueryCount, cylAnnualInspectSelected,
+       onCylAnnualInspectQuery, onCylAnnualInspectSend,
+       CYL_AD_STATUS_OPTIONS, CYL_AD_COLUMNS, DEV_NOTES_CYL_AD, emptyCylAnnualDoForm,
+       cylAnnualDoTableData, cylAnnualDoQuery, cylAnnualDoFiltered, cylAnnualDoPagedData,
+       cylAnnualDoPage, cylAnnualDoPageSize, cylAnnualDoQueryCount,
+       cylAnnualDoDialogVisible, cylAnnualDoDialogMode, cylAnnualDoDialogData,
+       onCylAnnualDoQuery, onCylAnnualDoAdd, onCylAnnualDoDetail, onCylAnnualDoSave,
     };
   },
 }).use(ElementPlus, { locale: ElementPlusLocaleZhCn });
