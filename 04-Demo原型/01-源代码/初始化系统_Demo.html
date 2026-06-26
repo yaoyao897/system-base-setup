@@ -547,15 +547,15 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <menu-icon name="clipboard"></menu-icon>
               <span class="menu-item-label">采集资料</span>
             </template>
-            <el-menu-item index="capture-point-list" disabled>
+            <el-menu-item index="capture-point-list">
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">点位配置</span>
             </el-menu-item>
-            <el-menu-item index="capture-item-list" disabled>
+            <el-menu-item index="capture-item-list">
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">采集项目</span>
             </el-menu-item>
-            <el-menu-item index="capture-plan-list" disabled>
+            <el-menu-item index="capture-plan-list">
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">采集方案</span>
             </el-menu-item>
@@ -5008,6 +5008,243 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </table>
             </div>
           </section>
+        </div>
+
+        <!-- ====== 采集资料 ====== -->
+        <!-- 点位配置 -->
+        <div class="page-panel" v-else-if="currentMenu === 'capturepoint'">
+          <div class="query-card">
+            <div class="query-card__row">
+              <div class="query-card__fields">
+                <el-form :inline="true" class="query-form">
+                  <el-form-item label="点位名称"><el-input v-model="cpQuery.pointName" clearable placeholder="文本输入"></el-input></el-form-item>
+                  <el-form-item label="采集平台"><el-input v-model="cpQuery.platform" clearable placeholder="文本输入"></el-input></el-form-item>
+                  <el-form-item label="同步状态"><el-select v-model="cpQuery.syncStatus" clearable style="width:100%"><el-option label="未同步" value="未同步"></el-option><el-option label="已同步" value="已同步"></el-option></el-select></el-form-item>
+                  <el-form-item label="启用状态"><el-select v-model="cpQuery.enabled" clearable style="width:100%"><el-option label="启用" value="启用"></el-option><el-option label="禁用" value="禁用"></el-option></el-select></el-form-item>
+                </el-form>
+              </div>
+              <div class="query-card__actions">
+                <el-button type="primary" @click="onCpQuery">查询</el-button>
+                <el-button @click="onCpResetQuery">重置</el-button>
+              </div>
+            </div>
+          </div>
+          <div class="list-card">
+            <div class="list-toolbar">
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onCpAdd">新增</el-button>
+                <el-button :disabled="!cpSelectedIds.length" @click="onCpCopy">复制</el-button>
+                <el-button type="danger" :disabled="!cpSelectedIds.length" @click="onCpBatchDelete">批量删除</el-button>
+                <el-button @click="onCpExport">导出数据</el-button>
+                <el-button @click="onCpImport">导入数据</el-button>
+                <el-button @click="onCpSync">同步</el-button>
+                <el-button @click="onCpRelQuery">关联查询</el-button>
+                <el-button @click="onCpColumnSetting">列设置</el-button>
+                <el-button @click="onCpRefresh">刷新</el-button>
+                <el-button @click="onCpHeight">高度</el-button>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid ref="cpGridRef" :columns="CP_COLUMNS" :data="cpPagedData" v-model:selectedIds="cpSelectedIds">
+                <template #cp_sync="{ row }"><span :class="row.syncStatus==='已同步'?'tag tag-g':'tag tag-gr'">{{ row.syncStatus }}</span></template>
+                <template #cp_enabled="{ row }"><span :class="row.enabled==='启用'?'tag tag-g':'tag tag-gr'">{{ row.enabled }}</span></template>
+                <template #cp_row_op="{ row }">
+                  <div class="row-op">
+                    <el-button link type="primary" @click="onCpEdit(row)">编辑</el-button>
+                    <el-button link type="primary" @click="onCpCopyById(row)">复制</el-button>
+                    <el-button v-if="row.enabled==='启用'" link type="danger" @click="onCpToggle(row)">禁用</el-button>
+                    <el-button v-else link type="primary" @click="onCpToggle(row)">启用</el-button>
+                  </div>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination layout="total, sizes, prev, pager, next, jumper" v-model:current-page="cpPage" v-model:page-size="cpPageSize" :total="cpFiltered.length" :page-sizes="[20,50,100]">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+          </div>
+          <!-- 新增/编辑弹窗 -->
+          <el-dialog v-model="cpFormVisible" :title="cpFormTitle" class="demo-dialog--biz" width="560px" :close-on-click-modal="false">
+            <div class="demo-form-grid">
+              <el-form-item label="点位名称"><el-input v-model="cpForm.pointName" :disabled="cpFormMode==='edit'" :placeholder="cpFormMode==='edit'?'只读':''"></el-input></el-form-item>
+              <el-form-item label="采集平台"><el-input v-model="cpForm.platform" :disabled="cpFormMode==='edit'" :placeholder="cpFormMode==='edit'?'只读':''"></el-input></el-form-item>
+              <el-form-item label="同步状态"><span class="demo-readonly">{{ cpForm.syncStatus }}</span></el-form-item>
+              <el-form-item label="备注"><el-input v-model="cpForm.remark"></el-input></el-form-item>
+              <el-form-item label="启用状态"><el-switch v-model="cpForm.enabled" active-text="启用" inactive-text="禁用" :active-value="'启用'" :inactive-value="'禁用'"></el-switch></el-form-item>
+            </div>
+            <template #footer>
+              <el-button @click="cpFormVisible = false">取消</el-button>
+              <el-button type="primary" @click="onCpFormSave">保存</el-button>
+            </template>
+          </el-dialog>
+        </div>
+
+        <!-- 采集项目 -->
+        <div class="page-panel" v-else-if="currentMenu === 'captureitem'">
+          <div class="query-card">
+            <div class="query-card__row">
+              <div class="query-card__fields">
+                <el-form :inline="true" class="query-form">
+                  <el-form-item label="采集项编码"><el-input v-model="ciQuery.itemCode" clearable placeholder="文本输入"></el-input></el-form-item>
+                  <el-form-item label="采集项名称"><el-input v-model="ciQuery.itemName" clearable placeholder="文本输入"></el-input></el-form-item>
+                  <el-form-item label="采集方式"><el-select v-model="ciQuery.method" clearable style="width:100%"><el-option v-for="m in CI_METHODS" :key="m" :label="m" :value="m"></el-option></el-select></el-form-item>
+                  <el-form-item label="采集平台"><el-input v-model="ciQuery.platform" clearable placeholder="文本输入"></el-input></el-form-item>
+                  <el-form-item label="点位名称"><el-select v-model="ciQuery.pointName" clearable filterable style="width:100%"><el-option v-for="p in cpTableData" :key="p.id" :label="p.pointName" :value="p.pointName"></el-option></el-select></el-form-item>
+                  <el-form-item label="启用状态"><el-select v-model="ciQuery.enabled" clearable style="width:100%"><el-option label="启用" value="启用"></el-option><el-option label="禁用" value="禁用"></el-option></el-select></el-form-item>
+                </el-form>
+              </div>
+              <div class="query-card__actions">
+                <el-button type="primary" @click="onCiQuery">查询</el-button>
+                <el-button @click="onCiResetQuery">重置</el-button>
+              </div>
+            </div>
+          </div>
+          <div class="list-card">
+            <div class="list-toolbar">
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onCiAdd">新增</el-button>
+                <el-button :disabled="!ciSelectedIds.length" @click="onCiCopy">复制</el-button>
+                <el-button type="danger" :disabled="!ciSelectedIds.length" @click="onCiBatchDelete">批量删除</el-button>
+                <el-button @click="onCiExport">导出</el-button>
+                <el-button @click="onCiImport">导入</el-button>
+                <el-button @click="onCiColumnSetting">列设置</el-button>
+                <el-button @click="onCiRefresh">刷新</el-button>
+                <el-button @click="onCiHeight">高度</el-button>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid ref="ciGridRef" :columns="CI_COLUMNS" :data="ciPagedData" v-model:selectedIds="ciSelectedIds">
+                <template #ci_enabled="{ row }"><span :class="row.enabled==='启用'?'tag tag-g':'tag tag-gr'">{{ row.enabled }}</span></template>
+                <template #ci_row_op="{ row }">
+                  <div class="row-op">
+                    <el-button link type="primary" @click="onCiEdit(row)">编辑</el-button>
+                    <el-button link type="primary" @click="onCiCopyById(row)">复制</el-button>
+                    <el-button v-if="row.enabled==='启用'" link type="danger" @click="onCiToggle(row)">禁用</el-button>
+                    <el-button v-else link type="primary" @click="onCiToggle(row)">启用</el-button>
+                  </div>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination layout="total, sizes, prev, pager, next, jumper" v-model:current-page="ciPage" v-model:page-size="ciPageSize" :total="ciFiltered.length" :page-sizes="[20,50,100]">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+          </div>
+          <el-dialog v-model="ciFormVisible" :title="ciFormTitle" class="demo-dialog--biz" width="640px" :close-on-click-modal="false">
+            <div class="demo-form-grid">
+              <el-form-item label="采集项编码"><el-input v-model="ciForm.itemCode" :disabled="ciFormMode==='copy'?false:false"></el-input></el-form-item>
+              <el-form-item label="采集项名称"><el-input v-model="ciForm.itemName"></el-input></el-form-item>
+              <el-form-item label="采集方式"><el-select v-model="ciForm.method" filterable style="width:100%"><el-option v-for="m in CI_METHODS" :key="m" :label="m" :value="m"></el-option></el-select></el-form-item>
+              <el-form-item label="采集平台"><span class="demo-readonly">系统自动带入</span></el-form-item>
+              <el-form-item label="点位名称"><el-select v-model="ciForm.pointName" filterable clearable style="width:100%"><el-option v-for="p in cpTableData" :key="p.id" :label="p.pointName" :value="p.pointName"></el-option></el-select></el-form-item>
+              <el-form-item label="采集频率">
+                <div class="demo-valid-period">
+                  <el-input-number v-model="ciForm.freqValue" :min="1" style="flex:1"></el-input-number>
+                  <el-select v-model="ciForm.freqUnit" style="flex:0 0 88px"><el-option v-for="u in FREQ_UNITS" :key="u" :label="u" :value="u"></el-option></el-select>
+                </div>
+              </el-form-item>
+              <el-form-item label="采集项单位"><el-select v-model="ciForm.unit" filterable style="width:100%"><el-option v-for="u in CI_UNITS" :key="u" :label="u" :value="u"></el-option></el-select></el-form-item>
+              <el-form-item label="备注"><el-input v-model="ciForm.remark"></el-input></el-form-item>
+              <el-form-item label="启用状态"><el-switch v-model="ciForm.enabled" active-text="启用" inactive-text="禁用" :active-value="'启用'" :inactive-value="'禁用'"></el-switch></el-form-item>
+            </div>
+            <template #footer>
+              <el-button @click="ciFormVisible = false">取消</el-button>
+              <el-button type="primary" @click="onCiFormSave">保存</el-button>
+            </template>
+          </el-dialog>
+        </div>
+
+        <!-- 采集方案 -->
+        <div class="page-panel" v-else-if="currentMenu === 'captureplan'">
+          <div class="query-card">
+            <div class="query-card__row">
+              <div class="query-card__fields">
+                <el-form :inline="true" class="query-form">
+                  <el-form-item label="方案编码"><el-input v-model="cplQuery.planCode" clearable placeholder="文本输入"></el-input></el-form-item>
+                  <el-form-item label="方案名称"><el-input v-model="cplQuery.planName" clearable placeholder="文本输入"></el-input></el-form-item>
+                  <el-form-item label="启用状态"><el-select v-model="cplQuery.enabled" clearable style="width:100%"><el-option label="启用" value="启用"></el-option><el-option label="禁用" value="禁用"></el-option></el-select></el-form-item>
+                </el-form>
+              </div>
+              <div class="query-card__actions">
+                <el-button type="primary" @click="onCplQuery">查询</el-button>
+                <el-button @click="onCplResetQuery">重置</el-button>
+              </div>
+            </div>
+          </div>
+          <div class="list-card">
+            <div class="list-toolbar">
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onCplAdd">新增</el-button>
+                <el-button :disabled="!cplSelectedIds.length" @click="onCplCopy">复制</el-button>
+                <el-button type="danger" :disabled="!cplSelectedIds.length" @click="onCplBatchDelete">批量删除</el-button>
+                <el-button @click="onCplExport">导出</el-button>
+                <el-button @click="onCplImport">导入</el-button>
+                <el-button @click="onCplColumnSetting">列设置</el-button>
+                <el-button @click="onCplRefresh">刷新</el-button>
+                <el-button @click="onCplHeight">高度</el-button>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid ref="cplGridRef" :columns="CPL_COLUMNS" :data="cplPagedData" v-model:selectedIds="cplSelectedIds">
+                <template #cpl_enabled="{ row }"><span :class="row.enabled==='启用'?'tag tag-g':'tag tag-gr'">{{ row.enabled }}</span></template>
+                <template #cpl_row_op="{ row }">
+                  <div class="row-op">
+                    <el-button link type="primary" @click="onCplEdit(row)">编辑</el-button>
+                    <el-button link type="primary" @click="onCplCopyById(row)">复制</el-button>
+                    <el-button link type="primary" @click="onCplDetail(row)">详情</el-button>
+                    <el-button v-if="row.enabled==='启用'" link type="danger" @click="onCplToggle(row)">禁用</el-button>
+                    <el-button v-else link type="primary" @click="onCplToggle(row)">启用</el-button>
+                  </div>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination layout="total, sizes, prev, pager, next, jumper" v-model:current-page="cplPage" v-model:page-size="cplPageSize" :total="cplFiltered.length" :page-sizes="[20,50,100]">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+          </div>
+          <!-- 新增/编辑弹窗（含指标集子Tab） -->
+          <el-dialog v-model="cplFormVisible" :title="cplFormTitle" class="demo-dialog--biz" width="960px" :close-on-click-modal="false">
+            <h4 class="demo-form-section__title"><span>方案信息</span></h4>
+            <div class="demo-form-grid">
+              <el-form-item label="方案编码"><el-input v-model="cplForm.planCode"></el-input></el-form-item>
+              <el-form-item label="方案名称"><el-input v-model="cplForm.planName"></el-input></el-form-item>
+              <el-form-item label="备注" class="span-2"><el-input v-model="cplForm.remark" type="textarea" rows="2"></el-input></el-form-item>
+              <el-form-item label="启用状态"><el-switch v-model="cplForm.enabled" active-text="启用" inactive-text="禁用" :active-value="'启用'" :inactive-value="'禁用'"></el-switch></el-form-item>
+            </div>
+            <h4 class="demo-form-section__title"><span>指标集</span></h4>
+            <div style="margin-bottom:8px;display:flex;gap:8px">
+              <el-button size="small" @click="onCplAddItem">新增采集项</el-button>
+              <el-button size="small" type="danger" :disabled="!cplItemSelectedIds.length" @click="onCplBatchDeleteItems">批量删除</el-button>
+            </div>
+            <div class="list-body" style="padding:0;min-height:200px">
+              <demo-vxe-grid ref="cplItemGridRef" :columns="CPL_ITEM_COLUMNS" :data="cplFormItems" v-model:selectedIds="cplItemSelectedIds"></demo-vxe-grid>
+            </div>
+            <template #footer>
+              <el-button @click="cplFormVisible = false">取消</el-button>
+              <el-button type="primary" @click="onCplFormSave">保存</el-button>
+            </template>
+          </el-dialog>
+          <!-- 详情弹窗 -->
+          <el-dialog v-model="cplDetailVisible" title="采集方案详情" class="demo-dialog--biz" width="700px" :close-on-click-modal="false">
+            <template v-if="cplDetailDoc">
+              <h4 class="demo-form-section__title"><span>方案信息</span></h4>
+              <div class="demo-form-grid">
+                <el-form-item label="方案编码"><span>{{ cplDetailDoc.planCode }}</span></el-form-item>
+                <el-form-item label="方案名称"><span>{{ cplDetailDoc.planName }}</span></el-form-item>
+                <el-form-item label="备注" class="span-2"><span>{{ cplDetailDoc.remark || '—' }}</span></el-form-item>
+                <el-form-item label="启用状态"><span :class="cplDetailDoc.enabled==='启用'?'tag tag-g':'tag tag-gr'">{{ cplDetailDoc.enabled }}</span></el-form-item>
+              </div>
+              <h4 class="demo-form-section__title"><span>指标集</span></h4>
+              <demo-vxe-grid ref="cplDetailGridRef" :columns="CPL_DETAIL_ITEM_COLUMNS" :data="cplDetailDoc.items || []"></demo-vxe-grid>
+            </template>
+            <template #footer>
+              <el-button @click="cplDetailVisible = false">关闭</el-button>
+            </template>
+          </el-dialog>
         </div>
 
         <!-- 表单设计器 -->
@@ -13814,7 +14051,125 @@ const LOWCODE_MENU_KEYS = ['formdatasource', 'formdesigner'];
 const CAPTURE_DATA_MENU_KEYS = ['capturepoint', 'captureitem', 'captureplan'];
 const LABEL_CONFIG_MENU_KEYS = ['labeldatasource', 'labelconfig', 'printtask'];
 const BASIC_DATA_MENU_KEYS = ['material', 'matunitconv', 'customer', 'supplier', 'unit', 'dict'];
-const DEMO_STUB_MENU_KEYS = ['capturepoint', 'captureitem', 'captureplan', 'labeldatasource', 'labelconfig', 'printtask', 'formdatasource', 'appinfoconfig', 'packprocess', 'packcraft', 'valvess', 'valvecylinder', 'annualwarning', 'flowouterpack', 'fixedouterpack'];
+const DEMO_STUB_MENU_KEYS = ['labeldatasource', 'labelconfig', 'printtask', 'formdatasource', 'appinfoconfig', 'packprocess', 'packcraft', 'valvess', 'valvecylinder', 'annualwarning', 'flowouterpack', 'fixedouterpack'];
+
+// ====== 采集资料：点位配置 ======
+const CP_COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { type: 'seq', title: '序号', width: 60 },
+  { field: 'pointName', title: '点位名称', width: 160 },
+  { field: 'platform', title: '采集平台', width: 160 },
+  { field: 'syncStatus', title: '同步状态', width: 100, slots: { default: 'cp_sync' } },
+  { field: 'remark', title: '备注', width: 160, showOverflow: 'tooltip' },
+  { field: 'enabled', title: '启用状态', width: 100, slots: { default: 'cp_enabled' } },
+  { field: 'createdBy', title: '创建人', width: 100 },
+  { field: 'createdAt', title: '创建时间', width: 160 },
+  { field: 'updatedBy', title: '新增人', width: 100 },
+  { field: 'updatedAt', title: '新增时间', width: 160 },
+  { title: '操作', width: 150, fixed: 'right', slots: { default: 'cp_row_op' } },
+];
+const SEED_CP = [
+  { id: 'cp1', pointName: '温度采集点A', platform: 'IOT-Main', syncStatus: '已同步', remark: '1号产线温度', enabled: '启用', createdBy: '张三', createdAt: '2025-06-01 10:00:00', updatedBy: '张三', updatedAt: '2025-06-01 10:00:00' },
+  { id: 'cp2', pointName: '压力采集点B', platform: 'IOT-Main', syncStatus: '未同步', remark: '2号产线压力', enabled: '启用', createdBy: '李四', createdAt: '2025-06-02 11:00:00', updatedBy: '李四', updatedAt: '2025-06-03 09:00:00' },
+  { id: 'cp3', pointName: '流量采集点C', platform: 'IOT-Secondary', syncStatus: '已同步', remark: '', enabled: '禁用', createdBy: '王五', createdAt: '2025-06-03 14:00:00', updatedBy: '王五', updatedAt: '2025-06-04 08:00:00' },
+  { id: 'cp4', pointName: '湿度采集点D', platform: 'IOT-Main', syncStatus: '未同步', remark: '仓库湿度监控', enabled: '启用', createdBy: '赵六', createdAt: '2025-06-04 16:00:00', updatedBy: '赵六', updatedAt: '2025-06-04 16:00:00' },
+  { id: 'cp5', pointName: '液位采集点E', platform: 'IOT-Secondary', syncStatus: '已同步', remark: '储罐液位', enabled: '启用', createdBy: '孙七', createdAt: '2025-06-05 08:30:00', updatedBy: '孙七', updatedAt: '2025-06-06 10:00:00' },
+];
+function emptyCpForm() {
+  return { pointName: '', platform: '', syncStatus: '未同步', remark: '', enabled: '启用' };
+}
+
+// ====== 采集资料：采集项目 ======
+const CI_METHODS = ['自动', '手动', '自动/手动'];
+const FREQ_UNITS = ['秒', '分钟', '小时'];
+const CI_UNITS = ['℃', 'MPa', 'L/min', '%RH', 'm', 'kg', 'mL'];
+const CI_COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { type: 'seq', title: '序号', width: 60 },
+  { field: 'itemCode', title: '采集项编码', width: 140 },
+  { field: 'itemName', title: '采集项名称', width: 160 },
+  { field: 'method', title: '采集方式', width: 120 },
+  { field: 'platform', title: '采集平台', width: 140 },
+  { field: 'pointName', title: '点位名称', width: 140 },
+  { field: 'freqDisplay', title: '采集频率', width: 120 },
+  { field: 'unit', title: '采集项单位', width: 120 },
+  { field: 'remark', title: '备注', width: 160, showOverflow: 'tooltip' },
+  { field: 'enabled', title: '启用状态', width: 100, slots: { default: 'ci_enabled' } },
+  { field: 'createdBy', title: '创建人', width: 100 },
+  { field: 'createdAt', title: '创建时间', width: 160 },
+  { title: '操作', width: 150, fixed: 'right', slots: { default: 'ci_row_op' } },
+];
+const SEED_CI = [
+  { id: 'ci1', itemCode: 'CI-T001', itemName: '产线温度采集', method: '自动', platform: 'IOT-Main', pointName: '温度采集点A', freqValue: 60, freqUnit: '秒', freqDisplay: '60秒', unit: '℃', remark: '', enabled: '启用', createdBy: '张三', createdAt: '2025-06-01 11:00:00' },
+  { id: 'ci2', itemCode: 'CI-P001', itemName: '压力实时监控', method: '自动', platform: 'IOT-Main', pointName: '压力采集点B', freqValue: 5, freqUnit: '分钟', freqDisplay: '5分钟', unit: 'MPa', remark: '关键工艺参数', enabled: '启用', createdBy: '李四', createdAt: '2025-06-02 09:00:00' },
+  { id: 'ci3', itemCode: 'CI-F001', itemName: '流量累计采集', method: '自动/手动', platform: 'IOT-Secondary', pointName: '流量采集点C', freqValue: 1, freqUnit: '小时', freqDisplay: '1小时', unit: 'L/min', remark: '', enabled: '禁用', createdBy: '王五', createdAt: '2025-06-03 15:00:00' },
+  { id: 'ci4', itemCode: 'CI-H001', itemName: '仓库湿度采集', method: '手动', platform: 'IOT-Main', pointName: '湿度采集点D', freqValue: 30, freqUnit: '分钟', freqDisplay: '30分钟', unit: '%RH', remark: 'GSP合规', enabled: '启用', createdBy: '赵六', createdAt: '2025-06-04 10:00:00' },
+  { id: 'ci5', itemCode: 'CI-L001', itemName: '储罐液位监测', method: '自动', platform: 'IOT-Secondary', pointName: '液位采集点E', freqValue: 10, freqUnit: '秒', freqDisplay: '10秒', unit: 'm', remark: '', enabled: '启用', createdBy: '孙七', createdAt: '2025-06-05 08:00:00' },
+];
+function emptyCiForm() {
+  return { itemCode: '', itemName: '', method: '自动', platform: '系统自动带入', pointName: '', freqValue: 60, freqUnit: '秒', unit: '', remark: '', enabled: '启用' };
+}
+
+// ====== 采集资料：采集方案 ======
+const CPL_COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { type: 'seq', title: '序号', width: 60 },
+  { field: 'planCode', title: '方案编码', width: 140 },
+  { field: 'planName', title: '方案名称', width: 160 },
+  { field: 'remark', title: '备注', width: 160, showOverflow: 'tooltip' },
+  { field: 'enabled', title: '启用状态', width: 100, slots: { default: 'cpl_enabled' } },
+  { field: 'createdBy', title: '创建人', width: 100 },
+  { field: 'createdAt', title: '创建时间', width: 160 },
+  { title: '操作', width: 180, fixed: 'right', slots: { default: 'cpl_row_op' } },
+];
+const CPL_ITEM_COLUMNS = [
+  { type: 'checkbox', width: 48 },
+  { type: 'seq', title: '序号', width: 60 },
+  { field: 'itemCode', title: '采集项编码', width: 130 },
+  { field: 'itemName', title: '采集项名称', width: 130 },
+  { field: 'pointName', title: '点位名称', width: 130 },
+  { field: 'freqDisplay', title: '采集频率', width: 110 },
+  { field: 'unit', title: '采集项单位', width: 100 },
+  { field: 'usl', title: 'USL', width: 130 },
+  { field: 'ucl', title: 'UCL', width: 130 },
+  { field: 'lcl', title: 'LCL', width: 130 },
+  { field: 'lsl', title: 'LSL', width: 130 },
+  { field: 'uwl', title: 'UWL', width: 130 },
+  { field: 'lwl', title: 'LWL', width: 130 },
+];
+const CPL_DETAIL_ITEM_COLUMNS = [
+  { type: 'seq', title: '序号', width: 60 },
+  { field: 'itemCode', title: '采集项编码', width: 130 },
+  { field: 'itemName', title: '采集项名称', width: 130 },
+  { field: 'pointName', title: '点位名称', width: 130 },
+  { field: 'freqDisplay', title: '采集频率', width: 110 },
+  { field: 'unit', title: '采集项单位', width: 100 },
+];
+const CPL_SPEC_SIGNS_U = ['≤', '＜'];
+const CPL_SPEC_SIGNS_L = ['≥', '＞'];
+const SEED_CPL = [
+  { id: 'cpl1', planCode: 'PLAN-001', planName: '产线温压监控方案', remark: '1号产线关键参数', enabled: '启用', createdBy: '张三', createdAt: '2025-06-01 10:00:00', items: [
+    { id: 'cpli1', itemCode: 'CI-T001', itemName: '产线温度采集', pointName: '温度采集点A', freqValue: 60, freqUnit: '秒', freqDisplay: '60秒', unit: '℃', usl: '≤ 500℃', ucl: '≤ 480℃', lcl: '≥ 200℃', lsl: '≥ 180℃', uwl: '≤ 450℃', lwl: '≥ 220℃' },
+    { id: 'cpli2', itemCode: 'CI-P001', itemName: '压力实时监控', pointName: '压力采集点B', freqValue: 5, freqUnit: '分钟', freqDisplay: '5分钟', unit: 'MPa', usl: '≤ 25MPa', ucl: '≤ 22MPa', lcl: '≥ 8MPa', lsl: '≥ 5MPa', uwl: '', lwl: '' },
+  ]},
+  { id: 'cpl2', planName: '仓库环境监测方案', planCode: 'PLAN-002', remark: '', enabled: '启用', createdBy: '李四', createdAt: '2025-06-02 09:00:00', items: [
+    { id: 'cpli3', itemCode: 'CI-H001', itemName: '仓库湿度采集', pointName: '湿度采集点D', freqValue: 30, freqUnit: '分钟', freqDisplay: '30分钟', unit: '%RH', usl: '≤ 75%RH', ucl: '≤ 70%RH', lcl: '≥ 30%RH', lsl: '≥ 25%RH', uwl: '', lwl: '' },
+  ]},
+  { id: 'cpl3', planName: '储罐液位方案', planCode: 'PLAN-003', remark: '储罐区液位监控', enabled: '禁用', createdBy: '王五', createdAt: '2025-06-03 14:00:00', items: [
+    { id: 'cpli4', itemCode: 'CI-L001', itemName: '储罐液位监测', pointName: '液位采集点E', freqValue: 10, freqUnit: '秒', freqDisplay: '10秒', unit: 'm', usl: '≤ 12m', ucl: '≤ 11.5m', lcl: '≥ 0.5m', lsl: '≥ 0.2m', uwl: '≤ 11m', lwl: '≥ 0.8m' },
+    { id: 'cpli5', itemCode: 'CI-T001', itemName: '产线温度采集', pointName: '温度采集点A', freqValue: 30, freqUnit: '秒', freqDisplay: '30秒', unit: '℃', usl: '', ucl: '', lcl: '', lsl: '', uwl: '', lwl: '' },
+  ]},
+  { id: 'cpl4', planName: '流量监控方案', planCode: 'PLAN-004', remark: '', enabled: '启用', createdBy: '赵六', createdAt: '2025-06-04 16:00:00', items: [] },
+  { id: 'cpl5', planName: '多功能综合方案', planCode: 'PLAN-005', remark: '综合监控', enabled: '启用', createdBy: '孙七', createdAt: '2025-06-05 08:30:00', items: [
+    { id: 'cpli6', itemCode: 'CI-F001', itemName: '流量累计采集', pointName: '流量采集点C', freqValue: 1, freqUnit: '小时', freqDisplay: '1小时', unit: 'L/min', usl: '≤ 500L/min', ucl: '', lcl: '≥ 100L/min', lsl: '', uwl: '', lwl: '' },
+  ]},
+];
+function emptyCplForm() {
+  return { planCode: '', planName: '', remark: '', enabled: '启用', items: [] };
+}
+function emptyCplItem() {
+  return { id: 'cpli' + Date.now(), itemCode: '', itemName: '', pointName: '', freqValue: 60, freqUnit: '秒', freqDisplay: '', unit: '', usl: '', ucl: '', lcl: '', lsl: '', uwl: '', lwl: '' };
+}
 const INSPECT_DATA_MENU_KEYS = ['inspectteam', 'inspectperson', 'inspectsamplepoint', 'inspectmethod', 'inspectitem', 'inspectplan', 'inspectsampleplan', 'inspectunitconv', 'inspectautoinspect'];
 const SPC_DATA_MENU_KEYS = ['spcrule', 'spcinspectauth', 'spcctrlauth', 'spcinspectquery', 'spcctrlquery', 'spcsigma'];
 
@@ -21179,6 +21534,170 @@ const app = createApp({
       epoAppTab.value = 'home';
     }
 
+    // ====== 采集资料：点位配置 ======
+    const cpTableData = usePersistedRef('capturePoints', SEED_CP);
+    const cpFormVisible = ref(false);
+    const cpFormMode = ref('add');
+    const cpForm = reactive(emptyCpForm());
+    const cpSelectedIds = ref([]);
+    const cpPage = ref(1);
+    const cpPageSize = ref(20);
+    const cpQuery = reactive({ pointName: '', platform: '', syncStatus: '', enabled: '' });
+    const cpFiltered = computed(() => {
+      const q = cpQuery; let list = [...cpTableData.value];
+      if (q.pointName) { const kw = q.pointName.toLowerCase(); list = list.filter(r => r.pointName.toLowerCase().includes(kw)); }
+      if (q.platform) { const kw = q.platform.toLowerCase(); list = list.filter(r => r.platform.toLowerCase().includes(kw)); }
+      if (q.syncStatus) list = list.filter(r => r.syncStatus === q.syncStatus);
+      if (q.enabled) list = list.filter(r => r.enabled === q.enabled);
+      return list;
+    });
+    const cpPagedData = computed(() => cpFiltered.value.slice((cpPage.value-1)*cpPageSize.value, cpPage.value*cpPageSize.value));
+    const cpFormTitle = computed(() => ({ add: '新增点位', edit: '编辑点位', copy: '复制点位' }[cpFormMode.value]));
+    function onCpQuery() { cpPage.value = 1; }
+    function onCpResetQuery() { Object.assign(cpQuery, { pointName: '', platform: '', syncStatus: '', enabled: '' }); cpPage.value = 1; }
+    function onCpAdd() { cpFormMode.value = 'add'; Object.assign(cpForm, emptyCpForm()); cpFormVisible.value = true; }
+    function onCpCopy() { const row = cpTableData.value.find(r => r.id === cpSelectedIds.value[0]); if (row) { cpFormMode.value = 'copy'; Object.assign(cpForm, JSON.parse(JSON.stringify(row))); delete cpForm.id; cpForm.pointName = ''; cpForm.syncStatus = '未同步'; cpFormVisible.value = true; } }
+    function onCpCopyById(row) { cpFormMode.value = 'copy'; Object.assign(cpForm, JSON.parse(JSON.stringify(row))); delete cpForm.id; cpForm.pointName = ''; cpForm.syncStatus = '未同步'; cpFormVisible.value = true; }
+    function onCpEdit(row) { cpFormMode.value = 'edit'; Object.assign(cpForm, JSON.parse(JSON.stringify(row))); cpFormVisible.value = true; }
+    function onCpBatchDelete() { const invalid = cpTableData.value.filter(r => cpSelectedIds.value.includes(r.id)); if (invalid.length) { cpTableData.value = cpTableData.value.filter(r => !cpSelectedIds.value.includes(r.id)); ElMessage.success('点位已删除'); } }
+    function onCpFormSave() {
+      if (!cpForm.pointName) { ElMessage.warning('请填写点位名称'); return; }
+      if (cpFormMode.value !== 'edit') {
+        const dup = cpTableData.value.find(r => r.pointName === cpForm.pointName && r.id !== cpForm.id);
+        if (dup) { ElMessage.warning('点位名称已存在，请重新输入'); return; }
+      }
+      const now = new Date().toISOString().replace('T',' ').slice(0,19);
+      if (cpFormMode.value === 'add' || cpFormMode.value === 'copy') {
+        cpTableData.value.unshift({ ...cpForm, id: 'cp'+Date.now(), createdBy: '当前用户', createdAt: now, updatedBy: '当前用户', updatedAt: now });
+        ElMessage.success('点位已新增');
+      } else {
+        const idx = cpTableData.value.findIndex(r => r.id === cpForm.id);
+        if (idx >= 0) { cpTableData.value[idx] = { ...cpTableData.value[idx], ...cpForm, updatedBy: '当前用户', updatedAt: now }; ElMessage.success('点位已保存'); }
+      }
+      cpFormVisible.value = false;
+    }
+    function onCpToggle(row) { row.enabled = row.enabled === '启用' ? '禁用' : '启用'; ElMessage.success(row.enabled === '启用' ? '点位已启用' : '点位已禁用'); }
+    function onCpExport() { ElMessage.info('导出功能待接入'); }
+    function onCpImport() { ElMessage.info('导入功能待接入'); }
+    function onCpSync() { ElMessage.info('同步 IOT 功能待接入'); }
+    function onCpRelQuery() { ElMessage.info('关联查询功能待接入'); }
+    function onCpColumnSetting() { ElMessage.info('列设置功能待接入'); }
+    function onCpRefresh() { cpPage.value = 1; ElMessage.success('已刷新'); }
+    function onCpHeight() { ElMessage.info('高度切换功能待接入'); }
+
+    // ====== 采集资料：采集项目 ======
+    const ciTableData = usePersistedRef('captureItems', SEED_CI);
+    const ciFormVisible = ref(false);
+    const ciFormMode = ref('add');
+    const ciForm = reactive(emptyCiForm());
+    const ciSelectedIds = ref([]);
+    const ciPage = ref(1);
+    const ciPageSize = ref(20);
+    const ciQuery = reactive({ itemCode: '', itemName: '', method: '', platform: '', pointName: '', enabled: '' });
+    const ciFiltered = computed(() => {
+      const q = ciQuery; let list = [...ciTableData.value];
+      if (q.itemCode) { const kw = q.itemCode.toLowerCase(); list = list.filter(r => r.itemCode.toLowerCase().includes(kw)); }
+      if (q.itemName) { const kw = q.itemName.toLowerCase(); list = list.filter(r => r.itemName.toLowerCase().includes(kw)); }
+      if (q.method) list = list.filter(r => r.method === q.method);
+      if (q.platform) { const kw = q.platform.toLowerCase(); list = list.filter(r => r.platform.toLowerCase().includes(kw)); }
+      if (q.pointName) list = list.filter(r => r.pointName === q.pointName);
+      if (q.enabled) list = list.filter(r => r.enabled === q.enabled);
+      return list;
+    });
+    const ciPagedData = computed(() => ciFiltered.value.slice((ciPage.value-1)*ciPageSize.value, ciPage.value*ciPageSize.value));
+    const ciFormTitle = computed(() => ({ add: '新增采集项目', edit: '编辑采集项目', copy: '复制采集项目' }[ciFormMode.value]));
+    function onCiQuery() { ciPage.value = 1; }
+    function onCiResetQuery() { Object.assign(ciQuery, { itemCode: '', itemName: '', method: '', platform: '', pointName: '', enabled: '' }); ciPage.value = 1; }
+    function onCiAdd() { ciFormMode.value = 'add'; Object.assign(ciForm, emptyCiForm()); ciFormVisible.value = true; }
+    function onCiCopy() { const row = ciTableData.value.find(r => r.id === ciSelectedIds.value[0]); if (row) { ciFormMode.value = 'copy'; Object.assign(ciForm, JSON.parse(JSON.stringify(row))); delete ciForm.id; ciForm.itemCode = ''; ciForm.itemName = ''; ciFormVisible.value = true; } }
+    function onCiCopyById(row) { ciFormMode.value = 'copy'; Object.assign(ciForm, JSON.parse(JSON.stringify(row))); delete ciForm.id; ciForm.itemCode = ''; ciForm.itemName = ''; ciFormVisible.value = true; }
+    function onCiEdit(row) { ciFormMode.value = 'edit'; Object.assign(ciForm, JSON.parse(JSON.stringify(row))); ciFormVisible.value = true; }
+    function onCiBatchDelete() { const invalid = ciTableData.value.filter(r => ciSelectedIds.value.includes(r.id)); if (invalid.length) { ciTableData.value = ciTableData.value.filter(r => !ciSelectedIds.value.includes(r.id)); ElMessage.success('采集项已删除'); } }
+    function onCiFormSave() {
+      if (!ciForm.itemCode) { ElMessage.warning('请填写采集项编码'); return; }
+      if (!ciForm.itemName) { ElMessage.warning('请填写采集项名称'); return; }
+      if (!ciForm.method) { ElMessage.warning('请选择采集方式'); return; }
+      if (!ciForm.unit) { ElMessage.warning('请选择采集项单位'); return; }
+      if (ciFormMode.value !== 'edit') {
+        if (ciTableData.value.find(r => r.itemCode === ciForm.itemCode && r.id !== ciForm.id)) { ElMessage.warning('采集项编码已存在，请重新输入'); return; }
+        if (ciTableData.value.find(r => r.itemName === ciForm.itemName && r.id !== ciForm.id)) { ElMessage.warning('采集项名称已存在，请重新输入'); return; }
+      }
+      const now = new Date().toISOString().replace('T',' ').slice(0,19);
+      ciForm.freqDisplay = ciForm.freqValue + ciForm.freqUnit;
+      if (ciFormMode.value === 'add' || ciFormMode.value === 'copy') {
+        ciTableData.value.unshift({ ...ciForm, id: 'ci'+Date.now(), createdBy: '当前用户', createdAt: now });
+        ElMessage.success('采集项已新增');
+      } else {
+        const idx = ciTableData.value.findIndex(r => r.id === ciForm.id);
+        if (idx >= 0) { ciTableData.value[idx] = { ...ciTableData.value[idx], ...ciForm, createdBy: ciTableData.value[idx].createdBy, createdAt: ciTableData.value[idx].createdAt }; ElMessage.success('采集项已保存'); }
+      }
+      ciFormVisible.value = false;
+    }
+    function onCiToggle(row) { row.enabled = row.enabled === '启用' ? '禁用' : '启用'; ElMessage.success(row.enabled === '启用' ? '采集项已启用' : '采集项已禁用'); }
+    function onCiExport() { ElMessage.info('导出功能待接入'); }
+    function onCiImport() { ElMessage.info('导入功能待接入'); }
+    function onCiColumnSetting() { ElMessage.info('列设置功能待接入'); }
+    function onCiRefresh() { ciPage.value = 1; ElMessage.success('已刷新'); }
+    function onCiHeight() { ElMessage.info('高度切换功能待接入'); }
+
+    // ====== 采集资料：采集方案 ======
+    const cplTableData = usePersistedRef('capturePlans', SEED_CPL);
+    const cplFormVisible = ref(false);
+    const cplDetailVisible = ref(false);
+    const cplFormMode = ref('add');
+    const cplForm = reactive(emptyCplForm());
+    const cplDetailDoc = ref(null);
+    const cplFormItems = ref([]);
+    const cplItemSelectedIds = ref([]);
+    const cplSelectedIds = ref([]);
+    const cplPage = ref(1);
+    const cplPageSize = ref(20);
+    const cplQuery = reactive({ planCode: '', planName: '', enabled: '' });
+    const cplFiltered = computed(() => {
+      const q = cplQuery; let list = [...cplTableData.value];
+      if (q.planCode) { const kw = q.planCode.toLowerCase(); list = list.filter(r => r.planCode.toLowerCase().includes(kw)); }
+      if (q.planName) { const kw = q.planName.toLowerCase(); list = list.filter(r => r.planName.toLowerCase().includes(kw)); }
+      if (q.enabled) list = list.filter(r => r.enabled === q.enabled);
+      return list;
+    });
+    const cplPagedData = computed(() => cplFiltered.value.slice((cplPage.value-1)*cplPageSize.value, cplPage.value*cplPageSize.value));
+    const cplFormTitle = computed(() => ({ add: '新增采集方案', edit: '编辑采集方案', copy: '复制采集方案' }[cplFormMode.value]));
+    function onCplQuery() { cplPage.value = 1; }
+    function onCplResetQuery() { Object.assign(cplQuery, { planCode: '', planName: '', enabled: '' }); cplPage.value = 1; }
+    function onCplAdd() { cplFormMode.value = 'add'; Object.assign(cplForm, emptyCplForm()); cplFormItems.value = []; cplFormVisible.value = true; }
+    function onCplCopy() { const row = cplTableData.value.find(r => r.id === cplSelectedIds.value[0]); if (row) { cplFormMode.value = 'copy'; Object.assign(cplForm, JSON.parse(JSON.stringify(row))); delete cplForm.id; cplForm.planCode = ''; cplForm.planName = ''; cplFormItems.value = JSON.parse(JSON.stringify(row.items || [])); cplFormVisible.value = true; } }
+    function onCplCopyById(row) { cplFormMode.value = 'copy'; Object.assign(cplForm, JSON.parse(JSON.stringify(row))); delete cplForm.id; cplForm.planCode = ''; cplForm.planName = ''; cplFormItems.value = JSON.parse(JSON.stringify(row.items || [])); cplFormVisible.value = true; }
+    function onCplEdit(row) { cplFormMode.value = 'edit'; Object.assign(cplForm, JSON.parse(JSON.stringify(row))); cplFormItems.value = JSON.parse(JSON.stringify(row.items || [])); cplFormVisible.value = true; }
+    function onCplDetail(row) { cplDetailDoc.value = row; cplDetailVisible.value = true; }
+    function onCplBatchDelete() { cplTableData.value = cplTableData.value.filter(r => !cplSelectedIds.value.includes(r.id)); ElMessage.success('采集方案已删除'); }
+    function onCplAddItem() { cplFormItems.value.push(emptyCplItem()); }
+    function onCplBatchDeleteItems() { cplFormItems.value = cplFormItems.value.filter(r => !cplItemSelectedIds.value.includes(r.id)); }
+    function onCplFormSave() {
+      if (!cplForm.planCode) { ElMessage.warning('请填写方案编码'); return; }
+      if (!cplForm.planName) { ElMessage.warning('请填写方案名称'); return; }
+      if (cplFormMode.value !== 'edit') {
+        if (cplTableData.value.find(r => r.planCode === cplForm.planCode && r.id !== cplForm.id)) { ElMessage.warning('方案编码已存在，请重新输入'); return; }
+        if (cplTableData.value.find(r => r.planName === cplForm.planName && r.id !== cplForm.id)) { ElMessage.warning('方案名称已存在，请重新输入'); return; }
+      }
+      const now = new Date().toISOString().replace('T',' ').slice(0,19);
+      cplFormItems.value.forEach(item => { item.freqDisplay = item.freqValue + item.freqUnit; });
+      const payload = { ...cplForm, items: JSON.parse(JSON.stringify(cplFormItems.value)) };
+      if (cplFormMode.value === 'add' || cplFormMode.value === 'copy') {
+        cplTableData.value.unshift({ ...payload, id: 'cpl'+Date.now(), createdBy: '当前用户', createdAt: now });
+        ElMessage.success('采集方案已新增');
+      } else {
+        const idx = cplTableData.value.findIndex(r => r.id === cplForm.id);
+        if (idx >= 0) { cplTableData.value[idx] = { ...cplTableData.value[idx], ...payload, createdBy: cplTableData.value[idx].createdBy, createdAt: cplTableData.value[idx].createdAt }; ElMessage.success('采集方案已保存'); }
+      }
+      cplFormVisible.value = false;
+    }
+    function onCplToggle(row) { row.enabled = row.enabled === '启用' ? '禁用' : '启用'; ElMessage.success(row.enabled === '启用' ? '采集方案已启用' : '采集方案已禁用'); }
+    function onCplExport() { ElMessage.info('导出功能待接入'); }
+    function onCplImport() { ElMessage.info('导入功能待接入'); }
+    function onCplColumnSetting() { ElMessage.info('列设置功能待接入'); }
+    function onCplRefresh() { cplPage.value = 1; ElMessage.success('已刷新'); }
+    function onCplHeight() { ElMessage.info('高度切换功能待接入'); }
+
     // —— 销售订单 ——
     const soTableData = usePersistedRef('salesOrders', SEED_SALES_ORDERS);
     const soFormVisible = ref(false);
@@ -23810,6 +24329,19 @@ const app = createApp({
       onSpccqQuery, onSpccqResetQuery, onSpccqAdd, onSpccqEdit, onSpccqCopy, onSpccqToolbarCopy, onSpccqFormSave, resetSpccqForm,
       onSpccqBatchDelete, onSpccqExport, onSpccqImport, onSpccqAddCondition, onSpccqRemoveCondition, spccqPlanItems,
       spcsConfig, spcsDraft, onSpcsSave, onSpcsCancel, onSpcsPreviewDoc, onSpcsDownloadDoc,
+      // 采集资料
+      CP_COLUMNS, CI_METHODS, FREQ_UNITS, CI_UNITS, CI_COLUMNS, CPL_COLUMNS, CPL_ITEM_COLUMNS, CPL_DETAIL_ITEM_COLUMNS, CPL_SPEC_SIGNS_U, CPL_SPEC_SIGNS_L,
+      cpTableData, cpFormVisible, cpFormMode, cpForm, cpQuery, cpFiltered, cpPagedData, cpFormTitle, cpSelectedIds, cpPage, cpPageSize,
+      onCpQuery, onCpResetQuery, onCpAdd, onCpCopy, onCpCopyById, onCpEdit, onCpBatchDelete, onCpFormSave, onCpToggle,
+      onCpExport, onCpImport, onCpSync, onCpRelQuery, onCpColumnSetting, onCpRefresh, onCpHeight,
+      ciTableData, ciFormVisible, ciFormMode, ciForm, ciQuery, ciFiltered, ciPagedData, ciFormTitle, ciSelectedIds, ciPage, ciPageSize,
+      onCiQuery, onCiResetQuery, onCiAdd, onCiCopy, onCiCopyById, onCiEdit, onCiBatchDelete, onCiFormSave, onCiToggle,
+      onCiExport, onCiImport, onCiColumnSetting, onCiRefresh, onCiHeight,
+      cplTableData, cplFormVisible, cplDetailVisible, cplFormMode, cplForm, cplFormTitle, cplDetailDoc,
+      cplFormItems, cplItemSelectedIds, cplSelectedIds, cplPage, cplPageSize, cplQuery, cplFiltered, cplPagedData,
+      onCplQuery, onCplResetQuery, onCplAdd, onCplCopy, onCplCopyById, onCplEdit, onCplDetail, onCplBatchDelete,
+      onCplAddItem, onCplBatchDeleteItems, onCplFormSave, onCplToggle,
+      onCplExport, onCplImport, onCplColumnSetting, onCplRefresh, onCplHeight,
 
     };
   },
