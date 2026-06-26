@@ -988,12 +988,12 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                         <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
                       </el-select>
                     </el-form-item>
-                    <el-form-item label="是否启用助记码">
+                    <el-form-item label="是否启用助计码">
                       <el-select v-model="query.useMnemonic" clearable placeholder="全部" style="width:180px">
                         <el-option label="全部" value="" /><el-option label="是" value="是" /><el-option label="否" value="否" />
                       </el-select>
                     </el-form-item>
-                    <el-form-item label="ERP助记码"><el-input v-model="query.erpMnemonic" clearable placeholder="请输入" /></el-form-item>
+                    <el-form-item label="ERP助计码"><el-input v-model="query.erpMnemonic" clearable placeholder="请输入" /></el-form-item>
                     <el-form-item label="ERP物料编码"><el-input v-model="query.erpMaterialCode" clearable placeholder="请输入" /></el-form-item>
                     <el-form-item label="管理方式">
                       <el-select v-model="query.manageMode" clearable placeholder="全部" style="width:180px">
@@ -1028,9 +1028,9 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
               <div class="list-toolbar__actions">
                 <el-button type="primary" @click="onAdd">新增</el-button>
-                <el-button type="danger" @click="onBatchDelete">批量删除</el-button>
+                <el-button type="danger" :disabled="!selectedIds.length" @click="onBatchDelete">批量删除</el-button>
                 <el-button @click="onExport">导出</el-button>
-                <el-tooltip content="按基线能力配置，本 PRD 不做导入交互演示"><el-button disabled>导入</el-button></el-tooltip>
+                <el-button @click="onImport">导入</el-button>
               </div>
             </div>
             <div class="list-main-row">
@@ -4919,14 +4919,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
           </el-select>
         </el-form-item>
-        <el-form-item label="是否启用助记码" prop="useMnemonic">
-          <el-radio-group v-model="matForm.useMnemonic">
-            <el-radio label="是">是</el-radio>
-            <el-radio label="否">否</el-radio>
-          </el-radio-group>
+        <el-form-item label="是否启用助计码" prop="useMnemonic">
+          <el-select v-model="matForm.useMnemonic" placeholder="请选择" style="width:100%">
+            <el-option label="是" value="是"></el-option>
+            <el-option label="否" value="否"></el-option>
+          </el-select>
         </el-form-item>
-        <el-form-item label="ERP助记码" prop="erpMnemonic">
-          <el-input v-model="matForm.erpMnemonic" maxlength="20" placeholder="启用助记码时必填" show-word-limit />
+        <el-form-item label="ERP助计码" prop="erpMnemonic">
+          <el-input v-model="matForm.erpMnemonic" maxlength="20" placeholder="启用助计码时必填" show-word-limit />
         </el-form-item>
         <el-form-item label="ERP物料编码" prop="erpMaterialCode">
           <el-input v-model="matForm.erpMaterialCode" maxlength="20" placeholder="选填" show-word-limit />
@@ -8787,7 +8787,7 @@ const CATEGORIES = [
 
 const DEV_NOTES_MAT = [
   '物料编码列表纯文本不可点击；行操作仅「复制」「编辑」，无详情页。',
-  '是否启用助记码=「是」时 ERP 助记码必填且唯一；=「否」时物料编码对应 ERP 物料编码分支（Demo 简化校验）。',
+  '是否启用助计码=「是」时 ERP 助计码必填且唯一；=「否」时物料编码对应 ERP 物料编码分支（Demo 简化校验）。',
   '五项计量单位（基本/库存/生产/采购/销售）均必填；后四项默认=基本单位，变更基本单位时联动仍等于旧基本单位的字段。',
   '编辑态：物料编码只读；referenced=true 时管理方式只读且不可批量删除。',
   '复制：物料编码、ERP 助记码置空，其余带入，视同新增保存。',
@@ -8798,25 +8798,25 @@ const DEV_NOTES_MAT = [
 
 const MAT_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
-  { field: 'code', title: '物料编码', width: 160, fixed: 'left', showOverflow: 'tooltip' },
-  { field: 'name', title: '物料名称', width: 180, showOverflow: 'tooltip' },
-  { field: 'spec', title: '物料规格', width: 140, showOverflow: 'tooltip' },
+  { field: 'code', title: '物料编码', width: 140, showOverflow: 'tooltip' },
+  { field: 'name', title: '物料名称', width: 160, showOverflow: 'tooltip' },
+  { field: 'spec', title: '物料规格', width: 120, showOverflow: 'tooltip' },
   { field: 'categoryName', title: '物料种类', width: 120 },
-  { field: 'useMnemonic', title: '是否启用助记码', width: 130, slots: { default: 'use_mnemonic_tag' } },
-  { field: 'erpMnemonic', title: 'ERP助记码', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
+  { field: 'useMnemonic', title: '是否启用助计码', width: 120, slots: { default: 'use_mnemonic_tag' } },
+  { field: 'erpMnemonic', title: 'ERP助计码', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
   { field: 'erpMaterialCode', title: 'ERP物料编码', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
   { field: 'validPeriod', title: '有效期', width: 100, slots: { default: 'valid_period' } },
-  { field: 'baseUnit', title: '基本单位', width: 90 },
-  { field: 'stockUnit', title: '库存单位', width: 90 },
-  { field: 'prodUnit', title: '生产单位', width: 90 },
-  { field: 'purchaseUnit', title: '采购单位', width: 90 },
-  { field: 'saleUnit', title: '销售单位', width: 90 },
-  { field: 'manageMode', title: '管理方式', width: 110, slots: { default: 'manage_mode_tag' } },
+  { field: 'baseUnit', title: '基本单位', width: 100 },
+  { field: 'stockUnit', title: '库存单位', width: 100 },
+  { field: 'prodUnit', title: '生产单位', width: 100 },
+  { field: 'purchaseUnit', title: '采购单位', width: 100 },
+  { field: 'saleUnit', title: '销售单位', width: 100 },
+  { field: 'manageMode', title: '管理方式', width: 100, slots: { default: 'manage_mode_tag' } },
   { field: 'remark', title: '备注', width: 160, slots: { default: 'dash' }, showOverflow: 'tooltip' },
-  { field: 'enableStatus', title: '启用状态', width: 90, slots: { default: 'enable_status_tag' } },
+  { field: 'enableStatus', title: '启用状态', width: 100, slots: { default: 'enable_status_tag' } },
   { field: 'createdBy', title: '创建人', width: 100 },
-  { field: 'createdAt', title: '创建时间', width: 170 },
-  { title: '操作', width: 200, fixed: 'right', slots: { default: 'row_actions' } },
+  { field: 'createdAt', title: '创建时间', width: 160 },
+  { title: '操作', width: 150, fixed: 'right', slots: { default: 'row_actions' } },
 ];
 
 const SEED_TEMPLATES = [
@@ -16158,7 +16158,11 @@ const app = createApp({
     function onExport() {
       const count = selectedIds.value.length || filtered.value.length;
       if (!count) { ElMessage.warning('暂无数据可导出'); return; }
-      ElMessage.success('导出任务已创建，请稍后在下载中心查看');
+      ElMessage.success('导出成功');
+    }
+
+    function onImport() {
+      ElMessage.info('请选择 Excel 文件导入物料数据');
     }
 
     function fillMatForm(row) {
