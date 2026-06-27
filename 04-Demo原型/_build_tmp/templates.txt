@@ -1,0 +1,2177 @@
+
+      <!-- 仪器报废申请 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-scrap-apply'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器报废申请" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="报废申请单号"><el-input v-model="instrumentScrapApplyQuery.applyNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentScrapApplyQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentScrapApplyQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器类型"><el-select v-model="instrumentScrapApplyQuery.deviceType" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentScrapApplyQuery">查询</el-button>
+              <el-button @click="onInstrumentScrapApplyResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器报废申请</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentScrapApplySelectedIds.length }} (当页已选: {{ instrumentScrapApplyPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentScrapApplyAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentScrapApplyBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentScrapApplyExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentScrapApplyPagedData"
+              :columns="instrumentScrapApplyColumns"
+              :selected-ids="instrumentScrapApplySelectedIds"
+              @update:selected-ids="instrumentScrapApplySelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #docStatus_tag="{ row }">
+                    <span class="tag" :class="{'待提交':'tag-gr','审批中':'tag-o','通过':'tag-g','驳回':'tag-r','已完成':'tag-g'}[row.docStatus] || 'tag-gr'">{ row.docStatus }</span>
+                  </template>
+                  <template #approveStatus_tag="{ row }">
+                    <span class="tag" :class="{'待审批':'tag-gr','已提交':'tag-b','已通过':'tag-g','已驳回':'tag-r'}[row.approveStatus] || 'tag-gr'">{ row.approveStatus }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentScrapApplyCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentScrapApplyEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentScrapApplyDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentScrapApplyPage"
+                v-model:page-size="instrumentScrapApplyPageSize"
+                :total="instrumentScrapApplyFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器报废记录 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-scrap-record'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器报废记录" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="报废申请单号"><el-input v-model="instrumentScrapRecordQuery.applyNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentScrapRecordQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentScrapRecordQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器类型"><el-select v-model="instrumentScrapRecordQuery.deviceType" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentScrapRecordQuery">查询</el-button>
+              <el-button @click="onInstrumentScrapRecordResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器报废记录</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentScrapRecordSelectedIds.length }} (当页已选: {{ instrumentScrapRecordPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button @click="onInstrumentScrapRecordExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentScrapRecordPagedData"
+              :columns="instrumentScrapRecordColumns"
+              :selected-ids="instrumentScrapRecordSelectedIds"
+              @update:selected-ids="instrumentScrapRecordSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentScrapRecordCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentScrapRecordEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentScrapRecordDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentScrapRecordPage"
+                v-model:page-size="instrumentScrapRecordPageSize"
+                :total="instrumentScrapRecordFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器定检 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-periodic'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器定检" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="定检单号"><el-input v-model="instrumentPeriodicQuery.checkNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据类型"><el-select v-model="instrumentPeriodicQuery.docType" clearable placeholder="全部"><el-option label="正常" value="正常" /><el-option label="临时" value="临时" /></el-select></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentPeriodicQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentPeriodicQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器类型"><el-select v-model="instrumentPeriodicQuery.deviceType" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+                  <el-form-item label="计划时间"><el-date-picker v-model="instrumentPeriodicQuery.planTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="instrumentPeriodicQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="定检结果"><el-select v-model="instrumentPeriodicQuery.result" clearable placeholder="全部"><el-option label="合格" value="合格" /><el-option label="不合格" value="不合格" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentPeriodicQuery">查询</el-button>
+              <el-button @click="onInstrumentPeriodicResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器定检</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentPeriodicSelectedIds.length }} (当页已选: {{ instrumentPeriodicPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentPeriodicAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentPeriodicBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentPeriodicExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentPeriodicPagedData"
+              :columns="instrumentPeriodicColumns"
+              :selected-ids="instrumentPeriodicSelectedIds"
+              @update:selected-ids="instrumentPeriodicSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #result_tag="{ row }">
+                    <span class="tag" :class="{'合格':'tag-g','不合格':'tag-r'}[row.result] || 'tag-gr'">{ row.result }</span>
+                  </template>
+                  <template #docType_tag="{ row }">
+                    <span class="tag" :class="{'正常':'tag-b','临时':'tag-o'}[row.docType] || 'tag-gr'">{ row.docType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentPeriodicCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentPeriodicEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentPeriodicDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentPeriodicPage"
+                v-model:page-size="instrumentPeriodicPageSize"
+                :total="instrumentPeriodicFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器内校 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-inner-cal'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器内校" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="内校单号"><el-input v-model="instrumentInnerCalQuery.checkNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据类型"><el-select v-model="instrumentInnerCalQuery.docType" clearable placeholder="全部"><el-option label="正常" value="正常" /><el-option label="临时" value="临时" /></el-select></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentInnerCalQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentInnerCalQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器类型"><el-select v-model="instrumentInnerCalQuery.deviceType" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+                  <el-form-item label="计划时间"><el-date-picker v-model="instrumentInnerCalQuery.planTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="instrumentInnerCalQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="内校结果"><el-select v-model="instrumentInnerCalQuery.result" clearable placeholder="全部"><el-option label="合格" value="合格" /><el-option label="不合格" value="不合格" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentInnerCalQuery">查询</el-button>
+              <el-button @click="onInstrumentInnerCalResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器内校</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentInnerCalSelectedIds.length }} (当页已选: {{ instrumentInnerCalPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentInnerCalAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentInnerCalBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentInnerCalExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentInnerCalPagedData"
+              :columns="instrumentInnerCalColumns"
+              :selected-ids="instrumentInnerCalSelectedIds"
+              @update:selected-ids="instrumentInnerCalSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #result_tag="{ row }">
+                    <span class="tag" :class="{'合格':'tag-g','不合格':'tag-r'}[row.result] || 'tag-gr'">{ row.result }</span>
+                  </template>
+                  <template #docType_tag="{ row }">
+                    <span class="tag" :class="{'正常':'tag-b','临时':'tag-o'}[row.docType] || 'tag-gr'">{ row.docType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentInnerCalCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentInnerCalEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentInnerCalDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentInnerCalPage"
+                v-model:page-size="instrumentInnerCalPageSize"
+                :total="instrumentInnerCalFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器外校 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-outer-cal'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器外校" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="处理单号"><el-input v-model="instrumentOuterCalQuery.billNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据类型"><el-select v-model="instrumentOuterCalQuery.docType" clearable placeholder="全部"><el-option label="外送" value="外送" /><el-option label="现场" value="现场" /></el-select></el-form-item>
+                  <el-form-item label="外校单位"><el-input v-model="instrumentOuterCalQuery.unit" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentOuterCalQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="instrumentOuterCalQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="制单时间"><el-date-picker v-model="instrumentOuterCalQuery.createTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentOuterCalQuery">查询</el-button>
+              <el-button @click="onInstrumentOuterCalResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器外校</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentOuterCalSelectedIds.length }} (当页已选: {{ instrumentOuterCalPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentOuterCalAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentOuterCalBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentOuterCalExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentOuterCalPagedData"
+              :columns="instrumentOuterCalColumns"
+              :selected-ids="instrumentOuterCalSelectedIds"
+              @update:selected-ids="instrumentOuterCalSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #docType_tag="{ row }">
+                    <span class="tag" :class="{'外送':'tag-b','现场':'tag-o'}[row.docType] || 'tag-gr'">{ row.docType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentOuterCalCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentOuterCalEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentOuterCalDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentOuterCalPage"
+                v-model:page-size="instrumentOuterCalPageSize"
+                :total="instrumentOuterCalFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器期间核查 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-inter-check'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器期间核查" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="期间核查单号"><el-input v-model="instrumentInterCheckQuery.checkNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据类型"><el-select v-model="instrumentInterCheckQuery.docType" clearable placeholder="全部"><el-option label="正常" value="正常" /><el-option label="临时" value="临时" /></el-select></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentInterCheckQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentInterCheckQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器类型"><el-select v-model="instrumentInterCheckQuery.deviceType" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+                  <el-form-item label="计划时间"><el-date-picker v-model="instrumentInterCheckQuery.planTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="instrumentInterCheckQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="核查结果"><el-select v-model="instrumentInterCheckQuery.result" clearable placeholder="全部"><el-option label="合格" value="合格" /><el-option label="不合格" value="不合格" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentInterCheckQuery">查询</el-button>
+              <el-button @click="onInstrumentInterCheckResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器期间核查</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentInterCheckSelectedIds.length }} (当页已选: {{ instrumentInterCheckPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentInterCheckAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentInterCheckBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentInterCheckExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentInterCheckPagedData"
+              :columns="instrumentInterCheckColumns"
+              :selected-ids="instrumentInterCheckSelectedIds"
+              @update:selected-ids="instrumentInterCheckSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #result_tag="{ row }">
+                    <span class="tag" :class="{'合格':'tag-g','不合格':'tag-r'}[row.result] || 'tag-gr'">{ row.result }</span>
+                  </template>
+                  <template #docType_tag="{ row }">
+                    <span class="tag" :class="{'正常':'tag-b','临时':'tag-o'}[row.docType] || 'tag-gr'">{ row.docType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentInterCheckCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentInterCheckEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentInterCheckDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentInterCheckPage"
+                v-model:page-size="instrumentInterCheckPageSize"
+                :total="instrumentInterCheckFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器比对 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-compare'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器比对" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="计划单号"><el-input v-model="instrumentCompareQuery.planNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentCompareQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentCompareQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="计划状态"><el-select v-model="instrumentCompareQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="逾期状态"><el-select v-model="instrumentCompareQuery.overdueSt" clearable placeholder="全部"><el-option label="逾期" value="逾期" /><el-option label="正常" value="正常" /></el-select></el-form-item>
+                  <el-form-item label="测量日期"><el-date-picker v-model="instrumentCompareQuery.measureDate" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentCompareQuery">查询</el-button>
+              <el-button @click="onInstrumentCompareResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器比对</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentCompareSelectedIds.length }} (当页已选: {{ instrumentComparePageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentCompareAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentCompareBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentCompareExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentComparePagedData"
+              :columns="instrumentCompareColumns"
+              :selected-ids="instrumentCompareSelectedIds"
+              @update:selected-ids="instrumentCompareSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #overdueSt_tag="{ row }">
+                    <span class="tag" :class="{'逾期':'tag-r','正常':'tag-g'}[row.overdueSt] || 'tag-gr'">{ row.overdueSt }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentCompareCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentCompareEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentCompareDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentComparePage"
+                v-model:page-size="instrumentComparePageSize"
+                :total="instrumentCompareFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器使用记录 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-use-record'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器使用记录" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="设备编号"><el-input v-model="instrumentUseRecordQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="设备名称"><el-input v-model="instrumentUseRecordQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="设备类型"><el-select v-model="instrumentUseRecordQuery.deviceType" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+                  <el-form-item label="使用目的"><el-select v-model="instrumentUseRecordQuery.purpose" clearable placeholder="全部"><el-option label="报检单" value="报检单" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="来源单号"><el-input v-model="instrumentUseRecordQuery.sourceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="使用时间"><el-date-picker v-model="instrumentUseRecordQuery.useTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="使用人"><el-input v-model="instrumentUseRecordQuery.user" clearable placeholder="请输入" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentUseRecordQuery">查询</el-button>
+              <el-button @click="onInstrumentUseRecordResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器使用记录</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentUseRecordSelectedIds.length }} (当页已选: {{ instrumentUseRecordPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentUseRecordAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentUseRecordBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentUseRecordExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentUseRecordPagedData"
+              :columns="instrumentUseRecordColumns"
+              :selected-ids="instrumentUseRecordSelectedIds"
+              @update:selected-ids="instrumentUseRecordSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #purpose_tag="{ row }">
+                    <span class="tag" :class="{'报检单':'tag-b','其他':'tag-gr'}[row.purpose] || 'tag-gr'">{ row.purpose }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentUseRecordCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentUseRecordEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentUseRecordDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentUseRecordPage"
+                v-model:page-size="instrumentUseRecordPageSize"
+                :total="instrumentUseRecordFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器维修 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-repair'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器维修" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="维修单号"><el-input v-model="instrumentRepairQuery.repairNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentRepairQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentRepairQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器类型"><el-select v-model="instrumentRepairQuery.deviceType" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+                  <el-form-item label="问题类型"><el-select v-model="instrumentRepairQuery.problemType" clearable placeholder="全部"><el-option label="硬件故障" value="硬件故障" /><el-option label="软件故障" value="软件故障" /><el-option label="精度偏差" value="精度偏差" /><el-option label="操作异常" value="操作异常" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="维修时间"><el-date-picker v-model="instrumentRepairQuery.repairTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentRepairQuery">查询</el-button>
+              <el-button @click="onInstrumentRepairResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器维修</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentRepairSelectedIds.length }} (当页已选: {{ instrumentRepairPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentRepairAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentRepairBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentRepairExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentRepairPagedData"
+              :columns="instrumentRepairColumns"
+              :selected-ids="instrumentRepairSelectedIds"
+              @update:selected-ids="instrumentRepairSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #problemType_tag="{ row }">
+                    <span class="tag" :class="{'硬件故障':'tag-r','软件故障':'tag-o','精度偏差':'tag-c','操作异常':'tag-gr','其他':'tag-b'}[row.problemType] || 'tag-gr'">{ row.problemType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentRepairCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentRepairEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentRepairDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentRepairPage"
+                v-model:page-size="instrumentRepairPageSize"
+                :total="instrumentRepairFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器保养方案 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-maintain-plan'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器保养方案" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="保养方案编码"><el-input v-model="instrumentMaintainPlanQuery.planCode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="保养方案名称"><el-input v-model="instrumentMaintainPlanQuery.planName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="启用状态"><el-select v-model="instrumentMaintainPlanQuery.enableStatus" clearable placeholder="全部"><el-option label="启用" value="启用" /><el-option label="禁用" value="禁用" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentMaintainPlanQuery">查询</el-button>
+              <el-button @click="onInstrumentMaintainPlanResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器保养方案</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentMaintainPlanSelectedIds.length }} (当页已选: {{ instrumentMaintainPlanPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentMaintainPlanAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentMaintainPlanBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentMaintainPlanExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentMaintainPlanPagedData"
+              :columns="instrumentMaintainPlanColumns"
+              :selected-ids="instrumentMaintainPlanSelectedIds"
+              @update:selected-ids="instrumentMaintainPlanSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #enableStatus_tag="{ row }">
+                    <span class="tag" :class="{'启用':'tag-g','禁用':'tag-gr'}[row.enableStatus] || 'tag-gr'">{ row.enableStatus }</span>
+                  </template>
+                  <template #cycleMode_tag="{ row }">
+                    <span class="tag" :class="{'单次':'tag-b','多次':'tag-g'}[row.cycleMode] || 'tag-gr'">{ row.cycleMode }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentMaintainPlanCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentMaintainPlanEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentMaintainPlanDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentMaintainPlanPage"
+                v-model:page-size="instrumentMaintainPlanPageSize"
+                :total="instrumentMaintainPlanFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器保养计划 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-maintain-schedule'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器保养计划" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="计划单号"><el-input v-model="instrumentMaintainScheduleQuery.planNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="保养方案名称"><el-input v-model="instrumentMaintainScheduleQuery.planName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentMaintainScheduleQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentMaintainScheduleQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="计划状态"><el-select v-model="instrumentMaintainScheduleQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="逾期状态"><el-select v-model="instrumentMaintainScheduleQuery.overdueSt" clearable placeholder="全部"><el-option label="逾期" value="逾期" /><el-option label="正常" value="正常" /></el-select></el-form-item>
+                  <el-form-item label="创建方式"><el-select v-model="instrumentMaintainScheduleQuery.createType" clearable placeholder="全部"><el-option label="自动" value="自动" /><el-option label="手动" value="手动" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentMaintainScheduleQuery">查询</el-button>
+              <el-button @click="onInstrumentMaintainScheduleResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器保养计划</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentMaintainScheduleSelectedIds.length }} (当页已选: {{ instrumentMaintainSchedulePageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentMaintainScheduleAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentMaintainScheduleBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentMaintainScheduleExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentMaintainSchedulePagedData"
+              :columns="instrumentMaintainScheduleColumns"
+              :selected-ids="instrumentMaintainScheduleSelectedIds"
+              @update:selected-ids="instrumentMaintainScheduleSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #overdueSt_tag="{ row }">
+                    <span class="tag" :class="{'逾期':'tag-r','正常':'tag-g'}[row.overdueSt] || 'tag-gr'">{ row.overdueSt }</span>
+                  </template>
+                  <template #createType_tag="{ row }">
+                    <span class="tag" :class="{'自动':'tag-b','手动':'tag-o'}[row.createType] || 'tag-gr'">{ row.createType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentMaintainScheduleCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentMaintainScheduleEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentMaintainScheduleDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentMaintainSchedulePage"
+                v-model:page-size="instrumentMaintainSchedulePageSize"
+                :total="instrumentMaintainScheduleFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器点检方案 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-check-plan'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器点检方案" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="方案编码"><el-input v-model="instrumentCheckPlanQuery.code" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="方案名称"><el-input v-model="instrumentCheckPlanQuery.name" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="适用仪器类型"><el-select v-model="instrumentCheckPlanQuery.deviceTypes" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+                  <el-form-item label="状态"><el-select v-model="instrumentCheckPlanQuery.status" clearable placeholder="全部"><el-option label="启用" value="启用" /><el-option label="停用" value="停用" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentCheckPlanQuery">查询</el-button>
+              <el-button @click="onInstrumentCheckPlanResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器点检方案</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentCheckPlanSelectedIds.length }} (当页已选: {{ instrumentCheckPlanPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentCheckPlanAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentCheckPlanBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentCheckPlanExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentCheckPlanPagedData"
+              :columns="instrumentCheckPlanColumns"
+              :selected-ids="instrumentCheckPlanSelectedIds"
+              @update:selected-ids="instrumentCheckPlanSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'启用':'tag-g','停用':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentCheckPlanCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentCheckPlanEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentCheckPlanDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentCheckPlanPage"
+                v-model:page-size="instrumentCheckPlanPageSize"
+                :total="instrumentCheckPlanFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 仪器点检计划 -->
+      <div class="page-panel" v-else-if="currentMenu === 'instrument-check-schedule'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="仪器点检计划" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="计划单号"><el-input v-model="instrumentCheckScheduleQuery.planNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="点检方案名称"><el-input v-model="instrumentCheckScheduleQuery.planName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="instrumentCheckScheduleQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="instrumentCheckScheduleQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器类型"><el-select v-model="instrumentCheckScheduleQuery.deviceType" clearable placeholder="全部"><el-option label="色谱仪" value="色谱仪" /><el-option label="光谱仪" value="光谱仪" /><el-option label="质谱仪" value="质谱仪" /><el-option label="pH计" value="pH计" /><el-option label="天平" value="天平" /></el-select></el-form-item>
+                  <el-form-item label="计划状态"><el-select v-model="instrumentCheckScheduleQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="逾期状态"><el-select v-model="instrumentCheckScheduleQuery.overdueSt" clearable placeholder="全部"><el-option label="逾期" value="逾期" /><el-option label="正常" value="正常" /></el-select></el-form-item>
+                  <el-form-item label="创建方式"><el-select v-model="instrumentCheckScheduleQuery.createType" clearable placeholder="全部"><el-option label="自动" value="自动" /><el-option label="手动" value="手动" /></el-select></el-form-item>
+                  <el-form-item label="计划时间"><el-date-picker v-model="instrumentCheckScheduleQuery.planTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="点检结果"><el-select v-model="instrumentCheckScheduleQuery.result" clearable placeholder="全部"><el-option label="合格" value="合格" /><el-option label="不合格" value="不合格" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onInstrumentCheckScheduleQuery">查询</el-button>
+              <el-button @click="onInstrumentCheckScheduleResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">仪器点检计划</span>
+              <span class="list-toolbar__sel">已选: {{ instrumentCheckScheduleSelectedIds.length }} (当页已选: {{ instrumentCheckSchedulePageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onInstrumentCheckScheduleAdd">新增</el-button>
+                <el-button type="danger" @click="onInstrumentCheckScheduleBatchDelete">批量删除</el-button>
+                <el-button @click="onInstrumentCheckScheduleExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="instrumentCheckSchedulePagedData"
+              :columns="instrumentCheckScheduleColumns"
+              :selected-ids="instrumentCheckScheduleSelectedIds"
+              @update:selected-ids="instrumentCheckScheduleSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #overdueSt_tag="{ row }">
+                    <span class="tag" :class="{'逾期':'tag-r','正常':'tag-g'}[row.overdueSt] || 'tag-gr'">{ row.overdueSt }</span>
+                  </template>
+                  <template #createType_tag="{ row }">
+                    <span class="tag" :class="{'自动':'tag-b','手动':'tag-o'}[row.createType] || 'tag-gr'">{ row.createType }</span>
+                  </template>
+                  <template #result_tag="{ row }">
+                    <span class="tag" :class="{'合格':'tag-g','不合格':'tag-r'}[row.result] || 'tag-gr'">{ row.result }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onInstrumentCheckScheduleCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onInstrumentCheckScheduleEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onInstrumentCheckScheduleDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="instrumentCheckSchedulePage"
+                v-model:page-size="instrumentCheckSchedulePageSize"
+                :total="instrumentCheckScheduleFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- GRR（重复性与再现性） -->
+      <div class="page-panel" v-else-if="currentMenu === 'msa-grr'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="GRR（重复性与再现性）" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="计划单号"><el-input v-model="msaGrrQuery.planNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器编号"><el-input v-model="msaGrrQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="仪器名称"><el-input v-model="msaGrrQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="计划状态"><el-select v-model="msaGrrQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="逾期状态"><el-select v-model="msaGrrQuery.overdueSt" clearable placeholder="全部"><el-option label="逾期" value="逾期" /><el-option label="正常" value="正常" /></el-select></el-form-item>
+                  <el-form-item label="测量日期"><el-date-picker v-model="msaGrrQuery.measureDate" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onMsaGrrQuery">查询</el-button>
+              <el-button @click="onMsaGrrResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">GRR（重复性与再现性）</span>
+              <span class="list-toolbar__sel">已选: {{ msaGrrSelectedIds.length }} (当页已选: {{ msaGrrPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onMsaGrrAdd">新增</el-button>
+                <el-button type="danger" @click="onMsaGrrBatchDelete">批量删除</el-button>
+                <el-button @click="onMsaGrrExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="msaGrrPagedData"
+              :columns="msaGrrColumns"
+              :selected-ids="msaGrrSelectedIds"
+              @update:selected-ids="msaGrrSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #overdueSt_tag="{ row }">
+                    <span class="tag" :class="{'逾期':'tag-r','正常':'tag-g'}[row.overdueSt] || 'tag-gr'">{ row.overdueSt }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onMsaGrrCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onMsaGrrEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onMsaGrrDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="msaGrrPage"
+                v-model:page-size="msaGrrPageSize"
+                :total="msaGrrFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 偏倚分析 -->
+      <div class="page-panel" v-else-if="currentMenu === 'msa-bias'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="偏倚分析" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="计划单号"><el-input v-model="msaBiasQuery.planNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="设备名称"><el-input v-model="msaBiasQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="设备编号"><el-input v-model="msaBiasQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="测量类型"><el-select v-model="msaBiasQuery.measureType" clearable placeholder="全部"><el-option label="独立样件" value="独立样件" /><el-option label="重复测量" value="重复测量" /></el-select></el-form-item>
+                  <el-form-item label="状态"><el-select v-model="msaBiasQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="分析结果"><el-select v-model="msaBiasQuery.analysisResult" clearable placeholder="全部"><el-option label="可接受" value="可接受" /><el-option label="不可接受" value="不可接受" /></el-select></el-form-item>
+                  <el-form-item label="测量日期"><el-date-picker v-model="msaBiasQuery.measureDate" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onMsaBiasQuery">查询</el-button>
+              <el-button @click="onMsaBiasResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">偏倚分析</span>
+              <span class="list-toolbar__sel">已选: {{ msaBiasSelectedIds.length }} (当页已选: {{ msaBiasPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onMsaBiasAdd">新增</el-button>
+                <el-button type="danger" @click="onMsaBiasBatchDelete">批量删除</el-button>
+                <el-button @click="onMsaBiasExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="msaBiasPagedData"
+              :columns="msaBiasColumns"
+              :selected-ids="msaBiasSelectedIds"
+              @update:selected-ids="msaBiasSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #analysisResult_tag="{ row }">
+                    <span class="tag" :class="{'可接受':'tag-g','不可接受':'tag-r'}[row.analysisResult] || 'tag-gr'">{ row.analysisResult }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onMsaBiasCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onMsaBiasEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onMsaBiasDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="msaBiasPage"
+                v-model:page-size="msaBiasPageSize"
+                :total="msaBiasFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 稳定性分析 -->
+      <div class="page-panel" v-else-if="currentMenu === 'msa-stability'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="稳定性分析" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="计划单号"><el-input v-model="msaStabilityQuery.planNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="设备名称"><el-input v-model="msaStabilityQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="设备编号"><el-input v-model="msaStabilityQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="测量类型"><el-select v-model="msaStabilityQuery.measureType" clearable placeholder="全部"><el-option label="长期" value="长期" /><el-option label="短期" value="短期" /></el-select></el-form-item>
+                  <el-form-item label="状态"><el-select v-model="msaStabilityQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="分析结果"><el-select v-model="msaStabilityQuery.analysisResult" clearable placeholder="全部"><el-option label="可接受" value="可接受" /><el-option label="不可接受" value="不可接受" /></el-select></el-form-item>
+                  <el-form-item label="测量日期"><el-date-picker v-model="msaStabilityQuery.measureDate" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onMsaStabilityQuery">查询</el-button>
+              <el-button @click="onMsaStabilityResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">稳定性分析</span>
+              <span class="list-toolbar__sel">已选: {{ msaStabilitySelectedIds.length }} (当页已选: {{ msaStabilityPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onMsaStabilityAdd">新增</el-button>
+                <el-button type="danger" @click="onMsaStabilityBatchDelete">批量删除</el-button>
+                <el-button @click="onMsaStabilityExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="msaStabilityPagedData"
+              :columns="msaStabilityColumns"
+              :selected-ids="msaStabilitySelectedIds"
+              @update:selected-ids="msaStabilitySelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #analysisResult_tag="{ row }">
+                    <span class="tag" :class="{'可接受':'tag-g','不可接受':'tag-r'}[row.analysisResult] || 'tag-gr'">{ row.analysisResult }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onMsaStabilityCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onMsaStabilityEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onMsaStabilityDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="msaStabilityPage"
+                v-model:page-size="msaStabilityPageSize"
+                :total="msaStabilityFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 线性分析 -->
+      <div class="page-panel" v-else-if="currentMenu === 'msa-linearity'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="线性分析" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="计划单号"><el-input v-model="msaLinearityQuery.planNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="设备名称"><el-input v-model="msaLinearityQuery.deviceName" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="设备编号"><el-input v-model="msaLinearityQuery.deviceNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="测量类型"><el-select v-model="msaLinearityQuery.measureType" clearable placeholder="全部"><el-option label="多点" value="多点" /><el-option label="单点" value="单点" /></el-select></el-form-item>
+                  <el-form-item label="状态"><el-select v-model="msaLinearityQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="分析结果"><el-select v-model="msaLinearityQuery.analysisResult" clearable placeholder="全部"><el-option label="可接受" value="可接受" /><el-option label="不可接受" value="不可接受" /></el-select></el-form-item>
+                  <el-form-item label="测量日期"><el-date-picker v-model="msaLinearityQuery.measureDate" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onMsaLinearityQuery">查询</el-button>
+              <el-button @click="onMsaLinearityResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">线性分析</span>
+              <span class="list-toolbar__sel">已选: {{ msaLinearitySelectedIds.length }} (当页已选: {{ msaLinearityPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onMsaLinearityAdd">新增</el-button>
+                <el-button type="danger" @click="onMsaLinearityBatchDelete">批量删除</el-button>
+                <el-button @click="onMsaLinearityExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="msaLinearityPagedData"
+              :columns="msaLinearityColumns"
+              :selected-ids="msaLinearitySelectedIds"
+              @update:selected-ids="msaLinearitySelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #analysisResult_tag="{ row }">
+                    <span class="tag" :class="{'可接受':'tag-g','不可接受':'tag-r'}[row.analysisResult] || 'tag-gr'">{ row.analysisResult }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onMsaLinearityCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onMsaLinearityEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onMsaLinearityDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="msaLinearityPage"
+                v-model:page-size="msaLinearityPageSize"
+                :total="msaLinearityFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 固定包材流转履历 -->
+      <div class="page-panel" v-else-if="currentMenu === 'barcode-fixed-flow'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="固定包材流转履历" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="包材编号"><el-input v-model="barcodeFixedFlowQuery.packageNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="包材类型"><el-select v-model="barcodeFixedFlowQuery.packageType" clearable placeholder="全部"><el-option label="钢瓶" value="钢瓶" /><el-option label="槽车" value="槽车" /><el-option label="集装格" value="集装格" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="当前状态"><el-select v-model="barcodeFixedFlowQuery.currentStatus" clearable placeholder="全部"><el-option label="在库" value="在库" /><el-option label="在途" value="在途" /><el-option label="使用中" value="使用中" /><el-option label="已报废" value="已报废" /><el-option label="冻结中" value="冻结中" /><el-option label="待检验" value="待检验" /><el-option label="待处理" value="待处理" /></el-select></el-form-item>
+                  <el-form-item label="仓库"><el-input v-model="barcodeFixedFlowQuery.currentWarehouse" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="充装介质"><el-input v-model="barcodeFixedFlowQuery.medium" clearable placeholder="请输入" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onBarcodeFixedFlowQuery">查询</el-button>
+              <el-button @click="onBarcodeFixedFlowResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">固定包材流转履历</span>
+              <span class="list-toolbar__sel">已选: {{ barcodeFixedFlowSelectedIds.length }} (当页已选: {{ barcodeFixedFlowPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button @click="onBarcodeFixedFlowExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="barcodeFixedFlowPagedData"
+              :columns="barcodeFixedFlowColumns"
+              :selected-ids="barcodeFixedFlowSelectedIds"
+              @update:selected-ids="barcodeFixedFlowSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #currentStatus_tag="{ row }">
+                    <span class="tag" :class="{'在库':'tag-g','在途':'tag-b','使用中':'tag-o','已报废':'tag-r','冻结中':'tag-c','待检验':'tag-o','待处理':'tag-gr'}[row.currentStatus] || 'tag-gr'">{ row.currentStatus }</span>
+                  </template>
+                  <template #packageType_tag="{ row }">
+                    <span class="tag" :class="{'钢瓶':'tag-b','槽车':'tag-g','集装格':'tag-o'}[row.packageType] || 'tag-gr'">{ row.packageType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onBarcodeFixedFlowDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="barcodeFixedFlowPage"
+                v-model:page-size="barcodeFixedFlowPageSize"
+                :total="barcodeFixedFlowFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 流水码拆分 -->
+      <div class="page-panel" v-else-if="currentMenu === 'barcode-split'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="流水码拆分" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="拆分单号"><el-input v-model="barcodeSplitQuery.splitNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="barcodeSplitQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="源条码号"><el-input v-model="barcodeSplitQuery.sourceBarcode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="源物料批号"><el-input v-model="barcodeSplitQuery.sourceBatchNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="操作时间"><el-date-picker v-model="barcodeSplitQuery.operatingTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="操作人"><el-input v-model="barcodeSplitQuery.operator" clearable placeholder="请输入" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onBarcodeSplitQuery">查询</el-button>
+              <el-button @click="onBarcodeSplitResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">流水码拆分</span>
+              <span class="list-toolbar__sel">已选: {{ barcodeSplitSelectedIds.length }} (当页已选: {{ barcodeSplitPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onBarcodeSplitAdd">新增</el-button>
+                <el-button type="danger" @click="onBarcodeSplitBatchDelete">批量删除</el-button>
+                <el-button @click="onBarcodeSplitExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="barcodeSplitPagedData"
+              :columns="barcodeSplitColumns"
+              :selected-ids="barcodeSplitSelectedIds"
+              @update:selected-ids="barcodeSplitSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onBarcodeSplitCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onBarcodeSplitEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onBarcodeSplitDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="barcodeSplitPage"
+                v-model:page-size="barcodeSplitPageSize"
+                :total="barcodeSplitFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 流水码合并 -->
+      <div class="page-panel" v-else-if="currentMenu === 'barcode-merge'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="流水码合并" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="合并单号"><el-input v-model="barcodeMergeQuery.mergeNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="barcodeMergeQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="目标条码号"><el-input v-model="barcodeMergeQuery.targetBarcode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="目标物料批号"><el-input v-model="barcodeMergeQuery.targetBatchNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="源条码号"><el-input v-model="barcodeMergeQuery.sourceBarcode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="操作时间"><el-date-picker v-model="barcodeMergeQuery.operatingTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="操作人"><el-input v-model="barcodeMergeQuery.operator" clearable placeholder="请输入" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onBarcodeMergeQuery">查询</el-button>
+              <el-button @click="onBarcodeMergeResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">流水码合并</span>
+              <span class="list-toolbar__sel">已选: {{ barcodeMergeSelectedIds.length }} (当页已选: {{ barcodeMergePageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onBarcodeMergeAdd">新增</el-button>
+                <el-button type="danger" @click="onBarcodeMergeBatchDelete">批量删除</el-button>
+                <el-button @click="onBarcodeMergeExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="barcodeMergePagedData"
+              :columns="barcodeMergeColumns"
+              :selected-ids="barcodeMergeSelectedIds"
+              @update:selected-ids="barcodeMergeSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onBarcodeMergeCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onBarcodeMergeEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onBarcodeMergeDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="barcodeMergePage"
+                v-model:page-size="barcodeMergePageSize"
+                :total="barcodeMergeFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 外包材拆组 -->
+      <div class="page-panel" v-else-if="currentMenu === 'barcode-outer-split'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="外包材拆组" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="拆组单号"><el-input v-model="barcodeOuterSplitQuery.disassembleNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="barcodeOuterSplitQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="操作类型"><el-select v-model="barcodeOuterSplitQuery.opType" clearable placeholder="全部"><el-option label="组装" value="组装" /><el-option label="拆分" value="拆分" /></el-select></el-form-item>
+                  <el-form-item label="外包材编号"><el-input v-model="barcodeOuterSplitQuery.containerNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="外包材类型"><el-select v-model="barcodeOuterSplitQuery.containerType" clearable placeholder="全部"><el-option label="托盘" value="托盘" /><el-option label="箱子" value="箱子" /><el-option label="笼车" value="笼车" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="条码号"><el-input v-model="barcodeOuterSplitQuery.barcode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="操作时间"><el-date-picker v-model="barcodeOuterSplitQuery.operatingTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="操作人"><el-input v-model="barcodeOuterSplitQuery.operator" clearable placeholder="请输入" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onBarcodeOuterSplitQuery">查询</el-button>
+              <el-button @click="onBarcodeOuterSplitResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">外包材拆组</span>
+              <span class="list-toolbar__sel">已选: {{ barcodeOuterSplitSelectedIds.length }} (当页已选: {{ barcodeOuterSplitPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onBarcodeOuterSplitAdd">新增</el-button>
+                <el-button type="danger" @click="onBarcodeOuterSplitBatchDelete">批量删除</el-button>
+                <el-button @click="onBarcodeOuterSplitExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="barcodeOuterSplitPagedData"
+              :columns="barcodeOuterSplitColumns"
+              :selected-ids="barcodeOuterSplitSelectedIds"
+              @update:selected-ids="barcodeOuterSplitSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #opType_tag="{ row }">
+                    <span class="tag" :class="{'组装':'tag-b','拆分':'tag-o'}[row.opType] || 'tag-gr'">{ row.opType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onBarcodeOuterSplitCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onBarcodeOuterSplitEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onBarcodeOuterSplitDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="barcodeOuterSplitPage"
+                v-model:page-size="barcodeOuterSplitPageSize"
+                :total="barcodeOuterSplitFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 报废处理 -->
+      <div class="page-panel" v-else-if="currentMenu === 'barcode-scrap'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="报废处理" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="报废单号"><el-input v-model="barcodeScrapQuery.scrapNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="barcodeScrapQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="条码号"><el-input v-model="barcodeScrapQuery.barcode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="档案类型"><el-select v-model="barcodeScrapQuery.recordType" clearable placeholder="全部"><el-option label="流水码" value="流水码" /><el-option label="包材" value="包材" /><el-option label="外包材" value="外包材" /></el-select></el-form-item>
+                  <el-form-item label="报废原因"><el-select v-model="barcodeScrapQuery.scrapReason" clearable placeholder="全部"><el-option label="过期" value="过期" /><el-option label="损坏" value="损坏" /><el-option label="污染" value="污染" /><el-option label="质检不合格" value="质检不合格" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="物料批号"><el-input v-model="barcodeScrapQuery.batchNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="申请时间"><el-date-picker v-model="barcodeScrapQuery.applyTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="审批状态"><el-select v-model="barcodeScrapQuery.approveStatus" clearable placeholder="全部"><el-option label="待审批" value="待审批" /><el-option label="已审批" value="已审批" /><el-option label="已驳回" value="已驳回" /></el-select></el-form-item>
+                  <el-form-item label="申请人"><el-input v-model="barcodeScrapQuery.applicant" clearable placeholder="请输入" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onBarcodeScrapQuery">查询</el-button>
+              <el-button @click="onBarcodeScrapResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">报废处理</span>
+              <span class="list-toolbar__sel">已选: {{ barcodeScrapSelectedIds.length }} (当页已选: {{ barcodeScrapPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onBarcodeScrapAdd">新增</el-button>
+                <el-button type="danger" @click="onBarcodeScrapBatchDelete">批量删除</el-button>
+                <el-button @click="onBarcodeScrapExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="barcodeScrapPagedData"
+              :columns="barcodeScrapColumns"
+              :selected-ids="barcodeScrapSelectedIds"
+              @update:selected-ids="barcodeScrapSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #recordType_tag="{ row }">
+                    <span class="tag" :class="{'流水码':'tag-b','包材':'tag-g','外包材':'tag-o'}[row.recordType] || 'tag-gr'">{ row.recordType }</span>
+                  </template>
+                  <template #scrapReason_tag="{ row }">
+                    <span class="tag" :class="{'过期':'tag-gr','损坏':'tag-r','污染':'tag-o','质检不合格':'tag-c'}[row.scrapReason] || 'tag-gr'">{ row.scrapReason }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onBarcodeScrapCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onBarcodeScrapEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onBarcodeScrapDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="barcodeScrapPage"
+                v-model:page-size="barcodeScrapPageSize"
+                :total="barcodeScrapFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 冻结中清单 -->
+      <div class="page-panel" v-else-if="currentMenu === 'barcode-frozen-list'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="冻结中清单" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="条码号"><el-input v-model="barcodeFrozenListQuery.barcode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="档案类型"><el-select v-model="barcodeFrozenListQuery.recordType" clearable placeholder="全部"><el-option label="流水码" value="流水码" /><el-option label="包材" value="包材" /><el-option label="外包材" value="外包材" /></el-select></el-form-item>
+                  <el-form-item label="冻结原因"><el-select v-model="barcodeFrozenListQuery.freezeReason" clearable placeholder="全部"><el-option label="质检异常" value="质检异常" /><el-option label="数量差异" value="数量差异" /><el-option label="外观异常" value="外观异常" /><el-option label="客户投诉" value="客户投诉" /><el-option label="安全风险" value="安全风险" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="冻结等级"><el-select v-model="barcodeFrozenListQuery.freezeLevel" clearable placeholder="全部"><el-option label="普通" value="普通" /><el-option label="紧急" value="紧急" /><el-option label="严重" value="严重" /></el-select></el-form-item>
+                  <el-form-item label="冻结时间"><el-date-picker v-model="barcodeFrozenListQuery.freezeTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="冻结人"><el-input v-model="barcodeFrozenListQuery.freezeBy" clearable placeholder="请输入" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onBarcodeFrozenListQuery">查询</el-button>
+              <el-button @click="onBarcodeFrozenListResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">冻结中清单</span>
+              <span class="list-toolbar__sel">已选: {{ barcodeFrozenListSelectedIds.length }} (当页已选: {{ barcodeFrozenListPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="danger" @click="onBarcodeFrozenListBatchDelete">批量删除</el-button>
+                <el-button @click="onBarcodeFrozenListExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="barcodeFrozenListPagedData"
+              :columns="barcodeFrozenListColumns"
+              :selected-ids="barcodeFrozenListSelectedIds"
+              @update:selected-ids="barcodeFrozenListSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #freezeLevel_tag="{ row }">
+                    <span class="tag" :class="{'普通':'tag-gr','紧急':'tag-o','严重':'tag-r'}[row.freezeLevel] || 'tag-gr'">{ row.freezeLevel }</span>
+                  </template>
+                  <template #recordType_tag="{ row }">
+                    <span class="tag" :class="{'流水码':'tag-b','包材':'tag-g','外包材':'tag-o'}[row.recordType] || 'tag-gr'">{ row.recordType }</span>
+                  </template>
+                  <template #freezeReason_tag="{ row }">
+                    <span class="tag" :class="{'质检异常':'tag-r','数量差异':'tag-o','外观异常':'tag-gr','客户投诉':'tag-c','安全风险':'tag-r'}[row.freezeReason] || 'tag-gr'">{ row.freezeReason }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onBarcodeFrozenListDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="barcodeFrozenListPage"
+                v-model:page-size="barcodeFrozenListPageSize"
+                :total="barcodeFrozenListFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 异常冻结 -->
+      <div class="page-panel" v-else-if="currentMenu === 'barcode-abnormal-freeze'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="异常冻结" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="冻结单号"><el-input v-model="barcodeAbnormalFreezeQuery.freezeNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="barcodeAbnormalFreezeQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="条码号"><el-input v-model="barcodeAbnormalFreezeQuery.barcode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="档案类型"><el-select v-model="barcodeAbnormalFreezeQuery.recordType" clearable placeholder="全部"><el-option label="流水码" value="流水码" /><el-option label="包材" value="包材" /><el-option label="外包材" value="外包材" /></el-select></el-form-item>
+                  <el-form-item label="冻结原因"><el-select v-model="barcodeAbnormalFreezeQuery.freezeReason" clearable placeholder="全部"><el-option label="质检异常" value="质检异常" /><el-option label="数量差异" value="数量差异" /><el-option label="外观异常" value="外观异常" /><el-option label="客户投诉" value="客户投诉" /><el-option label="安全风险" value="安全风险" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="冻结等级"><el-select v-model="barcodeAbnormalFreezeQuery.freezeLevel" clearable placeholder="全部"><el-option label="普通" value="普通" /><el-option label="紧急" value="紧急" /><el-option label="严重" value="严重" /></el-select></el-form-item>
+                  <el-form-item label="解冻状态"><el-select v-model="barcodeAbnormalFreezeQuery.unfreezeStatus" clearable placeholder="全部"><el-option label="未解冻" value="未解冻" /><el-option label="已解冻" value="已解冻" /></el-select></el-form-item>
+                  <el-form-item label="冻结时间"><el-date-picker v-model="barcodeAbnormalFreezeQuery.freezeTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="冻结人"><el-input v-model="barcodeAbnormalFreezeQuery.freezeBy" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="物料批号"><el-input v-model="barcodeAbnormalFreezeQuery.batchNo" clearable placeholder="请输入" /></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onBarcodeAbnormalFreezeQuery">查询</el-button>
+              <el-button @click="onBarcodeAbnormalFreezeResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">异常冻结</span>
+              <span class="list-toolbar__sel">已选: {{ barcodeAbnormalFreezeSelectedIds.length }} (当页已选: {{ barcodeAbnormalFreezePageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onBarcodeAbnormalFreezeAdd">新增</el-button>
+                <el-button type="danger" @click="onBarcodeAbnormalFreezeBatchDelete">批量删除</el-button>
+                <el-button @click="onBarcodeAbnormalFreezeExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="barcodeAbnormalFreezePagedData"
+              :columns="barcodeAbnormalFreezeColumns"
+              :selected-ids="barcodeAbnormalFreezeSelectedIds"
+              @update:selected-ids="barcodeAbnormalFreezeSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #freezeLevel_tag="{ row }">
+                    <span class="tag" :class="{'普通':'tag-gr','紧急':'tag-o','严重':'tag-r'}[row.freezeLevel] || 'tag-gr'">{ row.freezeLevel }</span>
+                  </template>
+                  <template #unfreezeStatus_tag="{ row }">
+                    <span class="tag" :class="{'未解冻':'tag-r','已解冻':'tag-g'}[row.unfreezeStatus] || 'tag-gr'">{ row.unfreezeStatus }</span>
+                  </template>
+                  <template #recordType_tag="{ row }">
+                    <span class="tag" :class="{'流水码':'tag-b','包材':'tag-g','外包材':'tag-o'}[row.recordType] || 'tag-gr'">{ row.recordType }</span>
+                  </template>
+                  <template #freezeReason_tag="{ row }">
+                    <span class="tag" :class="{'质检异常':'tag-r','数量差异':'tag-o','外观异常':'tag-gr','客户投诉':'tag-c','安全风险':'tag-r'}[row.freezeReason] || 'tag-gr'">{ row.freezeReason }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onBarcodeAbnormalFreezeCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onBarcodeAbnormalFreezeEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onBarcodeAbnormalFreezeDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="barcodeAbnormalFreezePage"
+                v-model:page-size="barcodeAbnormalFreezePageSize"
+                :total="barcodeAbnormalFreezeFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 冻结解除 -->
+      <div class="page-panel" v-else-if="currentMenu === 'barcode-unfreeze'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="冻结解除" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="解冻单号"><el-input v-model="barcodeUnfreezeQuery.unfreezeNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="单据状态"><el-select v-model="barcodeUnfreezeQuery.status" clearable placeholder="全部"><el-option label="待执行" value="待执行" /><el-option label="执行中" value="执行中" /><el-option label="已完成" value="已完成" /><el-option label="已关闭" value="已关闭" /></el-select></el-form-item>
+                  <el-form-item label="条码号"><el-input v-model="barcodeUnfreezeQuery.barcode" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="档案类型"><el-select v-model="barcodeUnfreezeQuery.recordType" clearable placeholder="全部"><el-option label="流水码" value="流水码" /><el-option label="包材" value="包材" /><el-option label="外包材" value="外包材" /></el-select></el-form-item>
+                  <el-form-item label="原冻结单号"><el-input v-model="barcodeUnfreezeQuery.origFreezeNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="原冻结原因"><el-select v-model="barcodeUnfreezeQuery.origFreezeReason" clearable placeholder="全部"><el-option label="质检异常" value="质检异常" /><el-option label="数量差异" value="数量差异" /><el-option label="外观异常" value="外观异常" /><el-option label="客户投诉" value="客户投诉" /><el-option label="安全风险" value="安全风险" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="原冻结等级"><el-select v-model="barcodeUnfreezeQuery.origFreezeLevel" clearable placeholder="全部"><el-option label="普通" value="普通" /><el-option label="紧急" value="紧急" /><el-option label="严重" value="严重" /></el-select></el-form-item>
+                  <el-form-item label="解冻原因"><el-select v-model="barcodeUnfreezeQuery.unfreezeReason" clearable placeholder="全部"><el-option label="误冻结" value="误冻结" /><el-option label="问题已解决" value="问题已解决" /><el-option label="检验合格" value="检验合格" /><el-option label="经审批放行" value="经审批放行" /><el-option label="其他" value="其他" /></el-select></el-form-item>
+                  <el-form-item label="解冻时间"><el-date-picker v-model="barcodeUnfreezeQuery.unfreezeTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="解冻人"><el-input v-model="barcodeUnfreezeQuery.unfreezeBy" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="物料批号"><el-input v-model="barcodeUnfreezeQuery.batchNo" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="审批状态"><el-select v-model="barcodeUnfreezeQuery.approveStatus" clearable placeholder="全部"><el-option label="待审批" value="待审批" /><el-option label="已审批" value="已审批" /><el-option label="已驳回" value="已驳回" /><el-option label="无需审批" value="无需审批" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onBarcodeUnfreezeQuery">查询</el-button>
+              <el-button @click="onBarcodeUnfreezeResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">冻结解除</span>
+              <span class="list-toolbar__sel">已选: {{ barcodeUnfreezeSelectedIds.length }} (当页已选: {{ barcodeUnfreezePageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onBarcodeUnfreezeAdd">新增</el-button>
+                <el-button type="danger" @click="onBarcodeUnfreezeBatchDelete">批量删除</el-button>
+                <el-button @click="onBarcodeUnfreezeExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="barcodeUnfreezePagedData"
+              :columns="barcodeUnfreezeColumns"
+              :selected-ids="barcodeUnfreezeSelectedIds"
+              @update:selected-ids="barcodeUnfreezeSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'待执行':'tag-b','执行中':'tag-o','已完成':'tag-g','已关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+                  <template #recordType_tag="{ row }">
+                    <span class="tag" :class="{'流水码':'tag-b','包材':'tag-g','外包材':'tag-o'}[row.recordType] || 'tag-gr'">{ row.recordType }</span>
+                  </template>
+                  <template #origFreezeLevel_tag="{ row }">
+                    <span class="tag" :class="{'普通':'tag-gr','紧急':'tag-o','严重':'tag-r'}[row.origFreezeLevel] || 'tag-gr'">{ row.origFreezeLevel }</span>
+                  </template>
+                  <template #origFreezeReason_tag="{ row }">
+                    <span class="tag" :class="{'质检异常':'tag-r','数量差异':'tag-o','外观异常':'tag-gr','客户投诉':'tag-c','安全风险':'tag-r'}[row.origFreezeReason] || 'tag-gr'">{ row.origFreezeReason }</span>
+                  </template>
+                  <template #unfreezeReason_tag="{ row }">
+                    <span class="tag" :class="{'误冻结':'tag-o','问题已解决':'tag-g','检验合格':'tag-g','经审批放行':'tag-b'}[row.unfreezeReason] || 'tag-gr'">{ row.unfreezeReason }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onBarcodeUnfreezeCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onBarcodeUnfreezeEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onBarcodeUnfreezeDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="barcodeUnfreezePage"
+                v-model:page-size="barcodeUnfreezePageSize"
+                :total="barcodeUnfreezeFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 监测方案设置 -->
+      <div class="page-panel" v-else-if="currentMenu === 'env-monitor-plan'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="监测方案设置" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="过程监测编码"><el-input v-model="envMonitorPlanQuery.code" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="过程监测名称"><el-input v-model="envMonitorPlanQuery.name" clearable placeholder="请输入" /></el-form-item>
+                  <el-form-item label="采集方案"><el-select v-model="envMonitorPlanQuery.collectPlan" clearable placeholder="全部"><el-option label="日检方案" value="日检方案" /><el-option label="周检方案" value="周检方案" /><el-option label="月检方案" value="月检方案" /><el-option label="季度方案" value="季度方案" /></el-select></el-form-item>
+                  <el-form-item label="采集状态"><el-select v-model="envMonitorPlanQuery.status" clearable placeholder="全部"><el-option label="关闭" value="关闭" /><el-option label="开启" value="开启" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onEnvMonitorPlanQuery">查询</el-button>
+              <el-button @click="onEnvMonitorPlanResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">监测方案设置</span>
+              <span class="list-toolbar__sel">已选: {{ envMonitorPlanSelectedIds.length }} (当页已选: {{ envMonitorPlanPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onEnvMonitorPlanAdd">新增</el-button>
+                <el-button type="danger" @click="onEnvMonitorPlanBatchDelete">批量删除</el-button>
+                <el-button @click="onEnvMonitorPlanExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="envMonitorPlanPagedData"
+              :columns="envMonitorPlanColumns"
+              :selected-ids="envMonitorPlanSelectedIds"
+              @update:selected-ids="envMonitorPlanSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #status_tag="{ row }">
+                    <span class="tag" :class="{'开启':'tag-g','关闭':'tag-gr'}[row.status] || 'tag-gr'">{ row.status }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onEnvMonitorPlanCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onEnvMonitorPlanEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onEnvMonitorPlanDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="envMonitorPlanPage"
+                v-model:page-size="envMonitorPlanPageSize"
+                :total="envMonitorPlanFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 监测参数台账 -->
+      <div class="page-panel" v-else-if="currentMenu === 'env-monitor-ledger'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="监测参数台账" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="过程监测名称"><el-select v-model="envMonitorLedgerQuery.monitorName" clearable placeholder="全部"><el-option label="洁净间温湿度监测" value="洁净间温湿度监测" /><el-option label="仓库环境监测" value="仓库环境监测" /><el-option label="生产车间洁净度监测" value="生产车间洁净度监测" /><el-option label="废水排放监测" value="废水排放监测" /><el-option label="实验室环境监测" value="实验室环境监测" /><el-option label="储罐区气体监测" value="储罐区气体监测" /></el-select></el-form-item>
+                  <el-form-item label="采集项名称"><el-select v-model="envMonitorLedgerQuery.itemName" clearable placeholder="全部"><el-option label="温度" value="温度" /><el-option label="湿度" value="湿度" /><el-option label="压力" value="压力" /><el-option label="pH值" value="pH值" /><el-option label="颗粒数" value="颗粒数" /><el-option label="气体浓度" value="气体浓度" /><el-option label="液位" value="液位" /></el-select></el-form-item>
+                  <el-form-item label="采集时间"><el-date-picker v-model="envMonitorLedgerQuery.collectTime" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="监测结论"><el-select v-model="envMonitorLedgerQuery.conclusion" clearable placeholder="全部"><el-option label="合格" value="合格" /><el-option label="不合格" value="不合格" /></el-select></el-form-item>
+                  <el-form-item label="偏差结论"><el-select v-model="envMonitorLedgerQuery.ooc" clearable placeholder="全部"><el-option label="OOC" value="OOC" /><el-option label="" value="" /></el-select></el-form-item>
+                  <el-form-item label="创建方式"><el-select v-model="envMonitorLedgerQuery.createType" clearable placeholder="全部"><el-option label="自动" value="自动" /><el-option label="手动" value="手动" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onEnvMonitorLedgerQuery">查询</el-button>
+              <el-button @click="onEnvMonitorLedgerResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">监测参数台账</span>
+              <span class="list-toolbar__sel">已选: {{ envMonitorLedgerSelectedIds.length }} (当页已选: {{ envMonitorLedgerPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onEnvMonitorLedgerAdd">新增</el-button>
+                <el-button @click="onEnvMonitorLedgerExport">导出</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="envMonitorLedgerPagedData"
+              :columns="envMonitorLedgerColumns"
+              :selected-ids="envMonitorLedgerSelectedIds"
+              @update:selected-ids="envMonitorLedgerSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #conclusion_tag="{ row }">
+                    <span class="tag" :class="{'合格':'tag-g','不合格':'tag-r'}[row.conclusion] || 'tag-gr'">{ row.conclusion }</span>
+                  </template>
+                  <template #ooc_tag="{ row }">
+                    <span class="tag" :class="{'OOC':'tag-r'}[row.ooc] || 'tag-gr'">{ row.ooc }</span>
+                  </template>
+                  <template #createType_tag="{ row }">
+                    <span class="tag" :class="{'自动':'tag-b','手动':'tag-o'}[row.createType] || 'tag-gr'">{ row.createType }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+                  <el-button link type="primary" @click="onEnvMonitorLedgerCopy(row)">复制</el-button>
+                  <el-button link type="primary" @click="onEnvMonitorLedgerEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onEnvMonitorLedgerDetail(row)">详情</el-button>
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="envMonitorLedgerPage"
+                v-model:page-size="envMonitorLedgerPageSize"
+                :total="envMonitorLedgerFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+
+      <!-- 监测参数统计 -->
+      <div class="page-panel" v-else-if="currentMenu === 'env-monitor-stats'">
+        <div class="page-tabs">
+          <el-tabs model-value="all">
+            <el-tab-pane name="all" label="监测参数统计" />
+          </el-tabs>
+        </div>
+        <section class="query-area">
+          <div class="query-area__row">
+            <div class="query-area__fields">
+              <el-form :inline="true" class="query-form">
+                  <el-form-item label="日期范围"><el-date-picker v-model="envMonitorStatsQuery.dateRange" type="daterange" range-separator="—" start-placeholder="开始" end-placeholder="结束" value-format="YYYY-MM-DD" style="width:240px" /></el-form-item>
+                  <el-form-item label="过程监测名称"><el-select v-model="envMonitorStatsQuery.monitorName" clearable placeholder="全部"><el-option label="洁净间温湿度监测" value="洁净间温湿度监测" /><el-option label="仓库环境监测" value="仓库环境监测" /><el-option label="生产车间洁净度监测" value="生产车间洁净度监测" /><el-option label="废水排放监测" value="废水排放监测" /><el-option label="实验室环境监测" value="实验室环境监测" /><el-option label="储罐区气体监测" value="储罐区气体监测" /></el-select></el-form-item>
+                  <el-form-item label="检验项/采集项"><el-select v-model="envMonitorStatsQuery.itemName" clearable placeholder="全部"><el-option label="温度" value="温度" /><el-option label="湿度" value="湿度" /><el-option label="压力" value="压力" /><el-option label="pH值" value="pH值" /><el-option label="颗粒数" value="颗粒数" /><el-option label="气体浓度" value="气体浓度" /><el-option label="液位" value="液位" /></el-select></el-form-item>
+              </el-form>
+            </div>
+            <div class="query-area__actions">
+              <el-button type="primary" @click="onEnvMonitorStatsQuery">查询</el-button>
+              <el-button @click="onEnvMonitorStatsResetQuery">重置</el-button>
+            </div>
+          </div>
+        </section>
+        <section class="list-area">
+          <div class="list-toolbar">
+            <div class="list-toolbar__info">
+              <span class="list-toolbar__title">监测参数统计</span>
+              <span class="list-toolbar__sel">已选: {{ envMonitorStatsSelectedIds.length }} (当页已选: {{ envMonitorStatsPageSelectedCount }})</span>
+            </div>
+            <div class="list-toolbar__actions">
+                <el-button @click="onEnvMonitorStatsExport">导出</el-button>
+<el-button type="primary" @click="ElMessage.info('SPC统计分析（示例）')">查询/生成</el-button>
+            </div>
+          </div>
+          <div class="list-body">
+            <demo-vxe-grid
+              :data="envMonitorStatsPagedData"
+              :columns="envMonitorStatsColumns"
+              :selected-ids="envMonitorStatsSelectedIds"
+              @update:selected-ids="envMonitorStatsSelectedIds = $event"
+            >
+              <template #dash="{{ row, column }}">
+                <span>{{ row[column.field] || '—' }}</span>
+              </template>
+                  <template #conclusion_tag="{ row }">
+                    <span class="tag" :class="{'合格':'tag-g','不合格':'tag-r'}[row.conclusion] || 'tag-gr'">{ row.conclusion }</span>
+                  </template>
+              <template #row_actions="{{ row }}">
+                <div class="row-op">
+
+                </div>
+              </template>
+            </demo-vxe-grid>
+            <div class="list-pager">
+              <el-pagination
+                v-model:current-page="envMonitorStatsPage"
+                v-model:page-size="envMonitorStatsPageSize"
+                :total="envMonitorStatsFiltered.length"
+                :page-sizes="[20, 50, 100]"
+                layout="prev, pager, next, sizes, jumper, ->, total"
+              >
+                <template #total="{{ total }}">共 {{ total }} 条记录</template>
+              </el-pagination>
+            </div>
+          </div>
+        </section>
+        
+      </div>

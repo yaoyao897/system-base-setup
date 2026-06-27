@@ -1,0 +1,1 @@
+'barcode-fixed-flow', 'barcode-split', 'barcode-merge', 'barcode-outer-split', 'barcode-scrap', 'barcode-frozen-list', 'barcode-abnormal-freeze', 'barcode-unfreeze'

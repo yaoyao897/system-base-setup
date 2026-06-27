@@ -1,0 +1,179 @@
+        <!-- 设备管理 -->
+        <el-sub-menu index="device-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">设备管理</span>
+          </template>
+          <el-sub-menu index="device-instrument">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仪器管理</span>
+            </template>
+            <el-sub-menu index="device-instrument-scrap">
+              <template #title>
+                <span class="menu-item-label">仪器报废</span>
+              </template>
+              <el-menu-item index="instrument-scrap-apply">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">报废申请</span>
+              </el-menu-item>
+              <el-menu-item index="instrument-scrap-record">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">报废记录</span>
+              </el-menu-item>
+            </el-sub-menu>
+            <el-menu-item index="instrument-periodic">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仪器定检</span>
+            </el-menu-item>
+            <el-sub-menu index="device-instrument-cal">
+              <template #title>
+                <span class="menu-item-label">仪器校准</span>
+              </template>
+              <el-menu-item index="instrument-inner-cal">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">仪器内校</span>
+              </el-menu-item>
+              <el-menu-item index="instrument-outer-cal">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">仪器外校</span>
+              </el-menu-item>
+            </el-sub-menu>
+            <el-menu-item index="instrument-inter-check">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仪器期间核查</span>
+            </el-menu-item>
+            <el-menu-item index="instrument-compare">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仪器比对</span>
+            </el-menu-item>
+            <el-menu-item index="instrument-use-record">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仪器使用记录</span>
+            </el-menu-item>
+            <el-menu-item index="instrument-repair">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仪器维修</span>
+            </el-menu-item>
+            <el-sub-menu index="device-instrument-maintain">
+              <template #title>
+                <span class="menu-item-label">仪器保养</span>
+              </template>
+              <el-menu-item index="instrument-maintain-plan">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">保养方案</span>
+              </el-menu-item>
+              <el-menu-item index="instrument-maintain-schedule">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">保养计划</span>
+              </el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-instrument-check">
+              <template #title>
+                <span class="menu-item-label">仪器点检</span>
+              </template>
+              <el-menu-item index="instrument-check-plan">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">点检方案</span>
+              </el-menu-item>
+              <el-menu-item index="instrument-check-schedule">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">点检计划</span>
+              </el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-instrument-msa">
+              <template #title>
+                <span class="menu-item-label">MSA测量</span>
+              </template>
+              <el-menu-item index="msa-grr">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">GRR</span>
+              </el-menu-item>
+              <el-menu-item index="msa-bias">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">偏倚</span>
+              </el-menu-item>
+              <el-menu-item index="msa-stability">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">稳定性</span>
+              </el-menu-item>
+              <el-menu-item index="msa-linearity">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">线性</span>
+              </el-menu-item>
+            </el-sub-menu>
+          </el-sub-menu>
+        </el-sub-menu>
+        <!-- 条码管理 -->
+        <el-sub-menu index="barcode-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">条码管理</span>
+          </template>
+          <el-menu-item index="barcode-fixed-flow">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">固定包材流转履历</span>
+          </el-menu-item>
+          <el-sub-menu index="barcode-split-merge">
+            <template #title>
+              <span class="menu-item-label">流水码拆组</span>
+            </template>
+            <el-menu-item index="barcode-split">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">流水码拆分</span>
+            </el-menu-item>
+            <el-menu-item index="barcode-merge">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">流水码合并</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-menu-item index="barcode-outer-split">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">外包材拆组</span>
+          </el-menu-item>
+          <el-sub-menu index="barcode-scrap-mgmt">
+            <template #title>
+              <span class="menu-item-label">报废处理</span>
+            </template>
+            <el-menu-item index="barcode-scrap">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">报废处理</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="barcode-freeze-mgmt">
+            <template #title>
+              <span class="menu-item-label">异常冻结</span>
+            </template>
+            <el-menu-item index="barcode-frozen-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">冻结中清单</span>
+            </el-menu-item>
+            <el-menu-item index="barcode-abnormal-freeze">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">异常冻结</span>
+            </el-menu-item>
+            <el-menu-item index="barcode-unfreeze">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">冻结解除</span>
+            </el-menu-item>
+          </el-sub-menu>
+        </el-sub-menu>
+        <!-- 环境监测管理 -->
+        <el-sub-menu index="env-monitor-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">环境监测管理</span>
+          </template>
+          <el-menu-item index="env-monitor-plan">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">监测方案设置</span>
+          </el-menu-item>
+          <el-menu-item index="env-monitor-ledger">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">监测参数台账</span>
+          </el-menu-item>
+          <el-menu-item index="env-monitor-stats">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">监测参数统计</span>
+          </el-menu-item>
+        </el-sub-menu>
