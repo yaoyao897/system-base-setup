@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<
-      if (PROD_DATA_MENU_KEYS.includes(currentMenu.value)) return 'productionline';
-      if (QUALITY_MENU_KEYS.includes(currentMenu.value)) return 'inspectapply';
-      if (LAB_DATA_MENU_KEYS.includes(currentMenu.value)) return 'labsample';html lang="zh-CN">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -5198,11 +5195,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_ds_q_paged" :columns="qc_ds_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_ds_q_page" v-model:page-size="qc_ds_q_ps" :total="qc_ds_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5241,11 +5238,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_dt_q_paged" :columns="qc_dt_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_dt_q_page" v-model:page-size="qc_dt_q_ps" :total="qc_dt_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5284,11 +5281,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcfillinspect_q_paged" :columns="qc_qcfillinspect_q_cols" :selected-ids="qc_qcfillinspect_q_sel" @update:selected-ids="qc_qcfillinspect_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcfillinspect_q_page" v-model:page-size="qc_qcfillinspect_q_ps" :total="qc_qcfillinspect_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5327,11 +5324,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcprodmatinspect_q_paged" :columns="qc_qcprodmatinspect_q_cols" :selected-ids="qc_qcprodmatinspect_q_sel" @update:selected-ids="qc_qcprodmatinspect_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcprodmatinspect_q_page" v-model:page-size="qc_qcprodmatinspect_q_ps" :total="qc_qcprodmatinspect_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5370,11 +5367,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcprodprocessinspect_q_paged" :columns="qc_qcprodprocessinspect_q_cols" :selected-ids="qc_qcprodprocessinspect_q_sel" @update:selected-ids="qc_qcprodprocessinspect_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcprodprocessinspect_q_page" v-model:page-size="qc_qcprodprocessinspect_q_ps" :total="qc_qcprodprocessinspect_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5413,11 +5410,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcemptybottleinspect_q_paged" :columns="qc_qcemptybottleinspect_q_cols" :selected-ids="qc_qcemptybottleinspect_q_sel" @update:selected-ids="qc_qcemptybottleinspect_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcemptybottleinspect_q_page" v-model:page-size="qc_qcemptybottleinspect_q_ps" :total="qc_qcemptybottleinspect_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5456,11 +5453,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcpurchasereceiveinspect_q_paged" :columns="qc_qcpurchasereceiveinspect_q_cols" :selected-ids="qc_qcpurchasereceiveinspect_q_sel" @update:selected-ids="qc_qcpurchasereceiveinspect_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcpurchasereceiveinspect_q_page" v-model:page-size="qc_qcpurchasereceiveinspect_q_ps" :total="qc_qcpurchasereceiveinspect_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5499,11 +5496,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_sf_q_paged" :columns="qc_sf_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_sf_q_page" v-model:page-size="qc_sf_q_ps" :total="qc_sf_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5547,11 +5544,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_mrb_q_paged" :columns="qc_mrb_q_cols" :selected-ids="qc_mrb_q_sel" @update:selected-ids="qc_mrb_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_mrb_q_page" v-model:page-size="qc_mrb_q_ps" :total="qc_mrb_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5590,11 +5587,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcfillng_q_paged" :columns="qc_qcfillng_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcfillng_q_page" v-model:page-size="qc_qcfillng_q_ps" :total="qc_qcfillng_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5633,11 +5630,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcfillprodng_q_paged" :columns="qc_qcfillprodng_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcfillprodng_q_page" v-model:page-size="qc_qcfillprodng_q_ps" :total="qc_qcfillprodng_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5676,11 +5673,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcwarehouserecheckng_q_paged" :columns="qc_qcwarehouserecheckng_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcwarehouserecheckng_q_page" v-model:page-size="qc_qcwarehouserecheckng_q_ps" :total="qc_qcwarehouserecheckng_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5719,11 +5716,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcctrlparamng_q_paged" :columns="qc_qcctrlparamng_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcctrlparamng_q_page" v-model:page-size="qc_qcctrlparamng_q_ps" :total="qc_qcctrlparamng_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5762,11 +5759,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcprodmatng_q_paged" :columns="qc_qcprodmatng_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcprodmatng_q_page" v-model:page-size="qc_qcprodmatng_q_ps" :total="qc_qcprodmatng_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5805,11 +5802,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcprocinspectng_q_paged" :columns="qc_qcprocinspectng_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcprocinspectng_q_page" v-model:page-size="qc_qcprocinspectng_q_ps" :total="qc_qcprocinspectng_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5848,11 +5845,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcreturnng_q_paged" :columns="qc_qcreturnng_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcreturnng_q_page" v-model:page-size="qc_qcreturnng_q_ps" :total="qc_qcreturnng_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5891,11 +5888,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_qcpurchaseinspectng_q_paged" :columns="qc_qcpurchaseinspectng_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_qcpurchaseinspectng_q_page" v-model:page-size="qc_qcpurchaseinspectng_q_ps" :total="qc_qcpurchaseinspectng_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5933,11 +5930,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_ch_q_paged" :columns="qc_ch_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_ch_q_page" v-model:page-size="qc_ch_q_ps" :total="qc_ch_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -5978,11 +5975,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_cr_q_paged" :columns="qc_cr_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_cr_q_page" v-model:page-size="qc_cr_q_ps" :total="qc_cr_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6022,11 +6019,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_be_q_paged" :columns="qc_be_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_be_q_page" v-model:page-size="qc_be_q_ps" :total="qc_be_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6066,11 +6063,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_bt_q_paged" :columns="qc_bt_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_bt_q_page" v-model:page-size="qc_bt_q_ps" :total="qc_bt_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6110,11 +6107,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_if_q_paged" :columns="qc_if_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_if_q_page" v-model:page-size="qc_if_q_ps" :total="qc_if_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6153,11 +6150,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_fh_q_paged" :columns="qc_fh_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_fh_q_page" v-model:page-size="qc_fh_q_ps" :total="qc_fh_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6197,11 +6194,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_cm_q_paged" :columns="qc_cm_q_cols" :selected-ids="qc_cm_q_sel" @update:selected-ids="qc_cm_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_cm_q_page" v-model:page-size="qc_cm_q_ps" :total="qc_cm_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6242,11 +6239,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_pm_q_paged" :columns="qc_pm_q_cols" :selected-ids="qc_pm_q_sel" @update:selected-ids="qc_pm_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_pm_q_page" v-model:page-size="qc_pm_q_ps" :total="qc_pm_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6289,11 +6286,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_ea_q_paged" :columns="qc_ea_q_cols" :selected-ids="qc_ea_q_sel" @update:selected-ids="qc_ea_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_ea_q_page" v-model:page-size="qc_ea_q_ps" :total="qc_ea_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6334,11 +6331,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_cd_q_paged" :columns="qc_cd_q_cols" :selected-ids="qc_cd_q_sel" @update:selected-ids="qc_cd_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_cd_q_page" v-model:page-size="qc_cd_q_ps" :total="qc_cd_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6379,11 +6376,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_spc_q_paged" :columns="qc_spc_q_cols">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_spc_q_page" v-model:page-size="qc_spc_q_ps" :total="qc_spc_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6424,11 +6421,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_ri_q_paged" :columns="qc_ri_q_cols" :selected-ids="qc_ri_q_sel" @update:selected-ids="qc_ri_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_ri_q_page" v-model:page-size="qc_ri_q_ps" :total="qc_ri_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6467,11 +6464,11 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="qc_rc_q_paged" :columns="qc_rc_q_cols" :selected-ids="qc_rc_q_sel" @update:selected-ids="qc_rc_q_sel = $event">
-                <template #dash="{{ row, column }}"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="qc_rc_q_page" v-model:page-size="qc_rc_q_ps" :total="qc_rc_q_filtered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
-                  <template #total="{{ total }}">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -6513,7 +6510,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
             </div>
             <div class="list-body">
-              <demo-vxe-grid ref="cpGridRef" :columns="CP_COLUMNS" :data="cpPagedData" v-model:selectedIds="cpSelectedIds">
+              <demo-vxe-grid ref="cpGridRef" :columns="CP_COLUMNS" :data="cpPagedData" :selected-ids="cpSelectedIds" @update:selected-ids="cpSelectedIds = $event">
                 <template #cp_sync="{ row }"><span :class="row.syncStatus==='已同步'?'tag tag-g':'tag tag-gr'">{{ row.syncStatus }}</span></template>
                 <template #cp_enabled="{ row }"><span :class="row.enabled==='启用'?'tag tag-g':'tag tag-gr'">{{ row.enabled }}</span></template>
                 <template #cp_row_op="{ row }">
@@ -6582,7 +6579,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
             </div>
             <div class="list-body">
-              <demo-vxe-grid ref="ciGridRef" :columns="CI_COLUMNS" :data="ciPagedData" v-model:selectedIds="ciSelectedIds">
+              <demo-vxe-grid ref="ciGridRef" :columns="CI_COLUMNS" :data="ciPagedData" :selected-ids="ciSelectedIds" @update:selected-ids="ciSelectedIds = $event">
                 <template #ci_enabled="{ row }"><span :class="row.enabled==='启用'?'tag tag-g':'tag tag-gr'">{{ row.enabled }}</span></template>
                 <template #ci_row_op="{ row }">
                   <div class="row-op">
@@ -6655,7 +6652,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
             </div>
             <div class="list-body">
-              <demo-vxe-grid ref="cplGridRef" :columns="CPL_COLUMNS" :data="cplPagedData" v-model:selectedIds="cplSelectedIds">
+              <demo-vxe-grid ref="cplGridRef" :columns="CPL_COLUMNS" :data="cplPagedData" :selected-ids="cplSelectedIds" @update:selected-ids="cplSelectedIds = $event">
                 <template #cpl_enabled="{ row }"><span :class="row.enabled==='启用'?'tag tag-g':'tag tag-gr'">{{ row.enabled }}</span></template>
                 <template #cpl_row_op="{ row }">
                   <div class="row-op">
@@ -6689,7 +6686,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <el-button size="small" type="danger" :disabled="!cplItemSelectedIds.length" @click="onCplBatchDeleteItems">批量删除</el-button>
             </div>
             <div class="list-body" style="padding:0;min-height:200px">
-              <demo-vxe-grid ref="cplItemGridRef" :columns="CPL_ITEM_COLUMNS" :data="cplFormItems" v-model:selectedIds="cplItemSelectedIds"></demo-vxe-grid>
+              <demo-vxe-grid ref="cplItemGridRef" :columns="CPL_ITEM_COLUMNS" :data="cplFormItems" :selected-ids="cplItemSelectedIds" @update:selected-ids="cplItemSelectedIds = $event"></demo-vxe-grid>
             </div>
             <template #footer>
               <el-button @click="cplFormVisible = false">取消</el-button>
@@ -7093,6 +7090,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               :page-sizes="[10,20,50,100]"
               layout="total,sizes,prev,pager,next,jumper"
               :total="cylValveFiltered.length">
+              <template #total="{ total }">共 {{ total }} 条记录</template>
             </el-pagination>
           </div>
         </div>
@@ -11512,7 +11510,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
   </el-dialog>
 
         <!-- 阀门档案-不锈钢 -->
-        <div class="page-panel" v-else-if="currentMenu === 'valvess'">
+        <div class="page-panel" v-if="currentMenu === 'valvess'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="阀门档案-不锈钢" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11527,12 +11525,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="vsPagedData" :columns="vsColumns" :selected-ids="vsSelectedIds" @update:selected-ids="vsSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #vs_row_actions="{'{'} row }"><el-button link type="primary" @click="onVsEdit(row)">编辑</el-button><el-button link type="primary" @click="onVsDetail(row)">详情</el-button><el-button link type="danger" @click="onVsDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #vs_row_actions="{ row }">
+<el-button link type="primary" @click="onVsEdit(row)">编辑</el-button><el-button link type="primary" @click="onVsDetail(row)">详情</el-button><el-button link type="danger" @click="onVsDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="vsPage" v-model:page-size="vsPageSize" :total="vsFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11543,7 +11543,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="vsDialogVisible = false">取消</el-button><el-button type="primary" :loading="vsSubmitting" @click="onVsFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 阀门档案-气瓶 -->
-        <div class="page-panel" v-else-if="currentMenu === 'valvecylinder'">
+        <div class="page-panel" v-if="currentMenu === 'valvecylinder'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="阀门档案-气瓶" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11558,12 +11558,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="vcPagedData" :columns="vcColumns" :selected-ids="vcSelectedIds" @update:selected-ids="vcSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #vc_row_actions="{'{'} row }"><el-button link type="primary" @click="onVcEdit(row)">编辑</el-button><el-button link type="primary" @click="onVcDetail(row)">详情</el-button><el-button link type="danger" @click="onVcDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #vc_row_actions="{ row }">
+<el-button link type="primary" @click="onVcEdit(row)">编辑</el-button><el-button link type="primary" @click="onVcDetail(row)">详情</el-button><el-button link type="danger" @click="onVcDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="vcPage" v-model:page-size="vcPageSize" :total="vcFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11574,7 +11576,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="vcDialogVisible = false">取消</el-button><el-button type="primary" :loading="vcSubmitting" @click="onVcFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 年检预警 -->
-        <div class="page-panel" v-else-if="currentMenu === 'annualwarning'">
+        <div class="page-panel" v-if="currentMenu === 'annualwarning'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="年检预警" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11589,13 +11591,15 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="awPagedData" :columns="awColumns" :selected-ids="awSelectedIds" @update:selected-ids="awSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
 <template #aw_enable_status="{ row }"><el-tag :type="row.enableStatus === '启用' ? 'success' : 'danger'">{{ row.enableStatus }}</el-tag></template>
-                <template #aw_row_actions="{'{'} row }"><el-button link type="primary" @click="onAwEdit(row)">编辑</el-button><el-button link type="primary" @click="onAwDetail(row)">详情</el-button><el-button link type="danger" @click="onAwDelete(row)">删除</el-button></template>
+                <template #aw_row_actions="{ row }">
+<el-button link type="primary" @click="onAwEdit(row)">编辑</el-button><el-button link type="primary" @click="onAwDetail(row)">详情</el-button><el-button link type="danger" @click="onAwDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="awPage" v-model:page-size="awPageSize" :total="awFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11606,7 +11610,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="awDialogVisible = false">取消</el-button><el-button type="primary" :loading="awSubmitting" @click="onAwFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 瓶框档案 -->
-        <div class="page-panel" v-else-if="currentMenu === 'bottleframe'">
+        <div class="page-panel" v-if="currentMenu === 'bottleframe'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="瓶框档案" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11621,12 +11625,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="bfPagedData" :columns="bfColumns" :selected-ids="bfSelectedIds" @update:selected-ids="bfSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #bf_row_actions="{'{'} row }"><el-button link type="primary" @click="onBfEdit(row)">编辑</el-button><el-button link type="primary" @click="onBfDetail(row)">详情</el-button><el-button link type="danger" @click="onBfDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #bf_row_actions="{ row }">
+<el-button link type="primary" @click="onBfEdit(row)">编辑</el-button><el-button link type="primary" @click="onBfDetail(row)">详情</el-button><el-button link type="danger" @click="onBfDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="bfPage" v-model:page-size="bfPageSize" :total="bfFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11637,7 +11643,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="bfDialogVisible = false">取消</el-button><el-button type="primary" :loading="bfSubmitting" @click="onBfFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 钢瓶工序 -->
-        <div class="page-panel" v-else-if="currentMenu === 'cylinderprocess'">
+        <div class="page-panel" v-if="currentMenu === 'cylinderprocess'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="钢瓶工序" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11652,14 +11658,16 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="cpPagedData" :columns="cpColumns" :selected-ids="cpSelectedIds" @update:selected-ids="cpSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
 <template #cp_sync="{ row }"><el-tag :type="row.syncStatus === '已同步' ? 'success' : 'warning'">{{ row.syncStatus }}</el-tag></template>
 <template #cp_enabled="{ row }"><el-tag :type="row.enabled === '启用' ? 'success' : 'danger'">{{ row.enabled }}</el-tag></template>
-                <template #cp_row_actions="{'{'} row }"><el-button link type="primary" @click="onCpEdit(row)">编辑</el-button><el-button link type="primary" @click="onCpDetail(row)">详情</el-button><el-button link type="danger" @click="onCpDelete(row)">删除</el-button></template>
+                <template #cp_row_actions="{ row }">
+<el-button link type="primary" @click="onCpEdit(row)">编辑</el-button><el-button link type="primary" @click="onCpDetail(row)">详情</el-button><el-button link type="danger" @click="onCpDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="cpPage" v-model:page-size="cpPageSize" :total="cpFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11670,7 +11678,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="cpDialogVisible = false">取消</el-button><el-button type="primary" :loading="cpSubmitting" @click="onCpFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 钢瓶工艺 -->
-        <div class="page-panel" v-else-if="currentMenu === 'cylindercraft'">
+        <div class="page-panel" v-if="currentMenu === 'cylindercraft'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="钢瓶工艺" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11685,12 +11693,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="ccPagedData" :columns="ccColumns" :selected-ids="ccSelectedIds" @update:selected-ids="ccSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #cc_row_actions="{'{'} row }"><el-button link type="primary" @click="onCcEdit(row)">编辑</el-button><el-button link type="primary" @click="onCcDetail(row)">详情</el-button><el-button link type="danger" @click="onCcDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #cc_row_actions="{ row }">
+<el-button link type="primary" @click="onCcEdit(row)">编辑</el-button><el-button link type="primary" @click="onCcDetail(row)">详情</el-button><el-button link type="danger" @click="onCcDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="ccPage" v-model:page-size="ccPageSize" :total="ccFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11701,7 +11711,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="ccDialogVisible = false">取消</el-button><el-button type="primary" :loading="ccSubmitting" @click="onCcFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 流水外包材档案 -->
-        <div class="page-panel" v-else-if="currentMenu === 'flowouterpack'">
+        <div class="page-panel" v-if="currentMenu === 'flowouterpack'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="流水外包材档案" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11716,12 +11726,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="foPagedData" :columns="foColumns" :selected-ids="foSelectedIds" @update:selected-ids="foSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #fo_row_actions="{'{'} row }"><el-button link type="primary" @click="onFoEdit(row)">编辑</el-button><el-button link type="primary" @click="onFoDetail(row)">详情</el-button><el-button link type="danger" @click="onFoDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #fo_row_actions="{ row }">
+<el-button link type="primary" @click="onFoEdit(row)">编辑</el-button><el-button link type="primary" @click="onFoDetail(row)">详情</el-button><el-button link type="danger" @click="onFoDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="foPage" v-model:page-size="foPageSize" :total="foFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11732,7 +11744,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="foDialogVisible = false">取消</el-button><el-button type="primary" :loading="foSubmitting" @click="onFoFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 固定外包材档案 -->
-        <div class="page-panel" v-else-if="currentMenu === 'fixedouterpack'">
+        <div class="page-panel" v-if="currentMenu === 'fixedouterpack'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="固定外包材档案" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11747,12 +11759,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="fpPagedData" :columns="fpColumns" :selected-ids="fpSelectedIds" @update:selected-ids="fpSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #fp_row_actions="{'{'} row }"><el-button link type="primary" @click="onFpEdit(row)">编辑</el-button><el-button link type="primary" @click="onFpDetail(row)">详情</el-button><el-button link type="danger" @click="onFpDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #fp_row_actions="{ row }">
+<el-button link type="primary" @click="onFpEdit(row)">编辑</el-button><el-button link type="primary" @click="onFpDetail(row)">详情</el-button><el-button link type="danger" @click="onFpDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="fpPage" v-model:page-size="fpPageSize" :total="fpFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11763,7 +11777,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="fpDialogVisible = false">取消</el-button><el-button type="primary" :loading="fpSubmitting" @click="onFpFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 生产班组 -->
-        <div class="page-panel" v-else-if="currentMenu === 'prodteam'">
+        <div class="page-panel" v-if="currentMenu === 'prodteam'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="生产班组" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11778,13 +11792,15 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="ptPagedData" :columns="ptColumns" :selected-ids="ptSelectedIds" @update:selected-ids="ptSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
 <template #pt_enable_status="{ row }"><el-tag :type="row.enableStatus === '启用' ? 'success' : 'danger'">{{ row.enableStatus }}</el-tag></template>
-                <template #pt_row_actions="{'{'} row }"><el-button link type="primary" @click="onPtEdit(row)">编辑</el-button><el-button link type="primary" @click="onPtDetail(row)">详情</el-button><el-button link type="danger" @click="onPtDelete(row)">删除</el-button></template>
+                <template #pt_row_actions="{ row }">
+<el-button link type="primary" @click="onPtEdit(row)">编辑</el-button><el-button link type="primary" @click="onPtDetail(row)">详情</el-button><el-button link type="danger" @click="onPtDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="ptPage" v-model:page-size="ptPageSize" :total="ptFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11795,7 +11811,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="ptDialogVisible = false">取消</el-button><el-button type="primary" :loading="ptSubmitting" @click="onPtFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 生产人员 -->
-        <div class="page-panel" v-else-if="currentMenu === 'prodperson'">
+        <div class="page-panel" v-if="currentMenu === 'prodperson'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="生产人员" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11810,12 +11826,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="ppPagedData" :columns="ppColumns" :selected-ids="ppSelectedIds" @update:selected-ids="ppSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #pp_row_actions="{'{'} row }"><el-button link type="primary" @click="onPpEdit(row)">编辑</el-button><el-button link type="primary" @click="onPpDetail(row)">详情</el-button><el-button link type="danger" @click="onPpDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #pp_row_actions="{ row }">
+<el-button link type="primary" @click="onPpEdit(row)">编辑</el-button><el-button link type="primary" @click="onPpDetail(row)">详情</el-button><el-button link type="danger" @click="onPpDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="ppPage" v-model:page-size="ppPageSize" :total="ppFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11826,7 +11844,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="ppDialogVisible = false">取消</el-button><el-button type="primary" :loading="ppSubmitting" @click="onPpFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 车间 -->
-        <div class="page-panel" v-else-if="currentMenu === 'workshop'">
+        <div class="page-panel" v-if="currentMenu === 'workshop'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="车间" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11841,12 +11859,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="wsPagedData" :columns="wsColumns" :selected-ids="wsSelectedIds" @update:selected-ids="wsSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #ws_row_actions="{'{'} row }"><el-button link type="primary" @click="onWsEdit(row)">编辑</el-button><el-button link type="primary" @click="onWsDetail(row)">详情</el-button><el-button link type="danger" @click="onWsDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #ws_row_actions="{ row }">
+<el-button link type="primary" @click="onWsEdit(row)">编辑</el-button><el-button link type="primary" @click="onWsDetail(row)">详情</el-button><el-button link type="danger" @click="onWsDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="wsPage" v-model:page-size="wsPageSize" :total="wsFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11857,7 +11877,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="wsDialogVisible = false">取消</el-button><el-button type="primary" :loading="wsSubmitting" @click="onWsFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 产线 -->
-        <div class="page-panel" v-else-if="currentMenu === 'productionline'">
+        <div class="page-panel" v-if="currentMenu === 'productionline'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="产线" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11872,12 +11892,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="plPagedData" :columns="plColumns" :selected-ids="plSelectedIds" @update:selected-ids="plSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #pl_row_actions="{'{'} row }"><el-button link type="primary" @click="onPlEdit(row)">编辑</el-button><el-button link type="primary" @click="onPlDetail(row)">详情</el-button><el-button link type="danger" @click="onPlDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #pl_row_actions="{ row }">
+<el-button link type="primary" @click="onPlEdit(row)">编辑</el-button><el-button link type="primary" @click="onPlDetail(row)">详情</el-button><el-button link type="danger" @click="onPlDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="plPage" v-model:page-size="plPageSize" :total="plFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11888,7 +11910,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="plDialogVisible = false">取消</el-button><el-button type="primary" :loading="plSubmitting" @click="onPlFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 线边仓 -->
-        <div class="page-panel" v-else-if="currentMenu === 'linewarehouse'">
+        <div class="page-panel" v-if="currentMenu === 'linewarehouse'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="线边仓" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11903,12 +11925,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="lwPagedData" :columns="lwColumns" :selected-ids="lwSelectedIds" @update:selected-ids="lwSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #lw_row_actions="{'{'} row }"><el-button link type="primary" @click="onLwEdit(row)">编辑</el-button><el-button link type="primary" @click="onLwDetail(row)">详情</el-button><el-button link type="danger" @click="onLwDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #lw_row_actions="{ row }">
+<el-button link type="primary" @click="onLwEdit(row)">编辑</el-button><el-button link type="primary" @click="onLwDetail(row)">详情</el-button><el-button link type="danger" @click="onLwDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="lwPage" v-model:page-size="lwPageSize" :total="lwFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11919,7 +11943,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="lwDialogVisible = false">取消</el-button><el-button type="primary" :loading="lwSubmitting" @click="onLwFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 库存预警 -->
-        <div class="page-panel" v-else-if="currentMenu === 'prodstockwarning'">
+        <div class="page-panel" v-if="currentMenu === 'prodstockwarning'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="库存预警" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11934,12 +11958,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="psPagedData" :columns="psColumns" :selected-ids="psSelectedIds" @update:selected-ids="psSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #ps_row_actions="{'{'} row }"><el-button link type="primary" @click="onPsEdit(row)">编辑</el-button><el-button link type="primary" @click="onPsDetail(row)">详情</el-button><el-button link type="danger" @click="onPsDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #ps_row_actions="{ row }">
+<el-button link type="primary" @click="onPsEdit(row)">编辑</el-button><el-button link type="primary" @click="onPsDetail(row)">详情</el-button><el-button link type="danger" @click="onPsDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="psPage" v-model:page-size="psPageSize" :total="psFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11950,7 +11976,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="psDialogVisible = false">取消</el-button><el-button type="primary" :loading="psSubmitting" @click="onPsFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 物料清单 -->
-        <div class="page-panel" v-else-if="currentMenu === 'bom'">
+        <div class="page-panel" v-if="currentMenu === 'bom'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="物料清单" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11965,12 +11991,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="bomPagedData" :columns="bomColumns" :selected-ids="bomSelectedIds" @update:selected-ids="bomSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #bom_row_actions="{'{'} row }"><el-button link type="primary" @click="onBomEdit(row)">编辑</el-button><el-button link type="primary" @click="onBomDetail(row)">详情</el-button><el-button link type="danger" @click="onBomDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #bom_row_actions="{ row }">
+<el-button link type="primary" @click="onBomEdit(row)">编辑</el-button><el-button link type="primary" @click="onBomDetail(row)">详情</el-button><el-button link type="danger" @click="onBomDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="bomPage" v-model:page-size="bomPageSize" :total="bomFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -11981,7 +12009,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="bomDialogVisible = false">取消</el-button><el-button type="primary" :loading="bomSubmitting" @click="onBomFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 生产工序 -->
-        <div class="page-panel" v-else-if="currentMenu === 'prodprocess'">
+        <div class="page-panel" v-if="currentMenu === 'prodprocess'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="生产工序" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -11996,12 +12024,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="prPagedData" :columns="prColumns" :selected-ids="prSelectedIds" @update:selected-ids="prSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #pr_row_actions="{'{'} row }"><el-button link type="primary" @click="onPrEdit(row)">编辑</el-button><el-button link type="primary" @click="onPrDetail(row)">详情</el-button><el-button link type="danger" @click="onPrDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #pr_row_actions="{ row }">
+<el-button link type="primary" @click="onPrEdit(row)">编辑</el-button><el-button link type="primary" @click="onPrDetail(row)">详情</el-button><el-button link type="danger" @click="onPrDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="prPage" v-model:page-size="prPageSize" :total="prFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12012,7 +12042,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="prDialogVisible = false">取消</el-button><el-button type="primary" :loading="prSubmitting" @click="onPrFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 生产工艺 -->
-        <div class="page-panel" v-else-if="currentMenu === 'prodcraft'">
+        <div class="page-panel" v-if="currentMenu === 'prodcraft'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="生产工艺" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12027,12 +12057,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="pcPagedData" :columns="pcColumns" :selected-ids="pcSelectedIds" @update:selected-ids="pcSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #pc_row_actions="{'{'} row }"><el-button link type="primary" @click="onPcEdit(row)">编辑</el-button><el-button link type="primary" @click="onPcDetail(row)">详情</el-button><el-button link type="danger" @click="onPcDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #pc_row_actions="{ row }">
+<el-button link type="primary" @click="onPcEdit(row)">编辑</el-button><el-button link type="primary" @click="onPcDetail(row)">详情</el-button><el-button link type="danger" @click="onPcDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="pcPage" v-model:page-size="pcPageSize" :total="pcFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12043,7 +12075,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="pcDialogVisible = false">取消</el-button><el-button type="primary" :loading="pcSubmitting" @click="onPcFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 谱图文件 -->
-        <div class="page-panel" v-else-if="currentMenu === 'spectrumfile'">
+        <div class="page-panel" v-if="currentMenu === 'spectrumfile'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="谱图文件" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12058,12 +12090,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="sfPagedData" :columns="sfColumns" :selected-ids="sfSelectedIds" @update:selected-ids="sfSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #sf_row_actions="{'{'} row }"><el-button link type="primary" @click="onSfEdit(row)">编辑</el-button><el-button link type="primary" @click="onSfDetail(row)">详情</el-button><el-button link type="danger" @click="onSfDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #sf_row_actions="{ row }">
+<el-button link type="primary" @click="onSfEdit(row)">编辑</el-button><el-button link type="primary" @click="onSfDetail(row)">详情</el-button><el-button link type="danger" @click="onSfDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="sfPage" v-model:page-size="sfPageSize" :total="sfFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12074,7 +12108,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="sfDialogVisible = false">取消</el-button><el-button type="primary" :loading="sfSubmitting" @click="onSfFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 检验台账 -->
-        <div class="page-panel" v-else-if="currentMenu === 'inspectledger'">
+        <div class="page-panel" v-if="currentMenu === 'inspectledger'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="检验台账" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12089,12 +12123,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="ilPagedData" :columns="ilColumns" :selected-ids="ilSelectedIds" @update:selected-ids="ilSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #il_row_actions="{'{'} row }"><el-button link type="primary" @click="onIlEdit(row)">编辑</el-button><el-button link type="primary" @click="onIlDetail(row)">详情</el-button><el-button link type="danger" @click="onIlDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #il_row_actions="{ row }">
+<el-button link type="primary" @click="onIlEdit(row)">编辑</el-button><el-button link type="primary" @click="onIlDetail(row)">详情</el-button><el-button link type="danger" @click="onIlDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="ilPage" v-model:page-size="ilPageSize" :total="ilFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12105,7 +12141,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="ilDialogVisible = false">取消</el-button><el-button type="primary" :loading="ilSubmitting" @click="onIlFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 数据录入 -->
-        <div class="page-panel" v-else-if="currentMenu === 'dataentry'">
+        <div class="page-panel" v-if="currentMenu === 'dataentry'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="数据录入" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12120,12 +12156,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="dePagedData" :columns="deColumns" :selected-ids="deSelectedIds" @update:selected-ids="deSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #de_row_actions="{'{'} row }"><el-button link type="primary" @click="onDeEdit(row)">编辑</el-button><el-button link type="primary" @click="onDeDetail(row)">详情</el-button><el-button link type="danger" @click="onDeDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #de_row_actions="{ row }">
+<el-button link type="primary" @click="onDeEdit(row)">编辑</el-button><el-button link type="primary" @click="onDeDetail(row)">详情</el-button><el-button link type="danger" @click="onDeDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="dePage" v-model:page-size="dePageSize" :total="deFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12136,7 +12174,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="deDialogVisible = false">取消</el-button><el-button type="primary" :loading="deSubmitting" @click="onDeFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 报检单 -->
-        <div class="page-panel" v-else-if="currentMenu === 'inspectapply'">
+        <div class="page-panel" v-if="currentMenu === 'inspectapply'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="报检单" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12151,12 +12189,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="ipPagedData" :columns="ipColumns" :selected-ids="ipSelectedIds" @update:selected-ids="ipSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #ip_row_actions="{'{'} row }"><el-button link type="primary" @click="onIpEdit(row)">编辑</el-button><el-button link type="primary" @click="onIpDetail(row)">详情</el-button><el-button link type="danger" @click="onIpDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #ip_row_actions="{ row }">
+<el-button link type="primary" @click="onIpEdit(row)">编辑</el-button><el-button link type="primary" @click="onIpDetail(row)">详情</el-button><el-button link type="danger" @click="onIpDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="ipPage" v-model:page-size="ipPageSize" :total="ipFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12167,7 +12207,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="ipDialogVisible = false">取消</el-button><el-button type="primary" :loading="ipSubmitting" @click="onIpFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 待复核 -->
-        <div class="page-panel" v-else-if="currentMenu === 'pendingreview'">
+        <div class="page-panel" v-if="currentMenu === 'pendingreview'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="待复核" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12182,12 +12222,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="prvPagedData" :columns="prvColumns" :selected-ids="prvSelectedIds" @update:selected-ids="prvSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #prv_row_actions="{'{'} row }"><el-button link type="primary" @click="onPrvEdit(row)">编辑</el-button><el-button link type="primary" @click="onPrvDetail(row)">详情</el-button><el-button link type="danger" @click="onPrvDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #prv_row_actions="{ row }">
+<el-button link type="primary" @click="onPrvEdit(row)">编辑</el-button><el-button link type="primary" @click="onPrvDetail(row)">详情</el-button><el-button link type="danger" @click="onPrvDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="prvPage" v-model:page-size="prvPageSize" :total="prvFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12198,7 +12240,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="prvDialogVisible = false">取消</el-button><el-button type="primary" :loading="prvSubmitting" @click="onPrvFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 待取样 -->
-        <div class="page-panel" v-else-if="currentMenu === 'pendingsampletask'">
+        <div class="page-panel" v-if="currentMenu === 'pendingsampletask'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="待取样" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12213,12 +12255,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="pstPagedData" :columns="pstColumns" :selected-ids="pstSelectedIds" @update:selected-ids="pstSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #pst_row_actions="{'{'} row }"><el-button link type="primary" @click="onPstEdit(row)">编辑</el-button><el-button link type="primary" @click="onPstDetail(row)">详情</el-button><el-button link type="danger" @click="onPstDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #pst_row_actions="{ row }">
+<el-button link type="primary" @click="onPstEdit(row)">编辑</el-button><el-button link type="primary" @click="onPstDetail(row)">详情</el-button><el-button link type="danger" @click="onPstDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="pstPage" v-model:page-size="pstPageSize" :total="pstFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12229,7 +12273,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="pstDialogVisible = false">取消</el-button><el-button type="primary" :loading="pstSubmitting" @click="onPstFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 加样申请 -->
-        <div class="page-panel" v-else-if="currentMenu === 'extrasampleadd'">
+        <div class="page-panel" v-if="currentMenu === 'extrasampleadd'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="加样申请" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12244,12 +12288,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="esPagedData" :columns="esColumns" :selected-ids="esSelectedIds" @update:selected-ids="esSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #es_row_actions="{'{'} row }"><el-button link type="primary" @click="onEsEdit(row)">编辑</el-button><el-button link type="primary" @click="onEsDetail(row)">详情</el-button><el-button link type="danger" @click="onEsDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #es_row_actions="{ row }">
+<el-button link type="primary" @click="onEsEdit(row)">编辑</el-button><el-button link type="primary" @click="onEsDetail(row)">详情</el-button><el-button link type="danger" @click="onEsDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="esPage" v-model:page-size="esPageSize" :total="esFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12260,7 +12306,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="esDialogVisible = false">取消</el-button><el-button type="primary" :loading="esSubmitting" @click="onEsFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 样品列表 -->
-        <div class="page-panel" v-else-if="currentMenu === 'labsample'">
+        <div class="page-panel" v-if="currentMenu === 'labsample'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="样品列表" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12275,12 +12321,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="lsPagedData" :columns="lsColumns" :selected-ids="lsSelectedIds" @update:selected-ids="lsSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #ls_row_actions="{'{'} row }"><el-button link type="primary" @click="onLsEdit(row)">编辑</el-button><el-button link type="primary" @click="onLsDetail(row)">详情</el-button><el-button link type="danger" @click="onLsDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #ls_row_actions="{ row }">
+<el-button link type="primary" @click="onLsEdit(row)">编辑</el-button><el-button link type="primary" @click="onLsDetail(row)">详情</el-button><el-button link type="danger" @click="onLsDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="lsPage" v-model:page-size="lsPageSize" :total="lsFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12291,7 +12339,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="lsDialogVisible = false">取消</el-button><el-button type="primary" :loading="lsSubmitting" @click="onLsFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 规则设置 -->
-        <div class="page-panel" v-else-if="currentMenu === 'spcrulelist'">
+        <div class="page-panel" v-if="currentMenu === 'spcrulelist'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="规则设置" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12306,12 +12354,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="srPagedData" :columns="srColumns" :selected-ids="srSelectedIds" @update:selected-ids="srSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #sr_row_actions="{'{'} row }"><el-button link type="primary" @click="onSrEdit(row)">编辑</el-button><el-button link type="primary" @click="onSrDetail(row)">详情</el-button><el-button link type="danger" @click="onSrDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #sr_row_actions="{ row }">
+<el-button link type="primary" @click="onSrEdit(row)">编辑</el-button><el-button link type="primary" @click="onSrDetail(row)">详情</el-button><el-button link type="danger" @click="onSrDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="srPage" v-model:page-size="srPageSize" :total="srFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12322,7 +12372,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="srDialogVisible = false">取消</el-button><el-button type="primary" :loading="srSubmitting" @click="onSrFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 标签数据源 -->
-        <div class="page-panel" v-else-if="currentMenu === 'labeldatasource'">
+        <div class="page-panel" v-if="currentMenu === 'labeldatasource'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="标签数据源" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12337,12 +12387,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="ldsPagedData" :columns="ldsColumns" :selected-ids="ldsSelectedIds" @update:selected-ids="ldsSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #lds_row_actions="{'{'} row }"><el-button link type="primary" @click="onLdsEdit(row)">编辑</el-button><el-button link type="primary" @click="onLdsDetail(row)">详情</el-button><el-button link type="danger" @click="onLdsDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #lds_row_actions="{ row }">
+<el-button link type="primary" @click="onLdsEdit(row)">编辑</el-button><el-button link type="primary" @click="onLdsDetail(row)">详情</el-button><el-button link type="danger" @click="onLdsDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="ldsPage" v-model:page-size="ldsPageSize" :total="ldsFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12353,7 +12405,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="ldsDialogVisible = false">取消</el-button><el-button type="primary" :loading="ldsSubmitting" @click="onLdsFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 标签配置 -->
-        <div class="page-panel" v-else-if="currentMenu === 'labelconfig'">
+        <div class="page-panel" v-if="currentMenu === 'labelconfig'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="标签配置" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12368,12 +12420,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="lcPagedData" :columns="lcColumns" :selected-ids="lcSelectedIds" @update:selected-ids="lcSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #lc_row_actions="{'{'} row }"><el-button link type="primary" @click="onLcEdit(row)">编辑</el-button><el-button link type="primary" @click="onLcDetail(row)">详情</el-button><el-button link type="danger" @click="onLcDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #lc_row_actions="{ row }">
+<el-button link type="primary" @click="onLcEdit(row)">编辑</el-button><el-button link type="primary" @click="onLcDetail(row)">详情</el-button><el-button link type="danger" @click="onLcDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="lcPage" v-model:page-size="lcPageSize" :total="lcFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12384,7 +12438,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <template #footer><el-button @click="lcDialogVisible = false">取消</el-button><el-button type="primary" :loading="lcSubmitting" @click="onLcFormSave">确认</el-button></template>
         </el-dialog>
         <!-- 打印任务 -->
-        <div class="page-panel" v-else-if="currentMenu === 'printtask'">
+        <div class="page-panel" v-if="currentMenu === 'printtask'">
           <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="打印任务" /></el-tabs></div>
           <section class="query-area">
             <div class="query-area__row">
@@ -12399,12 +12453,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="lptPagedData" :columns="lptColumns" :selected-ids="lptSelectedIds" @update:selected-ids="lptSelectedIds = $event">
-                <template #dash="{'{'} row, column }"><span>{{ row[column.field] || '—' }}</span></template>
-                <template #lpt_row_actions="{'{'} row }"><el-button link type="primary" @click="onLptEdit(row)">编辑</el-button><el-button link type="primary" @click="onLptDetail(row)">详情</el-button><el-button link type="danger" @click="onLptDelete(row)">删除</el-button></template>
+                <template #dash="{ row, column }">
+<span>{{ row[column.field] || '—' }}</span></template>
+                <template #lpt_row_actions="{ row }">
+<el-button link type="primary" @click="onLptEdit(row)">编辑</el-button><el-button link type="primary" @click="onLptDetail(row)">详情</el-button><el-button link type="danger" @click="onLptDelete(row)">删除</el-button></template>
               </demo-vxe-grid>
               <div class="list-pager">
                 <el-pagination v-model:current-page="lptPage" v-model:page-size="lptPageSize" :total="lptFiltered.length" :page-sizes="[10,20,50,100]" layout="prev,pager,next,sizes,jumper,->,total">
-                  <template #total="{'{'} total }">共 {{ total }} 条记录</template>
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
             </div>
@@ -12416,7 +12472,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </el-dialog>
 </div>
 
-<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 <script src="https://unpkg.com/element-plus/dist/locale/zh-cn.min.js"></script>
 <script src="https://unpkg.com/element-plus"></script>
 <script src="https://cdn.jsdelivr.net/npm/xe-utils/dist/xe-utils.umd.min.js"></script>
@@ -17198,10 +17254,25 @@ const WMS_EMPTY_PACK_MENU_KEYS = ['emptypackout'];
 const FIXED_PACK_MENU_KEYS = ['barrelarchive', 'tankerarchive', 'tankarchive', 'ssbottlearchive', 'cylinderarchive'];
 const PACK_ARCHIVE_MENU_KEYS = ['serialarchive', ...FIXED_PACK_MENU_KEYS];
 /* ── CYLINDER-MENU CONSTANTS ── */
+const QUALITY_MENU_KEYS = ['inspectautoinspect', 'spectrumfile', 'inspectledger', 'dataentry', 'inspectapply', 'pendingreview', 'pendingsampletask', 'extrasampleadd', 'inspectdoc', 'extrasample', 'pendingsample', 'sampleledger', 'dataentrybysample'];
+const OUTER_PACK_MENU_KEYS = ['flowouterpack', 'fixedouterpack'];
+const PACK_OTHER_MENU_KEYS = ['appinfoconfig', 'packprocess', 'packcraft'];
+const CYLINDER_DATA_MENU_KEYS = ['valvess', 'valvecylinder', 'annualwarning', 'bottleframe', 'cylinderprocess', 'cylindercraft'];
+const PROD_DATA_MENU_KEYS = ['prodteam', 'prodperson', 'workshop', 'productionline', 'linewarehouse', 'prodstockwarning', 'bom', 'prodprocess', 'prodcraft'];
+const LAB_DATA_MENU_KEYS = ['labsample'];
+const PACK_MENU_KEYS = [...PACK_ARCHIVE_MENU_KEYS, ...PACK_OTHER_MENU_KEYS];
+const CONTAINER_MENU_KEYS = [...PACK_MENU_KEYS, ...CYLINDER_DATA_MENU_KEYS, ...OUTER_PACK_MENU_KEYS, ...PROD_DATA_MENU_KEYS, ...QUALITY_MENU_KEYS, ...LAB_DATA_MENU_KEYS];
+const ORDER_MENU_KEYS = ['purchaseorder', 'salesorder'];
+const DEMO_MENU_ALIASES = { blibraryinspect: 'inspectdoc', blibraryledger: 'sampleledger' };
+const LOWCODE_MENU_KEYS = ['formdatasource', 'formdesigner'];
+const CAPTURE_DATA_MENU_KEYS = ['capturepoint', 'captureitem', 'captureplan'];
+const LABEL_CONFIG_MENU_KEYS = ['labeldatasource', 'labelconfig', 'printtask'];
+const BASIC_DATA_MENU_KEYS = ['material', 'matunitconv', 'customer', 'supplier', 'unit', 'dict'];
 const DEMO_STUB_MENU_KEYS = ['formdatasource', 'appinfoconfig', 'packprocess', 'packcraft'];
 
 
 // ====== 钢瓶管理：钢瓶流转履历 ======
+const SEED_CYL_FLOW = [{id:'cf1',barcode:'GP20250501',cylNo:'GP-2025-001',bizType:'充装',bizName:'充装工单',docNo:'CZ20250501001',batchNo:'CZ20250501B01',custInfo:'XX科技（销售备货）',operator:'张操作工',operateAt:'2025-05-10 08:30:00'},{id:'cf2',barcode:'GP20250501',cylNo:'GP-2025-001',bizType:'包装',bizName:'包装工单',docNo:'BZ20250502001',batchNo:'',custInfo:'XX科技（销售备货）',operator:'李操作工',operateAt:'2025-05-12 14:20:00'},{id:'cf3',barcode:'GP20250502',cylNo:'GP-2025-002',bizType:'处理',bizName:'处理工单',docNo:'CL20250601001',batchNo:'',custInfo:'内部流转（厂内备货）',operator:'王操作工',operateAt:'2025-06-01 09:00:00'},{id:'cf4',barcode:'GP20250503',cylNo:'GP-2025-003',bizType:'年检',bizName:'年检工单',docNo:'NJ20250605001',batchNo:'',custInfo:'',operator:'赵操作工',operateAt:'2025-06-05 11:00:00'},{id:'cf5',barcode:'GP20250504',cylNo:'GP-2025-004',bizType:'拆装',bizName:'阀门拆装工单',docNo:'CZ20250608001',batchNo:'',custInfo:'内部流转（厂内备货）',operator:'钱操作工',operateAt:'2025-06-08 16:00:00'},{id:'cf6',barcode:'GP20250505',cylNo:'GP-2025-005',bizType:'报废',bizName:'报废工单',docNo:'BF20250610001',batchNo:'',custInfo:'',operator:'孙操作工',operateAt:'2025-06-10 10:30:00'},{id:'cf7',barcode:'GP20250506',cylNo:'GP-2025-006',bizType:'回拔',bizName:'回拔工单',docNo:'HB20250612001',batchNo:'',custInfo:'XX科技（销售备货）',operator:'周操作工',operateAt:'2025-06-12 13:00:00'}];
 const cylFlowTableData = usePersistedRef('cylFlow', SEED_CYL_FLOW);
 const cylFlowQuery = reactive({ barcode:'',cylNo:'',bizType:'',docNo:'',custInfo:'' });
 const cylFlowFiltered = computed(() => {
@@ -17232,7 +17303,6 @@ const CYL_FLOW_BIZ_TYPES = ['充装','包装','回拔','处理','年检','报废
 const CYL_FLOW_BIZ_TYPE_TAG = {'充装':'tag-b','包装':'tag-g','回拔':'tag-o','处理':'tag-p','年检':'tag-c','报废':'tag-r','拆装':'tag-gr'};
 const DEV_NOTES_CYL_FLOW = ['钢瓶流转履历由系统自动记录，不提供手动新增/编辑/删除功能。','每当钢瓶完成一次业务操作，系统自动新增一条流转记录。','列表默认按操作时间倒序排列，最近操作在前。','支持通过关联查询弹窗查看关联单据的详情信息。'];
 const CYL_FLOW_COLUMNS = [{type:'seq',title:'序号',width:60},{field:'barcode',title:'条码号',width:140,showOverflow:'tooltip'},{field:'cylNo',title:'钢瓶编号',width:140,showOverflow:'tooltip'},{field:'bizType',title:'业务类型',width:110,slots:{default:'cylflow_biztype'}},{field:'bizName',title:'业务名称',width:160,showOverflow:'tooltip'},{field:'docNo',title:'单号',width:160,slots:{default:'cylflow_docno'},showOverflow:'tooltip'},{field:'batchNo',title:'批号',width:140,slots:{default:'dash'},showOverflow:'tooltip'},{field:'custInfo',title:'关联客供信息',width:160,showOverflow:'tooltip'},{field:'operator',title:'操作人',width:100},{field:'operateAt',title:'操作时间',width:170},{title:'操作',width:100,fixed:'right',slots:{default:'cylflow_row_op'}}];
-const SEED_CYL_FLOW = [{id:'cf1',barcode:'GP20250501',cylNo:'GP-2025-001',bizType:'充装',bizName:'充装工单',docNo:'CZ20250501001',batchNo:'CZ20250501B01',custInfo:'XX科技（销售备货）',operator:'张操作工',operateAt:'2025-05-10 08:30:00'},{id:'cf2',barcode:'GP20250501',cylNo:'GP-2025-001',bizType:'包装',bizName:'包装工单',docNo:'BZ20250502001',batchNo:'',custInfo:'XX科技（销售备货）',operator:'李操作工',operateAt:'2025-05-12 14:20:00'},{id:'cf3',barcode:'GP20250502',cylNo:'GP-2025-002',bizType:'处理',bizName:'处理工单',docNo:'CL20250601001',batchNo:'',custInfo:'内部流转（厂内备货）',operator:'王操作工',operateAt:'2025-06-01 09:00:00'},{id:'cf4',barcode:'GP20250503',cylNo:'GP-2025-003',bizType:'年检',bizName:'年检工单',docNo:'NJ20250605001',batchNo:'',custInfo:'',operator:'赵操作工',operateAt:'2025-06-05 11:00:00'},{id:'cf5',barcode:'GP20250504',cylNo:'GP-2025-004',bizType:'拆装',bizName:'阀门拆装工单',docNo:'CZ20250608001',batchNo:'',custInfo:'内部流转（厂内备货）',operator:'钱操作工',operateAt:'2025-06-08 16:00:00'},{id:'cf6',barcode:'GP20250505',cylNo:'GP-2025-005',bizType:'报废',bizName:'报废工单',docNo:'BF20250610001',batchNo:'',custInfo:'',operator:'孙操作工',operateAt:'2025-06-10 10:30:00'},{id:'cf7',barcode:'GP20250506',cylNo:'GP-2025-006',bizType:'回拔',bizName:'回拔工单',docNo:'HB20250612001',batchNo:'',custInfo:'XX科技（销售备货）',operator:'周操作工',operateAt:'2025-06-12 13:00:00'}];
 
 // ====== 钢瓶管理：充装订单 ======
 const CYL_ORDER_STATUS_OPTIONS = [{label:'待审核',value:'pending'},{label:'已审核',value:'audited'},{label:'生产中',value:'inprog'},{label:'已完成',value:'done'},{label:'已取消',value:'cancelled'}];
@@ -24701,13 +24771,13 @@ const app = createApp({
     const epoReturnOrderTableData = usePersistedRef('emptyPackReturnOrders', SEED_EPO_RETURN_ORDERS);
     const epoPickOrderTableData = usePersistedRef('emptyPackPickOrders', SEED_EPO_PICK_ORDERS);
     const epoOrderDatas = { in: epoOrderTableData, out: epoOutOrderTableData, return: epoReturnOrderTableData, pick: epoPickOrderTableData };
-    const epoCurrentOrders = computed(() => epoOrderDatas[epoAppFlowType.value] || epoOutOrderTableData);
+    const epoCurrentOrders = computed(() => { const d = epoOrderDatas[epoAppFlowType.value] || epoOutOrderTableData; return d.value || []; });
     const epoFlowTableData = usePersistedRef('emptyPackOutFlows', SEED_EMPTY_PACK_OUT_FLOWS);
     const epoFlowTableDataIn = usePersistedRef('emptyPackInFlows', SEED_EPO_IN_FLOWS);
     const epoFlowTableDataReturn = usePersistedRef('emptyPackReturnFlows', SEED_EPO_RETURN_FLOWS);
     const epoFlowTableDataPick = usePersistedRef('emptyPackPickFlows', SEED_EPO_PICK_FLOWS);
     const epoFlowDatas = { in: epoFlowTableDataIn, out: epoFlowTableData, return: epoFlowTableDataReturn, pick: epoFlowTableDataPick };
-    const epoCurrentFlows = computed(() => epoFlowDatas[epoAppFlowType.value] || epoFlowTableData);
+    const epoCurrentFlows = computed(() => { const d = epoFlowDatas[epoAppFlowType.value] || epoFlowTableData; return d.value || []; });
     const epoActiveTab = ref('order');
     const epoFormVisible = ref(false);
     const epoOrderDetailVisible = ref(false);
@@ -24827,7 +24897,10 @@ const app = createApp({
       const invalid = epoCurrentOrders.value.filter((r) => epoOrderSelectedIds.value.includes(r.id) && !epoOrderCanEdit(r));
       if (invalid.length) { ElMessage.warning('仅待执行状态的单据可删除'); return; }
       ElMessageBox.confirm('确认是否删除', '删除确认', { type: 'warning' }).then(() => {
-        epoCurrentOrders.value = epoCurrentOrders.value.filter((r) => !epoOrderSelectedIds.value.includes(r.id));
+        if (epoAppFlowType.value === 'in') epoOrderTableData.value = epoCurrentOrders.value.filter((r) => !epoOrderSelectedIds.value.includes(r.id));
+        else if (epoAppFlowType.value === 'return') epoReturnOrderTableData.value = epoCurrentOrders.value.filter((r) => !epoOrderSelectedIds.value.includes(r.id));
+        else if (epoAppFlowType.value === 'pick') epoPickOrderTableData.value = epoCurrentOrders.value.filter((r) => !epoOrderSelectedIds.value.includes(r.id));
+        else epoOutOrderTableData.value = epoCurrentOrders.value.filter((r) => !epoOrderSelectedIds.value.includes(r.id));
         epoOrderSelectedIds.value = [];
         epoOrderPage.value = 1;
         ElMessage.success('删除成功');
@@ -28284,793 +28357,6 @@ function onAwFormSave() {
        cylAnnualDoPage, cylAnnualDoPageSize, cylAnnualDoQueryCount,
        cylAnnualDoDialogVisible, cylAnnualDoDialogMode, cylAnnualDoDialogData,
        onCylAnnualDoQuery, onCylAnnualDoAdd, onCylAnnualDoDetail, onCylAnnualDoSave,
-    ,
-      VS_COLUMNS,
-      vsColumns,
-      SEED_VS,
-      vsTableData,
-      vsQuery,
-      vsSelectedIds,
-      vsPage,
-      vsPageSize,
-      vsFiltered,
-      vsPagedData,
-      vsPageSelectedCount,
-      vsDialogVisible,
-      vsDialogMode,
-      vsFormRef,
-      emptyVsForm,
-      vsForm,
-      vsSubmitting,
-      resetVsForm,
-      onVsQuery,
-      onVsResetQuery,
-      onVsExport,
-      onVsAdd,
-      onVsEdit,
-      onVsDetail,
-      onVsDelete,
-      onVsBatchDelete,
-      onVsFormSave,
-      VC_COLUMNS,
-      vcColumns,
-      SEED_VC,
-      vcTableData,
-      vcQuery,
-      vcSelectedIds,
-      vcPage,
-      vcPageSize,
-      vcFiltered,
-      vcPagedData,
-      vcPageSelectedCount,
-      vcDialogVisible,
-      vcDialogMode,
-      vcFormRef,
-      emptyVcForm,
-      vcForm,
-      vcSubmitting,
-      resetVcForm,
-      onVcQuery,
-      onVcResetQuery,
-      onVcExport,
-      onVcAdd,
-      onVcEdit,
-      onVcDetail,
-      onVcDelete,
-      onVcBatchDelete,
-      onVcFormSave,
-      AW_COLUMNS,
-      awColumns,
-      SEED_AW,
-      awTableData,
-      awQuery,
-      awSelectedIds,
-      awPage,
-      awPageSize,
-      awFiltered,
-      awPagedData,
-      awPageSelectedCount,
-      awDialogVisible,
-      awDialogMode,
-      awFormRef,
-      emptyAwForm,
-      awForm,
-      awSubmitting,
-      resetAwForm,
-      onAwQuery,
-      onAwResetQuery,
-      onAwExport,
-      onAwAdd,
-      onAwEdit,
-      onAwDetail,
-      onAwDelete,
-      onAwBatchDelete,
-      onAwFormSave,
-      BF_COLUMNS,
-      bfColumns,
-      SEED_BF,
-      bfTableData,
-      bfQuery,
-      bfSelectedIds,
-      bfPage,
-      bfPageSize,
-      bfFiltered,
-      bfPagedData,
-      bfPageSelectedCount,
-      bfDialogVisible,
-      bfDialogMode,
-      bfFormRef,
-      emptyBfForm,
-      bfForm,
-      bfSubmitting,
-      resetBfForm,
-      onBfQuery,
-      onBfResetQuery,
-      onBfExport,
-      onBfAdd,
-      onBfEdit,
-      onBfDetail,
-      onBfDelete,
-      onBfBatchDelete,
-      onBfFormSave,
-      CP_COLUMNS,
-      cpColumns,
-      SEED_CP,
-      cpTableData,
-      cpQuery,
-      cpSelectedIds,
-      cpPage,
-      cpPageSize,
-      cpFiltered,
-      cpPagedData,
-      cpPageSelectedCount,
-      cpDialogVisible,
-      cpDialogMode,
-      cpFormRef,
-      emptyCpForm,
-      cpForm,
-      cpSubmitting,
-      resetCpForm,
-      onCpQuery,
-      onCpResetQuery,
-      onCpExport,
-      onCpAdd,
-      onCpEdit,
-      onCpDetail,
-      onCpDelete,
-      onCpBatchDelete,
-      onCpFormSave,
-      CC_COLUMNS,
-      ccColumns,
-      SEED_CC,
-      ccTableData,
-      ccQuery,
-      ccSelectedIds,
-      ccPage,
-      ccPageSize,
-      ccFiltered,
-      ccPagedData,
-      ccPageSelectedCount,
-      ccDialogVisible,
-      ccDialogMode,
-      ccFormRef,
-      emptyCcForm,
-      ccForm,
-      ccSubmitting,
-      resetCcForm,
-      onCcQuery,
-      onCcResetQuery,
-      onCcExport,
-      onCcAdd,
-      onCcEdit,
-      onCcDetail,
-      onCcDelete,
-      onCcBatchDelete,
-      onCcFormSave,
-      FO_COLUMNS,
-      foColumns,
-      SEED_FO,
-      foTableData,
-      foQuery,
-      foSelectedIds,
-      foPage,
-      foPageSize,
-      foFiltered,
-      foPagedData,
-      foPageSelectedCount,
-      foDialogVisible,
-      foDialogMode,
-      foFormRef,
-      emptyFoForm,
-      foForm,
-      foSubmitting,
-      resetFoForm,
-      onFoQuery,
-      onFoResetQuery,
-      onFoExport,
-      onFoAdd,
-      onFoEdit,
-      onFoDetail,
-      onFoDelete,
-      onFoBatchDelete,
-      onFoFormSave,
-      FP_COLUMNS,
-      fpColumns,
-      SEED_FP,
-      fpTableData,
-      fpQuery,
-      fpSelectedIds,
-      fpPage,
-      fpPageSize,
-      fpFiltered,
-      fpPagedData,
-      fpPageSelectedCount,
-      fpDialogVisible,
-      fpDialogMode,
-      fpFormRef,
-      emptyFpForm,
-      fpForm,
-      fpSubmitting,
-      resetFpForm,
-      onFpQuery,
-      onFpResetQuery,
-      onFpExport,
-      onFpAdd,
-      onFpEdit,
-      onFpDetail,
-      onFpDelete,
-      onFpBatchDelete,
-      onFpFormSave,
-      PT_COLUMNS,
-      ptColumns,
-      SEED_PT,
-      ptTableData,
-      ptQuery,
-      ptSelectedIds,
-      ptPage,
-      ptPageSize,
-      ptFiltered,
-      ptPagedData,
-      ptPageSelectedCount,
-      ptDialogVisible,
-      ptDialogMode,
-      ptFormRef,
-      emptyPtForm,
-      ptForm,
-      ptSubmitting,
-      resetPtForm,
-      onPtQuery,
-      onPtResetQuery,
-      onPtExport,
-      onPtAdd,
-      onPtEdit,
-      onPtDetail,
-      onPtDelete,
-      onPtBatchDelete,
-      onPtFormSave,
-      PP_COLUMNS,
-      ppColumns,
-      SEED_PP,
-      ppTableData,
-      ppQuery,
-      ppSelectedIds,
-      ppPage,
-      ppPageSize,
-      ppFiltered,
-      ppPagedData,
-      ppPageSelectedCount,
-      ppDialogVisible,
-      ppDialogMode,
-      ppFormRef,
-      emptyPpForm,
-      ppForm,
-      ppSubmitting,
-      resetPpForm,
-      onPpQuery,
-      onPpResetQuery,
-      onPpExport,
-      onPpAdd,
-      onPpEdit,
-      onPpDetail,
-      onPpDelete,
-      onPpBatchDelete,
-      onPpFormSave,
-      WS_COLUMNS,
-      wsColumns,
-      SEED_WS,
-      wsTableData,
-      wsQuery,
-      wsSelectedIds,
-      wsPage,
-      wsPageSize,
-      wsFiltered,
-      wsPagedData,
-      wsPageSelectedCount,
-      wsDialogVisible,
-      wsDialogMode,
-      wsFormRef,
-      emptyWsForm,
-      wsForm,
-      wsSubmitting,
-      resetWsForm,
-      onWsQuery,
-      onWsResetQuery,
-      onWsExport,
-      onWsAdd,
-      onWsEdit,
-      onWsDetail,
-      onWsDelete,
-      onWsBatchDelete,
-      onWsFormSave,
-      PL_COLUMNS,
-      plColumns,
-      SEED_PL,
-      plTableData,
-      plQuery,
-      plSelectedIds,
-      plPage,
-      plPageSize,
-      plFiltered,
-      plPagedData,
-      plPageSelectedCount,
-      plDialogVisible,
-      plDialogMode,
-      plFormRef,
-      emptyPlForm,
-      plForm,
-      plSubmitting,
-      resetPlForm,
-      onPlQuery,
-      onPlResetQuery,
-      onPlExport,
-      onPlAdd,
-      onPlEdit,
-      onPlDetail,
-      onPlDelete,
-      onPlBatchDelete,
-      onPlFormSave,
-      LW_COLUMNS,
-      lwColumns,
-      SEED_LW,
-      lwTableData,
-      lwQuery,
-      lwSelectedIds,
-      lwPage,
-      lwPageSize,
-      lwFiltered,
-      lwPagedData,
-      lwPageSelectedCount,
-      lwDialogVisible,
-      lwDialogMode,
-      lwFormRef,
-      emptyLwForm,
-      lwForm,
-      lwSubmitting,
-      resetLwForm,
-      onLwQuery,
-      onLwResetQuery,
-      onLwExport,
-      onLwAdd,
-      onLwEdit,
-      onLwDetail,
-      onLwDelete,
-      onLwBatchDelete,
-      onLwFormSave,
-      PS_COLUMNS,
-      psColumns,
-      SEED_PS,
-      psTableData,
-      psQuery,
-      psSelectedIds,
-      psPage,
-      psPageSize,
-      psFiltered,
-      psPagedData,
-      psPageSelectedCount,
-      psDialogVisible,
-      psDialogMode,
-      psFormRef,
-      emptyPsForm,
-      psForm,
-      psSubmitting,
-      resetPsForm,
-      onPsQuery,
-      onPsResetQuery,
-      onPsExport,
-      onPsAdd,
-      onPsEdit,
-      onPsDetail,
-      onPsDelete,
-      onPsBatchDelete,
-      onPsFormSave,
-      BOM_COLUMNS,
-      bomColumns,
-      SEED_BOM,
-      bomTableData,
-      bomQuery,
-      bomSelectedIds,
-      bomPage,
-      bomPageSize,
-      bomFiltered,
-      bomPagedData,
-      bomPageSelectedCount,
-      bomDialogVisible,
-      bomDialogMode,
-      bomFormRef,
-      emptyBomForm,
-      bomForm,
-      bomSubmitting,
-      resetBomForm,
-      onBomQuery,
-      onBomResetQuery,
-      onBomExport,
-      onBomAdd,
-      onBomEdit,
-      onBomDetail,
-      onBomDelete,
-      onBomBatchDelete,
-      onBomFormSave,
-      PR_COLUMNS,
-      prColumns,
-      SEED_PR,
-      prTableData,
-      prQuery,
-      prSelectedIds,
-      prPage,
-      prPageSize,
-      prFiltered,
-      prPagedData,
-      prPageSelectedCount,
-      prDialogVisible,
-      prDialogMode,
-      prFormRef,
-      emptyPrForm,
-      prForm,
-      prSubmitting,
-      resetPrForm,
-      onPrQuery,
-      onPrResetQuery,
-      onPrExport,
-      onPrAdd,
-      onPrEdit,
-      onPrDetail,
-      onPrDelete,
-      onPrBatchDelete,
-      onPrFormSave,
-      PC_COLUMNS,
-      pcColumns,
-      SEED_PC,
-      pcTableData,
-      pcQuery,
-      pcSelectedIds,
-      pcPage,
-      pcPageSize,
-      pcFiltered,
-      pcPagedData,
-      pcPageSelectedCount,
-      pcDialogVisible,
-      pcDialogMode,
-      pcFormRef,
-      emptyPcForm,
-      pcForm,
-      pcSubmitting,
-      resetPcForm,
-      onPcQuery,
-      onPcResetQuery,
-      onPcExport,
-      onPcAdd,
-      onPcEdit,
-      onPcDetail,
-      onPcDelete,
-      onPcBatchDelete,
-      onPcFormSave,
-      SF_COLUMNS,
-      sfColumns,
-      SEED_SF,
-      sfTableData,
-      sfQuery,
-      sfSelectedIds,
-      sfPage,
-      sfPageSize,
-      sfFiltered,
-      sfPagedData,
-      sfPageSelectedCount,
-      sfDialogVisible,
-      sfDialogMode,
-      sfFormRef,
-      emptySfForm,
-      sfForm,
-      sfSubmitting,
-      resetSfForm,
-      onSfQuery,
-      onSfResetQuery,
-      onSfExport,
-      onSfAdd,
-      onSfEdit,
-      onSfDetail,
-      onSfDelete,
-      onSfBatchDelete,
-      onSfFormSave,
-      IL_COLUMNS,
-      ilColumns,
-      SEED_IL,
-      ilTableData,
-      ilQuery,
-      ilSelectedIds,
-      ilPage,
-      ilPageSize,
-      ilFiltered,
-      ilPagedData,
-      ilPageSelectedCount,
-      ilDialogVisible,
-      ilDialogMode,
-      ilFormRef,
-      emptyIlForm,
-      ilForm,
-      ilSubmitting,
-      resetIlForm,
-      onIlQuery,
-      onIlResetQuery,
-      onIlExport,
-      onIlAdd,
-      onIlEdit,
-      onIlDetail,
-      onIlDelete,
-      onIlBatchDelete,
-      onIlFormSave,
-      DE_COLUMNS,
-      deColumns,
-      SEED_DE,
-      deTableData,
-      deQuery,
-      deSelectedIds,
-      dePage,
-      dePageSize,
-      deFiltered,
-      dePagedData,
-      dePageSelectedCount,
-      deDialogVisible,
-      deDialogMode,
-      deFormRef,
-      emptyDeForm,
-      deForm,
-      deSubmitting,
-      resetDeForm,
-      onDeQuery,
-      onDeResetQuery,
-      onDeExport,
-      onDeAdd,
-      onDeEdit,
-      onDeDetail,
-      onDeDelete,
-      onDeBatchDelete,
-      onDeFormSave,
-      IP_COLUMNS,
-      ipColumns,
-      SEED_IP,
-      ipTableData,
-      ipQuery,
-      ipSelectedIds,
-      ipPage,
-      ipPageSize,
-      ipFiltered,
-      ipPagedData,
-      ipPageSelectedCount,
-      ipDialogVisible,
-      ipDialogMode,
-      ipFormRef,
-      emptyIpForm,
-      ipForm,
-      ipSubmitting,
-      resetIpForm,
-      onIpQuery,
-      onIpResetQuery,
-      onIpExport,
-      onIpAdd,
-      onIpEdit,
-      onIpDetail,
-      onIpDelete,
-      onIpBatchDelete,
-      onIpFormSave,
-      PRV_COLUMNS,
-      prvColumns,
-      SEED_PRV,
-      prvTableData,
-      prvQuery,
-      prvSelectedIds,
-      prvPage,
-      prvPageSize,
-      prvFiltered,
-      prvPagedData,
-      prvPageSelectedCount,
-      prvDialogVisible,
-      prvDialogMode,
-      prvFormRef,
-      emptyPrvForm,
-      prvForm,
-      prvSubmitting,
-      resetPrvForm,
-      onPrvQuery,
-      onPrvResetQuery,
-      onPrvExport,
-      onPrvAdd,
-      onPrvEdit,
-      onPrvDetail,
-      onPrvDelete,
-      onPrvBatchDelete,
-      onPrvFormSave,
-      PST_COLUMNS,
-      pstColumns,
-      SEED_PST,
-      pstTableData,
-      pstQuery,
-      pstSelectedIds,
-      pstPage,
-      pstPageSize,
-      pstFiltered,
-      pstPagedData,
-      pstPageSelectedCount,
-      pstDialogVisible,
-      pstDialogMode,
-      pstFormRef,
-      emptyPstForm,
-      pstForm,
-      pstSubmitting,
-      resetPstForm,
-      onPstQuery,
-      onPstResetQuery,
-      onPstExport,
-      onPstAdd,
-      onPstEdit,
-      onPstDetail,
-      onPstDelete,
-      onPstBatchDelete,
-      onPstFormSave,
-      ES_COLUMNS,
-      esColumns,
-      SEED_ES,
-      esTableData,
-      esQuery,
-      esSelectedIds,
-      esPage,
-      esPageSize,
-      esFiltered,
-      esPagedData,
-      esPageSelectedCount,
-      esDialogVisible,
-      esDialogMode,
-      esFormRef,
-      emptyEsForm,
-      esForm,
-      esSubmitting,
-      resetEsForm,
-      onEsQuery,
-      onEsResetQuery,
-      onEsExport,
-      onEsAdd,
-      onEsEdit,
-      onEsDetail,
-      onEsDelete,
-      onEsBatchDelete,
-      onEsFormSave,
-      LS_COLUMNS,
-      lsColumns,
-      SEED_LS,
-      lsTableData,
-      lsQuery,
-      lsSelectedIds,
-      lsPage,
-      lsPageSize,
-      lsFiltered,
-      lsPagedData,
-      lsPageSelectedCount,
-      lsDialogVisible,
-      lsDialogMode,
-      lsFormRef,
-      emptyLsForm,
-      lsForm,
-      lsSubmitting,
-      resetLsForm,
-      onLsQuery,
-      onLsResetQuery,
-      onLsExport,
-      onLsAdd,
-      onLsEdit,
-      onLsDetail,
-      onLsDelete,
-      onLsBatchDelete,
-      onLsFormSave,
-      SR_COLUMNS,
-      srColumns,
-      SEED_SR,
-      srTableData,
-      srQuery,
-      srSelectedIds,
-      srPage,
-      srPageSize,
-      srFiltered,
-      srPagedData,
-      srPageSelectedCount,
-      srDialogVisible,
-      srDialogMode,
-      srFormRef,
-      emptySrForm,
-      srForm,
-      srSubmitting,
-      resetSrForm,
-      onSrQuery,
-      onSrResetQuery,
-      onSrExport,
-      onSrAdd,
-      onSrEdit,
-      onSrDetail,
-      onSrDelete,
-      onSrBatchDelete,
-      onSrFormSave,
-      LDS_COLUMNS,
-      ldsColumns,
-      SEED_LDS,
-      ldsTableData,
-      ldsQuery,
-      ldsSelectedIds,
-      ldsPage,
-      ldsPageSize,
-      ldsFiltered,
-      ldsPagedData,
-      ldsPageSelectedCount,
-      ldsDialogVisible,
-      ldsDialogMode,
-      ldsFormRef,
-      emptyLdsForm,
-      ldsForm,
-      ldsSubmitting,
-      resetLdsForm,
-      onLdsQuery,
-      onLdsResetQuery,
-      onLdsExport,
-      onLdsAdd,
-      onLdsEdit,
-      onLdsDetail,
-      onLdsDelete,
-      onLdsBatchDelete,
-      onLdsFormSave,
-      LC_COLUMNS,
-      lcColumns,
-      SEED_LC,
-      lcTableData,
-      lcQuery,
-      lcSelectedIds,
-      lcPage,
-      lcPageSize,
-      lcFiltered,
-      lcPagedData,
-      lcPageSelectedCount,
-      lcDialogVisible,
-      lcDialogMode,
-      lcFormRef,
-      emptyLcForm,
-      lcForm,
-      lcSubmitting,
-      resetLcForm,
-      onLcQuery,
-      onLcResetQuery,
-      onLcExport,
-      onLcAdd,
-      onLcEdit,
-      onLcDetail,
-      onLcDelete,
-      onLcBatchDelete,
-      onLcFormSave,
-      LPT_COLUMNS,
-      lptColumns,
-      SEED_LPT,
-      lptTableData,
-      lptQuery,
-      lptSelectedIds,
-      lptPage,
-      lptPageSize,
-      lptFiltered,
-      lptPagedData,
-      lptPageSelectedCount,
-      lptDialogVisible,
-      lptDialogMode,
-      lptFormRef,
-      emptyLptForm,
-      lptForm,
-      lptSubmitting,
-      resetLptForm,
-      onLptQuery,
-      onLptResetQuery,
-      onLptExport,
-      onLptAdd,
-      onLptEdit,
-      onLptDetail,
-      onLptDelete,
-      onLptBatchDelete,
-      onLptFormSave,
-      QC_DOC_STATUSES, QC_MRB_STATUSES, QC_MRB_DISPOSAL_TYPES, QC_SOURCE_NG_TYPES, QC_FILE_TYPES, QC_EXPIRY_STATUSES, QC_WARN_LEVELS, QC_CHANGE_STATUSES, QC_CHANGE_MGMT_STATUSES, QC_CHANGE_LEVELS, QC_RISK_LEVELS, QC_PRODUCT_LEVELS, QC_COMPLAINT_STATUSES, QC_EVENT_TYPES, QC_DEVIATION_STATUSES, QC_DEVIATION_CONCLUSIONS, QC_FIX_STATUSES, QC_REPORT_STATUSES, QC_REPORT_TYPES, qc_qcdatascan_tab, qc_ds_q, qc_ds_q_data, qc_ds_q_filtered, q, data, result, r, qc_ds_q_page, qc_ds_q_ps, qc_ds_q_paged, s, qc_ds_q_cols, qc_ds_q_onQuery, qc_ds_q_onReset, d, qc_ds_q_onExport, qc_qcdatatype_tab, qc_dt_q, qc_dt_q_data, qc_dt_q_filtered, q, data, result, r, qc_dt_q_page, qc_dt_q_ps, qc_dt_q_paged, s, qc_dt_q_cols, qc_dt_q_onQuery, qc_dt_q_onReset, d, qc_dt_q_onExport, qc_qcfillinspect_tab, qc_qcfillinspect_q, qc_qcfillinspect_q_data, qc_qcfillinspect_q_filtered, q, data, result, r, qc_qcfillinspect_q_page, qc_qcfillinspect_q_ps, qc_qcfillinspect_q_paged, s, qc_qcfillinspect_q_cols, qc_qcfillinspect_q_sel, qc_qcfillinspect_q_page_sel, ids, data, c, qc_qcfillinspect_q_onQuery, qc_qcfillinspect_q_onReset, d, qc_qcfillinspect_q_onExport, qc_qcprodmatinspect_tab, qc_qcprodmatinspect_q, qc_qcprodmatinspect_q_data, qc_qcprodmatinspect_q_filtered, q, data, result, r, qc_qcprodmatinspect_q_page, qc_qcprodmatinspect_q_ps, qc_qcprodmatinspect_q_paged, s, qc_qcprodmatinspect_q_cols, qc_qcprodmatinspect_q_sel, qc_qcprodmatinspect_q_page_sel, ids, data, c, qc_qcprodmatinspect_q_onQuery, qc_qcprodmatinspect_q_onReset, d, qc_qcprodmatinspect_q_onExport, qc_qcprodprocessinspect_tab, qc_qcprodprocessinspect_q, qc_qcprodprocessinspect_q_data, qc_qcprodprocessinspect_q_filtered, q, data, result, r, qc_qcprodprocessinspect_q_page, qc_qcprodprocessinspect_q_ps, qc_qcprodprocessinspect_q_paged, s, qc_qcprodprocessinspect_q_cols, qc_qcprodprocessinspect_q_sel, qc_qcprodprocessinspect_q_page_sel, ids, data, c, qc_qcprodprocessinspect_q_onQuery, qc_qcprodprocessinspect_q_onReset, d, qc_qcprodprocessinspect_q_onExport, qc_qcemptybottleinspect_tab, qc_qcemptybottleinspect_q, qc_qcemptybottleinspect_q_data, qc_qcemptybottleinspect_q_filtered, q, data, result, r, qc_qcemptybottleinspect_q_page, qc_qcemptybottleinspect_q_ps, qc_qcemptybottleinspect_q_paged, s, qc_qcemptybottleinspect_q_cols, qc_qcemptybottleinspect_q_sel, qc_qcemptybottleinspect_q_page_sel, ids, data, c, qc_qcemptybottleinspect_q_onQuery, qc_qcemptybottleinspect_q_onReset, d, qc_qcemptybottleinspect_q_onExport, qc_qcpurchasereceiveinspect_tab, qc_qcpurchasereceiveinspect_q, qc_qcpurchasereceiveinspect_q_data, qc_qcpurchasereceiveinspect_q_filtered, q, data, result, r, qc_qcpurchasereceiveinspect_q_page, qc_qcpurchasereceiveinspect_q_ps, qc_qcpurchasereceiveinspect_q_paged, s, qc_qcpurchasereceiveinspect_q_cols, qc_qcpurchasereceiveinspect_q_sel, qc_qcpurchasereceiveinspect_q_page_sel, ids, data, c, qc_qcpurchasereceiveinspect_q_onQuery, qc_qcpurchasereceiveinspect_q_onReset, d, qc_qcpurchasereceiveinspect_q_onExport, qc_qcspectrumfile_tab, qc_sf_q, qc_sf_q_data, qc_sf_q_filtered, q, data, result, r, qc_sf_q_page, qc_sf_q_ps, qc_sf_q_paged, s, qc_sf_q_cols, qc_sf_q_onQuery, qc_sf_q_onReset, d, qc_sf_q_onExport, qc_qcmrbreview_tab, qc_qcmrbreview_tab_expanded, qc_mrb_q, qc_mrb_q_data, qc_mrb_q_filtered, q, data, result, r, qc_mrb_q_page, qc_mrb_q_ps, qc_mrb_q_paged, s, qc_mrb_q_cols, qc_mrb_q_sel, qc_mrb_q_page_sel, ids, data, c, qc_mrb_q_onQuery, qc_mrb_q_onReset, d, qc_mrb_q_onExport, qc_qcfillng_tab, qc_qcfillng_q, qc_qcfillng_q_data, qc_qcfillng_q_filtered, q, data, result, r, qc_qcfillng_q_page, qc_qcfillng_q_ps, qc_qcfillng_q_paged, s, qc_qcfillng_q_cols, qc_qcfillng_q_onQuery, qc_qcfillng_q_onReset, d, qc_qcfillng_q_onExport, qc_qcfillprodng_tab, qc_qcfillprodng_q, qc_qcfillprodng_q_data, qc_qcfillprodng_q_filtered, q, data, result, r, qc_qcfillprodng_q_page, qc_qcfillprodng_q_ps, qc_qcfillprodng_q_paged, s, qc_qcfillprodng_q_cols, qc_qcfillprodng_q_onQuery, qc_qcfillprodng_q_onReset, d, qc_qcfillprodng_q_onExport, qc_qcwarehouserecheckng_tab, qc_qcwarehouserecheckng_q, qc_qcwarehouserecheckng_q_data, qc_qcwarehouserecheckng_q_filtered, q, data, result, r, qc_qcwarehouserecheckng_q_page, qc_qcwarehouserecheckng_q_ps, qc_qcwarehouserecheckng_q_paged, s, qc_qcwarehouserecheckng_q_cols, qc_qcwarehouserecheckng_q_onQuery, qc_qcwarehouserecheckng_q_onReset, d, qc_qcwarehouserecheckng_q_onExport, qc_qcctrlparamng_tab, qc_qcctrlparamng_q, qc_qcctrlparamng_q_data, qc_qcctrlparamng_q_filtered, q, data, result, r, qc_qcctrlparamng_q_page, qc_qcctrlparamng_q_ps, qc_qcctrlparamng_q_paged, s, qc_qcctrlparamng_q_cols, qc_qcctrlparamng_q_onQuery, qc_qcctrlparamng_q_onReset, d, qc_qcctrlparamng_q_onExport, qc_qcprodmatng_tab, qc_qcprodmatng_q, qc_qcprodmatng_q_data, qc_qcprodmatng_q_filtered, q, data, result, r, qc_qcprodmatng_q_page, qc_qcprodmatng_q_ps, qc_qcprodmatng_q_paged, s, qc_qcprodmatng_q_cols, qc_qcprodmatng_q_onQuery, qc_qcprodmatng_q_onReset, d, qc_qcprodmatng_q_onExport, qc_qcprocinspectng_tab, qc_qcprocinspectng_q, qc_qcprocinspectng_q_data, qc_qcprocinspectng_q_filtered, q, data, result, r, qc_qcprocinspectng_q_page, qc_qcprocinspectng_q_ps, qc_qcprocinspectng_q_paged, s, qc_qcprocinspectng_q_cols, qc_qcprocinspectng_q_onQuery, qc_qcprocinspectng_q_onReset, d, qc_qcprocinspectng_q_onExport, qc_qcreturnng_tab, qc_qcreturnng_q, qc_qcreturnng_q_data, qc_qcreturnng_q_filtered, q, data, result, r, qc_qcreturnng_q_page, qc_qcreturnng_q_ps, qc_qcreturnng_q_paged, s, qc_qcreturnng_q_cols, qc_qcreturnng_q_onQuery, qc_qcreturnng_q_onReset, d, qc_qcreturnng_q_onExport, qc_qcpurchaseinspectng_tab, qc_qcpurchaseinspectng_q, qc_qcpurchaseinspectng_q_data, qc_qcpurchaseinspectng_q_filtered, q, data, result, r, qc_qcpurchaseinspectng_q_page, qc_qcpurchaseinspectng_q_ps, qc_qcpurchaseinspectng_q_paged, s, qc_qcpurchaseinspectng_q_cols, qc_qcpurchaseinspectng_q_onQuery, qc_qcpurchaseinspectng_q_onReset, d, qc_qcpurchaseinspectng_q_onExport, qc_qcexpiryabnormal_tab, qc_qcexpiryabnormal_tab_expanded, qc_ea_q, qc_ea_q_data, qc_ea_q_filtered, q, data, result, r, qc_ea_q_page, qc_ea_q_ps, qc_ea_q_paged, s, qc_ea_q_cols, qc_ea_q_onQuery, qc_ea_q_onReset, d, qc_ea_q_onExport, qc_qcchangehandle_tab, qc_ch_q, qc_ch_q_data, qc_ch_q_filtered, q, data, result, r, qc_ch_q_page, qc_ch_q_ps, qc_ch_q_paged, s, qc_ch_q_cols, qc_ch_q_onQuery, qc_ch_q_onReset, d, qc_ch_q_onExport, qc_qcchangemgmt_tab, qc_cm_q, qc_cm_q_data, qc_cm_q_filtered, q, data, result, r, qc_cm_q_page, qc_cm_q_ps, qc_cm_q_paged, s, qc_cm_q_cols, qc_cm_q_sel, qc_cm_q_page_sel, ids, data, c, qc_cm_q_onQuery, qc_cm_q_onReset, d, qc_cm_q_onExport, qc_qcproductmgmt_tab, qc_qcproductmgmt_tab_expanded, qc_pm_q, qc_pm_q_data, qc_pm_q_filtered, q, data, result, r, qc_pm_q_page, qc_pm_q_ps, qc_pm_q_paged, s, qc_pm_q_cols, qc_pm_q_sel, qc_pm_q_page_sel, ids, data, c, qc_pm_q_onQuery, qc_pm_q_onReset, d, qc_pm_q_onExport, qc_qccomplaintrecord_tab, qc_cr_q, qc_cr_q_data, qc_cr_q_filtered, q, data, result, r, qc_cr_q_page, qc_cr_q_ps, qc_cr_q_paged, s, qc_cr_q_cols, qc_cr_q_onQuery, qc_cr_q_onReset, d, qc_cr_q_onExport, qc_qcbatchevent_tab, qc_be_q, qc_be_q_data, qc_be_q_filtered, q, data, result, r, qc_be_q_page, qc_be_q_ps, qc_be_q_paged, s, qc_be_q_cols, qc_be_q_onQuery, qc_be_q_onReset, d, qc_be_q_onExport, qc_qcbatchtrace_tab, qc_bt_q, qc_bt_q_data, qc_bt_q_filtered, q, data, result, r, qc_bt_q_page, qc_bt_q_ps, qc_bt_q_paged, s, qc_bt_q_cols, qc_bt_q_onQuery, qc_bt_q_onReset, d, qc_bt_q_onExport, qc_qcctrldeviation_tab, qc_qcctrldeviation_tab_expanded, qc_cd_q, qc_cd_q_data, qc_cd_q_filtered, q, data, result, r, qc_cd_q_page, qc_cd_q_ps, qc_cd_q_paged, s, qc_cd_q_cols, qc_cd_q_onQuery, qc_cd_q_onReset, d, qc_cd_q_onExport, qc_qcinternalfix_tab, qc_if_q, qc_if_q_data, qc_if_q_filtered, q, data, result, r, qc_if_q_page, qc_if_q_ps, qc_if_q_paged, s, qc_if_q_cols, qc_if_q_onQuery, qc_if_q_onReset, d, qc_if_q_onExport, qc_qcfixhandle_tab, qc_fh_q, qc_fh_q_data, qc_fh_q_filtered, q, data, result, r, qc_fh_q_page, qc_fh_q_ps, qc_fh_q_paged, s, qc_fh_q_cols, qc_fh_q_onQuery, qc_fh_q_onReset, d, qc_fh_q_onExport, qc_spc_tab, qc_spc_q, qc_spc_q_data, qc_spc_q_filtered, q, data, result, r, qc_spc_q_page, qc_spc_q_ps, qc_spc_q_paged, s, qc_spc_q_cols, qc_spc_q_onQuery, qc_spc_q_onReset, d, qc_spc_q_onExport, qc_qcreportissue_tab, qc_ri_q, qc_ri_q_data, qc_ri_q_filtered, q, data, result, r, qc_ri_q_page, qc_ri_q_ps, qc_ri_q_paged, s, qc_ri_q_cols, qc_ri_q_sel, qc_ri_q_page_sel, ids, data, c, qc_ri_q_onQuery, qc_ri_q_onReset, d, qc_ri_q_onExport, qc_qcreportconfig_tab, qc_rc_q, qc_rc_q_data, qc_rc_q_filtered, q, data, result, r, qc_rc_q_page, qc_rc_q_ps, qc_rc_q_paged, s, qc_rc_q_cols, qc_rc_q_sel, qc_rc_q_page_sel, ids, data, c, qc_rc_q_onQuery, qc_rc_q_onReset, d, qc_rc_q_onExport
-    ,
-      QC_DOC_STATUSES, QC_MRB_STATUSES, QC_MRB_DISPOSAL_TYPES, QC_SOURCE_NG_TYPES, QC_FILE_TYPES, QC_EXPIRY_STATUSES, QC_WARN_LEVELS, QC_CHANGE_STATUSES, QC_CHANGE_MGMT_STATUSES, QC_CHANGE_LEVELS, QC_RISK_LEVELS, QC_PRODUCT_LEVELS, QC_COMPLAINT_STATUSES, QC_EVENT_TYPES, QC_DEVIATION_STATUSES, QC_DEVIATION_CONCLUSIONS, QC_FIX_STATUSES, QC_REPORT_STATUSES, QC_REPORT_TYPES, qc_qcdatascan_tab, qc_ds_q, qc_ds_q_data, qc_ds_q_filtered, qc_ds_q_page, qc_ds_q_ps, qc_ds_q_paged, qc_ds_q_cols, qc_ds_q_onQuery, qc_ds_q_onReset, qc_ds_q_onExport, qc_qcdatatype_tab, qc_dt_q, qc_dt_q_data, qc_dt_q_filtered, qc_dt_q_page, qc_dt_q_ps, qc_dt_q_paged, qc_dt_q_cols, qc_dt_q_onQuery, qc_dt_q_onReset, qc_dt_q_onExport, qc_qcfillinspect_tab, qc_qcfillinspect_q, qc_qcfillinspect_q_data, qc_qcfillinspect_q_filtered, qc_qcfillinspect_q_page, qc_qcfillinspect_q_ps, qc_qcfillinspect_q_paged, qc_qcfillinspect_q_cols, qc_qcfillinspect_q_sel, qc_qcfillinspect_q_page_sel, qc_qcfillinspect_q_onQuery, qc_qcfillinspect_q_onReset, qc_qcfillinspect_q_onExport, qc_qcprodmatinspect_tab, qc_qcprodmatinspect_q, qc_qcprodmatinspect_q_data, qc_qcprodmatinspect_q_filtered, qc_qcprodmatinspect_q_page, qc_qcprodmatinspect_q_ps, qc_qcprodmatinspect_q_paged, qc_qcprodmatinspect_q_cols, qc_qcprodmatinspect_q_sel, qc_qcprodmatinspect_q_page_sel, qc_qcprodmatinspect_q_onQuery, qc_qcprodmatinspect_q_onReset, qc_qcprodmatinspect_q_onExport, qc_qcprodprocessinspect_tab, qc_qcprodprocessinspect_q, qc_qcprodprocessinspect_q_data, qc_qcprodprocessinspect_q_filtered, qc_qcprodprocessinspect_q_page, qc_qcprodprocessinspect_q_ps, qc_qcprodprocessinspect_q_paged, qc_qcprodprocessinspect_q_cols, qc_qcprodprocessinspect_q_sel, qc_qcprodprocessinspect_q_page_sel, qc_qcprodprocessinspect_q_onQuery, qc_qcprodprocessinspect_q_onReset, qc_qcprodprocessinspect_q_onExport, qc_qcemptybottleinspect_tab, qc_qcemptybottleinspect_q, qc_qcemptybottleinspect_q_data, qc_qcemptybottleinspect_q_filtered, qc_qcemptybottleinspect_q_page, qc_qcemptybottleinspect_q_ps, qc_qcemptybottleinspect_q_paged, qc_qcemptybottleinspect_q_cols, qc_qcemptybottleinspect_q_sel, qc_qcemptybottleinspect_q_page_sel, qc_qcemptybottleinspect_q_onQuery, qc_qcemptybottleinspect_q_onReset, qc_qcemptybottleinspect_q_onExport, qc_qcpurchasereceiveinspect_tab, qc_qcpurchasereceiveinspect_q, qc_qcpurchasereceiveinspect_q_data, qc_qcpurchasereceiveinspect_q_filtered, qc_qcpurchasereceiveinspect_q_page, qc_qcpurchasereceiveinspect_q_ps, qc_qcpurchasereceiveinspect_q_paged, qc_qcpurchasereceiveinspect_q_cols, qc_qcpurchasereceiveinspect_q_sel, qc_qcpurchasereceiveinspect_q_page_sel, qc_qcpurchasereceiveinspect_q_onQuery, qc_qcpurchasereceiveinspect_q_onReset, qc_qcpurchasereceiveinspect_q_onExport, qc_qcspectrumfile_tab, qc_sf_q, qc_sf_q_data, qc_sf_q_filtered, qc_sf_q_page, qc_sf_q_ps, qc_sf_q_paged, qc_sf_q_cols, qc_sf_q_onQuery, qc_sf_q_onReset, qc_sf_q_onExport, qc_qcmrbreview_tab, qc_qcmrbreview_tab_expanded, qc_mrb_q, qc_mrb_q_data, qc_mrb_q_filtered, qc_mrb_q_page, qc_mrb_q_ps, qc_mrb_q_paged, qc_mrb_q_cols, qc_mrb_q_sel, qc_mrb_q_page_sel, qc_mrb_q_onQuery, qc_mrb_q_onReset, qc_mrb_q_onExport, qc_qcfillng_tab, qc_qcfillng_q, qc_qcfillng_q_data, qc_qcfillng_q_filtered, qc_qcfillng_q_page, qc_qcfillng_q_ps, qc_qcfillng_q_paged, qc_qcfillng_q_cols, qc_qcfillng_q_onQuery, qc_qcfillng_q_onReset, qc_qcfillng_q_onExport, qc_qcfillprodng_tab, qc_qcfillprodng_q, qc_qcfillprodng_q_data, qc_qcfillprodng_q_filtered, qc_qcfillprodng_q_page, qc_qcfillprodng_q_ps, qc_qcfillprodng_q_paged, qc_qcfillprodng_q_cols, qc_qcfillprodng_q_onQuery, qc_qcfillprodng_q_onReset, qc_qcfillprodng_q_onExport, qc_qcwarehouserecheckng_tab, qc_qcwarehouserecheckng_q, qc_qcwarehouserecheckng_q_data, qc_qcwarehouserecheckng_q_filtered, qc_qcwarehouserecheckng_q_page, qc_qcwarehouserecheckng_q_ps, qc_qcwarehouserecheckng_q_paged, qc_qcwarehouserecheckng_q_cols, qc_qcwarehouserecheckng_q_onQuery, qc_qcwarehouserecheckng_q_onReset, qc_qcwarehouserecheckng_q_onExport, qc_qcctrlparamng_tab, qc_qcctrlparamng_q, qc_qcctrlparamng_q_data, qc_qcctrlparamng_q_filtered, qc_qcctrlparamng_q_page, qc_qcctrlparamng_q_ps, qc_qcctrlparamng_q_paged, qc_qcctrlparamng_q_cols, qc_qcctrlparamng_q_onQuery, qc_qcctrlparamng_q_onReset, qc_qcctrlparamng_q_onExport, qc_qcprodmatng_tab, qc_qcprodmatng_q, qc_qcprodmatng_q_data, qc_qcprodmatng_q_filtered, qc_qcprodmatng_q_page, qc_qcprodmatng_q_ps, qc_qcprodmatng_q_paged, qc_qcprodmatng_q_cols, qc_qcprodmatng_q_onQuery, qc_qcprodmatng_q_onReset, qc_qcprodmatng_q_onExport, qc_qcprocinspectng_tab, qc_qcprocinspectng_q, qc_qcprocinspectng_q_data, qc_qcprocinspectng_q_filtered, qc_qcprocinspectng_q_page, qc_qcprocinspectng_q_ps, qc_qcprocinspectng_q_paged, qc_qcprocinspectng_q_cols, qc_qcprocinspectng_q_onQuery, qc_qcprocinspectng_q_onReset, qc_qcprocinspectng_q_onExport, qc_qcreturnng_tab, qc_qcreturnng_q, qc_qcreturnng_q_data, qc_qcreturnng_q_filtered, qc_qcreturnng_q_page, qc_qcreturnng_q_ps, qc_qcreturnng_q_paged, qc_qcreturnng_q_cols, qc_qcreturnng_q_onQuery, qc_qcreturnng_q_onReset, qc_qcreturnng_q_onExport, qc_qcpurchaseinspectng_tab, qc_qcpurchaseinspectng_q, qc_qcpurchaseinspectng_q_data, qc_qcpurchaseinspectng_q_filtered, qc_qcpurchaseinspectng_q_page, qc_qcpurchaseinspectng_q_ps, qc_qcpurchaseinspectng_q_paged, qc_qcpurchaseinspectng_q_cols, qc_qcpurchaseinspectng_q_onQuery, qc_qcpurchaseinspectng_q_onReset, qc_qcpurchaseinspectng_q_onExport, qc_qcexpiryabnormal_tab, qc_qcexpiryabnormal_tab_expanded, qc_ea_q, qc_ea_q_data, qc_ea_q_filtered, qc_ea_q_page, qc_ea_q_ps, qc_ea_q_paged, qc_ea_q_cols, qc_ea_q_onQuery, qc_ea_q_onReset, qc_ea_q_onExport, qc_qcchangehandle_tab, qc_ch_q, qc_ch_q_data, qc_ch_q_filtered, qc_ch_q_page, qc_ch_q_ps, qc_ch_q_paged, qc_ch_q_cols, qc_ch_q_onQuery, qc_ch_q_onReset, qc_ch_q_onExport, qc_qcchangemgmt_tab, qc_cm_q, qc_cm_q_data, qc_cm_q_filtered, qc_cm_q_page, qc_cm_q_ps, qc_cm_q_paged, qc_cm_q_cols, qc_cm_q_sel, qc_cm_q_page_sel, qc_cm_q_onQuery, qc_cm_q_onReset, qc_cm_q_onExport, qc_qcproductmgmt_tab, qc_qcproductmgmt_tab_expanded, qc_pm_q, qc_pm_q_data, qc_pm_q_filtered, qc_pm_q_page, qc_pm_q_ps, qc_pm_q_paged, qc_pm_q_cols, qc_pm_q_sel, qc_pm_q_page_sel, qc_pm_q_onQuery, qc_pm_q_onReset, qc_pm_q_onExport, qc_qccomplaintrecord_tab, qc_cr_q, qc_cr_q_data, qc_cr_q_filtered, qc_cr_q_page, qc_cr_q_ps, qc_cr_q_paged, qc_cr_q_cols, qc_cr_q_onQuery, qc_cr_q_onReset, qc_cr_q_onExport, qc_qcbatchevent_tab, qc_be_q, qc_be_q_data, qc_be_q_filtered, qc_be_q_page, qc_be_q_ps, qc_be_q_paged, qc_be_q_cols, qc_be_q_onQuery, qc_be_q_onReset, qc_be_q_onExport, qc_qcbatchtrace_tab, qc_bt_q, qc_bt_q_data, qc_bt_q_filtered, qc_bt_q_page, qc_bt_q_ps, qc_bt_q_paged, qc_bt_q_cols, qc_bt_q_onQuery, qc_bt_q_onReset, qc_bt_q_onExport, qc_qcctrldeviation_tab, qc_qcctrldeviation_tab_expanded, qc_cd_q, qc_cd_q_data, qc_cd_q_filtered, qc_cd_q_page, qc_cd_q_ps, qc_cd_q_paged, qc_cd_q_cols, qc_cd_q_onQuery, qc_cd_q_onReset, qc_cd_q_onExport, qc_qcinternalfix_tab, qc_if_q, qc_if_q_data, qc_if_q_filtered, qc_if_q_page, qc_if_q_ps, qc_if_q_paged, qc_if_q_cols, qc_if_q_onQuery, qc_if_q_onReset, qc_if_q_onExport, qc_qcfixhandle_tab, qc_fh_q, qc_fh_q_data, qc_fh_q_filtered, qc_fh_q_page, qc_fh_q_ps, qc_fh_q_paged, qc_fh_q_cols, qc_fh_q_onQuery, qc_fh_q_onReset, qc_fh_q_onExport, qc_spc_tab, qc_spc_q, qc_spc_q_data, qc_spc_q_filtered, qc_spc_q_page, qc_spc_q_ps, qc_spc_q_paged, qc_spc_q_cols, qc_spc_q_onQuery, qc_spc_q_onReset, qc_spc_q_onExport, qc_qcreportissue_tab, qc_ri_q, qc_ri_q_data, qc_ri_q_filtered, qc_ri_q_page, qc_ri_q_ps, qc_ri_q_paged, qc_ri_q_cols, qc_ri_q_sel, qc_ri_q_page_sel, qc_ri_q_onQuery, qc_ri_q_onReset, qc_ri_q_onExport, qc_qcreportconfig_tab, qc_rc_q, qc_rc_q_data, qc_rc_q_filtered, qc_rc_q_page, qc_rc_q_ps, qc_rc_q_paged, qc_rc_q_cols, qc_rc_q_sel, qc_rc_q_page_sel, qc_rc_q_onQuery, qc_rc_q_onReset, qc_rc_q_onExport
     };
   },
 }).use(ElementPlus, { locale: ElementPlusLocaleZhCn });
@@ -29080,4 +28366,3 @@ app.mount('#app');
 </script>
 </body>
 </html>
-
