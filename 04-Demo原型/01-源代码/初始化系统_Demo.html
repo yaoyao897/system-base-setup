@@ -419,6 +419,15 @@ body.demo-remarks-hidden .demo-bottom-notes{display:none}
 .demo-dict-type-item__name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .demo-dict-type-item__ops{display:flex;gap:2px;flex-shrink:0;opacity:0}
 .demo-dict-type-item:hover .demo-dict-type-item__ops,.demo-dict-type-item.is-active .demo-dict-type-item__ops{opacity:1}
+.demo-dict-module{margin-bottom:8px}
+.demo-dict-module__head{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;color:var(--color-text-secondary);background:#f5f7fa;user-select:none}
+.demo-dict-module__head:hover{background:#ebedf0}
+.demo-dict-module__arrow{font-size:10px;width:12px;text-align:center;flex-shrink:0;color:var(--color-text-placeholder)}
+.demo-dict-module__label{flex:1}
+.demo-dict-module__count{font-size:11px;color:var(--color-text-placeholder)}
+.demo-dict-type-sublist{padding:4px 0 0 18px}
+.demo-dict-type-sublist .demo-dict-type-item{margin-bottom:4px}
+.demo-dict-sidebar-empty{padding:16px;text-align:center;font-size:13px;color:var(--color-text-secondary)}
 .demo-dict-aside-notes{margin-top:12px;padding-top:12px;border-top:1px solid var(--color-border);flex-shrink:0;max-height:200px;overflow:auto}
 .demo-dict-aside-notes h4{font-size:12px;font-weight:600;margin:0 0 8px}
 .demo-dict-aside-notes table{font-size:11px}
@@ -830,6 +839,163 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <span class="menu-item-label">生产资料</span>
           </el-menu-item>
         </el-sub-menu>
+        <!-- 仓储管理 -->
+        <el-sub-menu index="wms-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">仓储管理</span>
+          </template>
+          <el-sub-menu index="wms-empty-pack">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材</span>
+            </template>
+            <el-menu-item index="empty-pack-out-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材入厂</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-in-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材出厂</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-return-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材退回</span>
+            </el-menu-item>
+            <el-menu-item index="empty-pack-pick-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">空包材领用</span>
+            </el-menu-item>
+          </el-sub-menu>
+        </el-sub-menu>
+        <!-- 条码管理 -->
+        <el-sub-menu index="barcode-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">条码管理</span>
+          </template>
+          <el-menu-item index="barcode-fixed-flow">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">固定包材流转履历</span>
+          </el-menu-item>
+          <el-sub-menu index="barcode-split-merge">
+            <template #title>
+              <span class="menu-item-label">流水码拆组</span>
+            </template>
+            <el-menu-item index="barcode-split">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">流水码拆分</span>
+            </el-menu-item>
+            <el-menu-item index="barcode-merge">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">流水码合并</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-menu-item index="barcode-outer-split">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">外包材拆组</span>
+          </el-menu-item>
+          <el-sub-menu index="barcode-scrap-mgmt">
+            <template #title>
+              <span class="menu-item-label">报废处理</span>
+            </template>
+            <el-menu-item index="barcode-scrap">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">报废处理</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="barcode-freeze-mgmt">
+            <template #title>
+              <span class="menu-item-label">异常冻结</span>
+            </template>
+            <el-menu-item index="barcode-frozen-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">冻结中清单</span>
+            </el-menu-item>
+            <el-menu-item index="barcode-abnormal-freeze">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">异常冻结</span>
+            </el-menu-item>
+            <el-menu-item index="barcode-unfreeze">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">冻结解除</span>
+            </el-menu-item>
+          </el-sub-menu>
+        </el-sub-menu>
+        <!-- 批次追溯 -->
+        <el-sub-menu index="batch-trace-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">批次追溯</span>
+          </template>
+          <el-menu-item index="batch-event-list" disabled>
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">批次关系事件表</span>
+          </el-menu-item>
+          <el-menu-item index="batch-trace-map" disabled>
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">批次追溯导图</span>
+          </el-menu-item>
+        </el-sub-menu>
+        <!-- 生产管理 -->
+        <el-sub-menu index="production-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">生产管理</span>
+          </template>
+          <el-menu-item index="prod-order-list" disabled>
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">生产订单</span>
+          </el-menu-item>
+          <el-menu-item index="batch-formula-list" disabled>
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">批次配方</span>
+          </el-menu-item>
+          <el-menu-item index="batch-work-order-list" disabled>
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">批次工单</span>
+          </el-menu-item>
+        </el-sub-menu>
+        <!-- 钢瓶管理 -->
+        <el-sub-menu index="cylinder-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">钢瓶管理</span>
+          </template>
+          <el-menu-item index="cyl-flow-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">钢瓶流转履历</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-order-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">充装订单</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-frame-assembly-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">瓶框拆装</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-valve-assembly-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">阀门拆装</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-fill-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">钢瓶充装</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-pack-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">钢瓶包装</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-annual-inspect-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">待年检清单</span>
+          </el-menu-item>
+          <el-menu-item index="cyl-annual-do-list">
+            <menu-icon name="doc"></menu-icon>
+            <span class="menu-item-label">钢瓶年检</span>
+          </el-menu-item>
+        </el-sub-menu>
+        <!-- 质量管理 -->
         <el-sub-menu index="quality-mgmt">
           <template #title>
             <menu-icon name="clipboard"></menu-icon>
@@ -933,71 +1099,151 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
 
           </el-sub-menu>
         </el-sub-menu>
-        <el-sub-menu index="wms-mgmt">
+        <!-- 设备管理 -->
+        <el-sub-menu index="device-mgmt">
           <template #title>
             <menu-icon name="clipboard"></menu-icon>
-            <span class="menu-item-label">仓储管理</span>
+            <span class="menu-item-label">设备管理</span>
           </template>
-          <el-sub-menu index="wms-empty-pack">
+          <el-sub-menu index="device-instrument">
             <template #title>
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">空包材</span>
+              <span class="menu-item-label">仪器管理</span>
             </template>
-            <el-menu-item index="empty-pack-out-list">
+            <el-sub-menu index="device-instrument-scrap">
+              <template #title>
+                <span class="menu-item-label">仪器报废</span>
+              </template>
+              <el-menu-item index="instrument-scrap-apply">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">报废申请</span>
+              </el-menu-item>
+              <el-menu-item index="instrument-scrap-record">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">报废记录</span>
+              </el-menu-item>
+            </el-sub-menu>
+            <el-menu-item index="instrument-periodic">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">空包材入厂</span>
+              <span class="menu-item-label">仪器定检</span>
             </el-menu-item>
-            <el-menu-item index="empty-pack-in-list">
+            <el-sub-menu index="device-instrument-cal">
+              <template #title>
+                <span class="menu-item-label">仪器校准</span>
+              </template>
+              <el-menu-item index="instrument-inner-cal">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">仪器内校</span>
+              </el-menu-item>
+              <el-menu-item index="instrument-outer-cal">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">仪器外校</span>
+              </el-menu-item>
+            </el-sub-menu>
+            <el-menu-item index="instrument-inter-check">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">空包材出厂</span>
+              <span class="menu-item-label">仪器期间核查</span>
             </el-menu-item>
-            <el-menu-item index="empty-pack-return-list">
+            <el-menu-item index="instrument-compare">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">空包材退回</span>
+              <span class="menu-item-label">仪器比对</span>
             </el-menu-item>
-            <el-menu-item index="empty-pack-pick-list">
+            <el-menu-item index="instrument-use-record">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">空包材领用</span>
+              <span class="menu-item-label">仪器使用记录</span>
             </el-menu-item>
+            <el-menu-item index="instrument-repair">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仪器维修</span>
+            </el-menu-item>
+            <el-sub-menu index="device-instrument-maintain">
+              <template #title>
+                <span class="menu-item-label">仪器保养</span>
+              </template>
+              <el-menu-item index="instrument-maintain-plan">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">保养方案</span>
+              </el-menu-item>
+              <el-menu-item index="instrument-maintain-schedule">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">保养计划</span>
+              </el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-instrument-check">
+              <template #title>
+                <span class="menu-item-label">仪器点检</span>
+              </template>
+              <el-menu-item index="instrument-check-plan">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">点检方案</span>
+              </el-menu-item>
+              <el-menu-item index="instrument-check-schedule">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">点检计划</span>
+              </el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-instrument-msa">
+              <template #title>
+                <span class="menu-item-label">MSA测量</span>
+              </template>
+              <el-menu-item index="msa-grr">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">GRR</span>
+              </el-menu-item>
+              <el-menu-item index="msa-bias">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">偏倚</span>
+              </el-menu-item>
+              <el-menu-item index="msa-stability">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">稳定性</span>
+              </el-menu-item>
+              <el-menu-item index="msa-linearity">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">线性</span>
+              </el-menu-item>
+            </el-sub-menu>
           </el-sub-menu>
         </el-sub-menu>
-        <el-sub-menu index="cylinder-mgmt">
+        <!-- 环境监测管理 -->
+        <el-sub-menu index="env-monitor-mgmt">
           <template #title>
             <menu-icon name="clipboard"></menu-icon>
-            <span class="menu-item-label">钢瓶管理</span>
+            <span class="menu-item-label">环境监测管理</span>
           </template>
-          <el-menu-item index="cyl-flow-list">
+          <el-menu-item index="env-monitor-plan">
             <menu-icon name="doc"></menu-icon>
-            <span class="menu-item-label">钢瓶流转履历</span>
+            <span class="menu-item-label">监测方案设置</span>
           </el-menu-item>
-          <el-menu-item index="cyl-order-list">
+          <el-menu-item index="env-monitor-ledger">
             <menu-icon name="doc"></menu-icon>
-            <span class="menu-item-label">充装订单</span>
+            <span class="menu-item-label">监测参数台账</span>
           </el-menu-item>
-          <el-menu-item index="cyl-frame-assembly-list">
+          <el-menu-item index="env-monitor-stats">
             <menu-icon name="doc"></menu-icon>
-            <span class="menu-item-label">瓶框拆装</span>
+            <span class="menu-item-label">监测参数统计</span>
           </el-menu-item>
-          <el-menu-item index="cyl-valve-assembly-list">
-            <menu-icon name="doc"></menu-icon>
-            <span class="menu-item-label">阀门拆装</span>
-          </el-menu-item>
-          <el-menu-item index="cyl-fill-list">
-            <menu-icon name="doc"></menu-icon>
-            <span class="menu-item-label">钢瓶充装</span>
-          </el-menu-item>
-          <el-menu-item index="cyl-pack-list">
-            <menu-icon name="doc"></menu-icon>
-            <span class="menu-item-label">钢瓶包装</span>
-          </el-menu-item>
-          <el-menu-item index="cyl-annual-inspect-list">
-            <menu-icon name="doc"></menu-icon>
-            <span class="menu-item-label">待年检清单</span>
-          </el-menu-item>
-          <el-menu-item index="cyl-annual-do-list">
-            <menu-icon name="doc"></menu-icon>
-            <span class="menu-item-label">钢瓶年检</span>
-          </el-menu-item>
+        </el-sub-menu>
+        <!-- 能源管理 -->
+        <el-sub-menu index="energy-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">能源管理</span>
+          </template>
+        </el-sub-menu>
+        <!-- 通知管理 -->
+        <el-sub-menu index="notification-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">通知管理</span>
+          </template>
+        </el-sub-menu>
+        <!-- 系统管理 -->
+        <el-sub-menu index="system-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">系统管理</span>
+          </template>
         </el-sub-menu>
       </el-menu>
       <el-menu v-else :key="'app-' + menuActive" :default-active="menuActive" :default-openeds="['wms-mgmt', 'wms-empty-pack']" background-color="#FFFFFF" text-color="#262626" active-text-color="#1A4099" @select="onMenuSelect">
@@ -3178,19 +3424,29 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
               <el-button type="primary" class="demo-dict-aside__add" @click="onDictTypeAdd">新建字典类型</el-button>
               <ul class="demo-dict-type-list">
-                <li
-                  v-for="t in dictFilteredTypes"
-                  :key="t.id"
-                  class="demo-dict-type-item"
-                  :class="{ 'is-active': dictSelectedTypeId === t.id }"
-                  @click="onSelectDictType(t)"
-                >
-                  <span class="demo-dict-type-item__name" :title="t.name">{{ t.name }}</span>
-                  <span class="demo-dict-type-item__ops">
-                    <el-button link type="primary" size="small" @click.stop="onDictTypeEdit(t)">编辑</el-button>
-                    <el-button link type="danger" size="small" @click.stop="onDictTypeDelete(t)">删除</el-button>
-                  </span>
+                <li v-for="g in dictModuleGroups" :key="g.module" class="demo-dict-module">
+                  <div class="demo-dict-module__head" @click="g.expanded = !g.expanded">
+                    <span class="demo-dict-module__arrow">{{ g.expanded ? '▼' : '▶' }}</span>
+                    <span class="demo-dict-module__label">{{ g.module }}</span>
+                    <span class="demo-dict-module__count">{{ g.types.length }} 类</span>
+                  </div>
+                  <ul v-show="g.expanded" class="demo-dict-type-sublist">
+                    <li
+                      v-for="t in g.types"
+                      :key="t.id"
+                      class="demo-dict-type-item"
+                      :class="{ 'is-active': dictSelectedTypeId === t.id }"
+                      @click="onSelectDictType(t)"
+                    >
+                      <span class="demo-dict-type-item__name" :title="t.name">{{ t.name }}</span>
+                      <span class="demo-dict-type-item__ops">
+                        <el-button link type="primary" size="small" @click.stop="onDictTypeEdit(t)">编辑</el-button>
+                        <el-button link type="danger" size="small" @click.stop="onDictTypeDelete(t)">删除</el-button>
+                      </span>
+                    </li>
+                  </ul>
                 </li>
+                <div v-if="!dictModuleGroups.length" class="demo-dict-sidebar-empty">暂无匹配的字典类型</div>
               </ul>
               <div class="demo-dict-aside-notes">
                 <h4>侧栏开发备注</h4>
@@ -9035,6 +9291,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
       <el-form-item label="类型名称" prop="name">
         <el-input v-model="dictTypeForm.name" placeholder="如 物料种类" />
       </el-form-item>
+      <el-form-item label="所属模块" prop="module">
+        <el-select v-model="dictTypeForm.module" placeholder="请选择所属模块" style="width:100%">
+          <el-option v-for="m in DICT_MODULES" :key="m" :label="m" :value="m" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="系统开发">
+        <el-switch v-model="dictTypeForm.systemDev" />
+      </el-form-item>
     </el-form>
     <template #footer>
       <el-button @click="dictTypeFormVisible = false">取消</el-button>
@@ -12543,7 +12807,7 @@ const DEV_NOTES_MAT = [
 
 const MAT_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
-  { field: 'code', title: '物料编码', width: 140, showOverflow: 'tooltip' },
+  { field: 'code', title: '物料编码', width: 140, fixed: 'left', showOverflow: 'tooltip' },
   { field: 'name', title: '物料名称', width: 160, showOverflow: 'tooltip' },
   { field: 'spec', title: '物料规格', width: 120, showOverflow: 'tooltip' },
   { field: 'categoryName', title: '物料种类', width: 120 },
@@ -14597,9 +14861,10 @@ function emptyUntForm() {
 const DICT_HINT_TEXT = '启用项供物料种类、采购/销售类型、包装规格等下拉使用（见字典项引用关系）。';
 
 const DICT_SIDEBAR_REMARKS = [
-  { no: 1, name: '初始化', desc: '进入页面默认不选中类型。' },
-  { no: 2, name: '查询', desc: '查询框为空展示全部类型；有值则按类型名称/编码模糊过滤。' },
-  { no: 3, name: '删除', desc: '类型下存在字典项时不可删除。' },
+  { no: 1, name: '初始化', desc: '进入页面默认全部模块节点展开，不选中类型。' },
+  { no: 2, name: '分组', desc: '字典类型按所属模块分组为树形结构，支持展开/折叠。' },
+  { no: 3, name: '查询', desc: '查询框为空展示全部类型；有值则按类型名称/编码模糊过滤，匹配模块自动展开，不匹配模块收起。' },
+  { no: 4, name: '删除', desc: '类型下存在字典项时不可删除。' },
 ];
 const DICT_DATA_REMARKS = [
   { no: 1, name: '唯一性', desc: '编码、名称在当前字典类型下均唯一（保存时校验）。' },
@@ -14622,11 +14887,16 @@ const DICT_COLUMNS = [
   { title: '操作', width: 120, fixed: 'right', slots: { default: 'dict_row_actions' } },
 ];
 
+const DICT_MODULES = [
+  '基础数据', '采购管理', '销售管理', '仓储管理', '生产管理',
+];
+
 const DICT_TYPES_SEED = [
-  { id: 'dt-mat', code: 'MATERIAL_CATEGORY', name: '物料种类' },
-  { id: 'dt-pur', code: 'PURCHASE_ORDER_TYPE', name: '采购类型' },
-  { id: 'dt-sale', code: 'SALES_ORDER_TYPE', name: '销售类型' },
-  { id: 'dt-pack', code: 'PACK_SPEC', name: '包装规格' },
+  { id: 'dt-mat', code: 'MATERIAL_CATEGORY', name: '物料种类', module: '基础数据' },
+  { id: 'dt-spec', code: 'MATERIAL_SPEC', name: '物料规格', module: '基础数据' },
+  { id: 'dt-pack', code: 'PACK_SPEC', name: '包装规格', module: '基础数据' },
+  { id: 'dt-pur', code: 'PURCHASE_ORDER_TYPE', name: '采购类型', module: '采购管理' },
+  { id: 'dt-sale', code: 'SALES_ORDER_TYPE', name: '销售类型', module: '销售管理' },
 ];
 
 function buildSeedDictItems() {
@@ -14635,6 +14905,9 @@ function buildSeedDictItems() {
     { typeId: 'dt-mat', items: [
       ['RAW', '原料', ''], ['PACK', '包材', ''], ['SEMI', '半成品', ''],
       ['FG', '成品', ''], ['AUX', '辅料', ''],
+    ]},
+    { typeId: 'dt-spec', items: [
+      ['AR_500', 'AR 500ml', ''], ['CP_25', 'CP 2.5L', ''], ['IND_200', '工业级 200L', ''],
     ]},
     { typeId: 'dt-pur', items: [
       ['STD', '标准采购', '常规采购订单'], ['URG', '紧急采购', ''], ['OUT', '委外采购', ''],
@@ -14671,7 +14944,7 @@ function buildSeedDictItems() {
 const SEED_DICT_ITEMS = buildSeedDictItems();
 
 function emptyDictTypeForm() {
-  return { id: '', code: '', name: '' };
+  return { id: '', code: '', name: '', module: '', systemDev: false };
 }
 
 function emptyDictItemForm() {
@@ -17268,7 +17541,25 @@ const LOWCODE_MENU_KEYS = ['formdatasource', 'formdesigner'];
 const CAPTURE_DATA_MENU_KEYS = ['capturepoint', 'captureitem', 'captureplan'];
 const LABEL_CONFIG_MENU_KEYS = ['labeldatasource', 'labelconfig', 'printtask'];
 const BASIC_DATA_MENU_KEYS = ['material', 'matunitconv', 'customer', 'supplier', 'unit', 'dict'];
-const DEMO_STUB_MENU_KEYS = ['formdatasource', 'appinfoconfig', 'packprocess', 'packcraft'];
+const DEMO_STUB_MENU_KEYS = ['formdatasource', 'appinfoconfig', 'packprocess', 'packcraft',
+  /* ── 条码管理 ── */
+  'barcodefixedflow', 'barcodesplit', 'barcodemerge', 'barcodeoutersplit', 'barcodescrap', 'barcodefrozen', 'barcodeabnormalfreeze', 'barcodeunfreeze',
+  /* ── 批次追溯 ── */
+  'batchevents', 'batchtracemap',
+  /* ── 生产管理 ── */
+  'prodorder', 'batchformula', 'batchworkorder',
+  /* ── 设备管理 ── */
+  'instrumentscrapapply', 'instrumentscraprecord', 'instrumentperiodic', 'instrumentinnercal', 'instrumentoutercal', 'instrumentintercheck', 'instrumentcompare', 'instrumentuserecord', 'instrumentrepair', 'instrumentmaintainplan', 'instrumentmaintainschedule', 'instrumentcheckplan', 'instrumentcheckschedule', 'msagrr', 'msabias', 'msastability', 'msalinearity',
+  /* ── 环境监测管理 ── */
+  'envmonitorplan', 'envmonitorledger', 'envmonitorstats'
+];
+/* ── 新增模块 MENU_KEYS ── */
+const BARCODE_MENU_KEYS = ['barcodefixedflow', 'barcodesplit', 'barcodemerge', 'barcodeoutersplit', 'barcodescrap', 'barcodefrozen', 'barcodeabnormalfreeze', 'barcodeunfreeze'];
+const DEVICE_MENU_KEYS = ['instrumentscrapapply', 'instrumentscraprecord', 'instrumentperiodic', 'instrumentinnercal', 'instrumentoutercal', 'instrumentintercheck', 'instrumentcompare', 'instrumentuserecord', 'instrumentrepair', 'instrumentmaintainplan', 'instrumentmaintainschedule', 'instrumentcheckplan', 'instrumentcheckschedule', 'msagrr', 'msabias', 'msastability', 'msalinearity'];
+const ENV_MONITOR_MENU_KEYS = ['envmonitorplan', 'envmonitorledger', 'envmonitorstats'];
+const BATCH_TRACE_MENU_KEYS = ['batchevents', 'batchtracemap'];
+const PRODUCTION_MENU_KEYS = ['prodorder', 'batchformula', 'batchworkorder'];
+const CYLINDER_MGMT_MENU_KEYS = ['cylflow', 'cylorder', 'cylframeassembly', 'cylvalveassembly', 'cylfill', 'cylpack', 'cylannualinspect', 'cylannualdo'];
 
 
 // ====== 钢瓶管理：钢瓶流转履历 ======
@@ -18034,6 +18325,44 @@ const app = createApp({
       cylpack: 'cyl-pack-list',
       cylannualinspect: 'cyl-annual-inspect-list',
       cylannualdo: 'cyl-annual-do-list',
+      /* ── 条码管理 ── */
+      barcodefixedflow: 'barcode-fixed-flow',
+      barcodesplit: 'barcode-split',
+      barcodemerge: 'barcode-merge',
+      barcodeoutersplit: 'barcode-outer-split',
+      barcodescrap: 'barcode-scrap',
+      barcodefrozen: 'barcode-frozen-list',
+      barcodeabnormalfreeze: 'barcode-abnormal-freeze',
+      barcodeunfreeze: 'barcode-unfreeze',
+      /* ── 批次追溯 ── */
+      batchevents: 'batch-event-list',
+      batchtracemap: 'batch-trace-map',
+      /* ── 生产管理 ── */
+      prodorder: 'prod-order-list',
+      batchformula: 'batch-formula-list',
+      batchworkorder: 'batch-work-order-list',
+      /* ── 设备管理 ── */
+      instrumentscrapapply: 'instrument-scrap-apply',
+      instrumentscraprecord: 'instrument-scrap-record',
+      instrumentperiodic: 'instrument-periodic',
+      instrumentinnercal: 'instrument-inner-cal',
+      instrumentoutercal: 'instrument-outer-cal',
+      instrumentintercheck: 'instrument-inter-check',
+      instrumentcompare: 'instrument-compare',
+      instrumentuserecord: 'instrument-use-record',
+      instrumentrepair: 'instrument-repair',
+      instrumentmaintainplan: 'instrument-maintain-plan',
+      instrumentmaintainschedule: 'instrument-maintain-schedule',
+      instrumentcheckplan: 'instrument-check-plan',
+      instrumentcheckschedule: 'instrument-check-schedule',
+      msagrr: 'msa-grr',
+      msabias: 'msa-bias',
+      msastability: 'msa-stability',
+      msalinearity: 'msa-linearity',
+      /* ── 环境监测管理 ── */
+      envmonitorplan: 'env-monitor-plan',
+      envmonitorledger: 'env-monitor-ledger',
+      envmonitorstats: 'env-monitor-stats',
     }[currentMenu.value] || 'basic-material'));
     const menuOpeneds = computed(() => {
       if (demoUiMode.value === 'app') return ['wms-mgmt', 'wms-empty-pack'];
@@ -18057,17 +18386,30 @@ const app = createApp({
       if (WAREHOUSE_MENU_KEYS.includes(currentMenu.value)) open.push('basic-warehouse');
       if (ORDER_MENU_KEYS.includes(currentMenu.value)) open.push('basic-order');
       if (WMS_EMPTY_PACK_MENU_KEYS.includes(currentMenu.value)) open.push('wms-mgmt', 'wms-empty-pack');
+      if (BARCODE_MENU_KEYS.includes(currentMenu.value)) open.push('barcode-mgmt');
+      if (BATCH_TRACE_MENU_KEYS.includes(currentMenu.value)) open.push('batch-trace-mgmt');
+      if (PRODUCTION_MENU_KEYS.includes(currentMenu.value)) open.push('production-mgmt');
+      if (CYLINDER_MGMT_MENU_KEYS.includes(currentMenu.value)) open.push('cylinder-mgmt');
       if (QUALITY_MENU_KEYS.includes(currentMenu.value)) open.push('quality-mgmt', 'quality-inspect-mgmt');
+      if (DEVICE_MENU_KEYS.includes(currentMenu.value)) open.push('device-mgmt');
+      if (ENV_MONITOR_MENU_KEYS.includes(currentMenu.value)) open.push('env-monitor-mgmt');
       return open;
     });
     const breadcrumbRoot = computed(() => {
       if (WMS_EMPTY_PACK_MENU_KEYS.includes(currentMenu.value)) return '仓储管理';
+      if (BARCODE_MENU_KEYS.includes(currentMenu.value)) return '条码管理';
+      if (BATCH_TRACE_MENU_KEYS.includes(currentMenu.value)) return '批次追溯';
+      if (PRODUCTION_MENU_KEYS.includes(currentMenu.value)) return '生产管理';
+      if (CYLINDER_MGMT_MENU_KEYS.includes(currentMenu.value)) return '钢瓶管理';
       if (QUALITY_MENU_KEYS.includes(currentMenu.value)) return '质量管理';
+      if (DEVICE_MENU_KEYS.includes(currentMenu.value)) return '设备管理';
+      if (ENV_MONITOR_MENU_KEYS.includes(currentMenu.value)) return '环境监测管理';
       return '基础数据';
     });
     const breadcrumbMiddle = computed(() => {
       if (WMS_EMPTY_PACK_MENU_KEYS.includes(currentMenu.value)) return '空包材';
       if (QUALITY_MENU_KEYS.includes(currentMenu.value)) return '检验管理';
+      if (DEVICE_MENU_KEYS.includes(currentMenu.value)) return '仪器管理';
       if (SPC_DATA_MENU_KEYS.includes(currentMenu.value)) return 'SPC资料';
       if (INSPECT_DATA_MENU_KEYS.includes(currentMenu.value)) return '检验资料';
       if (CAPTURE_DATA_MENU_KEYS.includes(currentMenu.value)) return '采集资料';
@@ -18086,6 +18428,14 @@ const app = createApp({
       if (LAB_DATA_MENU_KEYS.includes(currentMenu.value)) return '实验室资料';
       if (currentMenu.value === 'spcrulelist') return 'SPC资料';
       if (OUTER_PACK_MENU_KEYS.includes(currentMenu.value)) return '外包材资料';
+      if (BARCODE_MENU_KEYS.includes(currentMenu.value) && ['barcodesplit', 'barcodemerge'].includes(currentMenu.value)) return '流水码拆组';
+      if (BARCODE_MENU_KEYS.includes(currentMenu.value) && ['barcodescrap'].includes(currentMenu.value)) return '报废处理';
+      if (BARCODE_MENU_KEYS.includes(currentMenu.value) && ['barcodefrozen', 'barcodeabnormalfreeze', 'barcodeunfreeze'].includes(currentMenu.value)) return '异常冻结';
+      if (DEVICE_MENU_KEYS.includes(currentMenu.value) && ['instrumentscrapapply', 'instrumentscraprecord'].includes(currentMenu.value)) return '仪器报废';
+      if (DEVICE_MENU_KEYS.includes(currentMenu.value) && ['instrumentinnercal', 'instrumentoutercal'].includes(currentMenu.value)) return '仪器校准';
+      if (DEVICE_MENU_KEYS.includes(currentMenu.value) && ['instrumentmaintainplan', 'instrumentmaintainschedule'].includes(currentMenu.value)) return '仪器保养';
+      if (DEVICE_MENU_KEYS.includes(currentMenu.value) && ['instrumentcheckplan', 'instrumentcheckschedule'].includes(currentMenu.value)) return '仪器点检';
+      if (DEVICE_MENU_KEYS.includes(currentMenu.value) && ['msagrr', 'msabias', 'msastability', 'msalinearity'].includes(currentMenu.value)) return 'MSA测量';
       return '';
     });
     const breadcrumbGroup = computed(() => {
@@ -18184,6 +18534,44 @@ const app = createApp({
       qcspcoverview: 'SPC查询总览',
       qcreportissue: '开具报告',
       qcreportconfig: '报告配置',
+      /* ── 条码管理 ── */
+      barcodefixedflow: '固定包材流转履历',
+      barcodesplit: '流水码拆分',
+      barcodemerge: '流水码合并',
+      barcodeoutersplit: '外包材拆组',
+      barcodescrap: '报废处理',
+      barcodefrozen: '冻结中清单',
+      barcodeabnormalfreeze: '异常冻结',
+      barcodeunfreeze: '冻结解除',
+      /* ── 批次追溯 ── */
+      batchevents: '批次关系事件表',
+      batchtracemap: '批次追溯导图',
+      /* ── 生产管理 ── */
+      prodorder: '生产订单',
+      batchformula: '批次配方',
+      batchworkorder: '批次工单',
+      /* ── 设备管理 ── */
+      instrumentscrapapply: '报废申请',
+      instrumentscraprecord: '报废记录',
+      instrumentperiodic: '仪器定检',
+      instrumentinnercal: '仪器内校',
+      instrumentoutercal: '仪器外校',
+      instrumentintercheck: '仪器期间核查',
+      instrumentcompare: '仪器比对',
+      instrumentuserecord: '仪器使用记录',
+      instrumentrepair: '仪器维修',
+      instrumentmaintainplan: '保养方案',
+      instrumentmaintainschedule: '保养计划',
+      instrumentcheckplan: '点检方案',
+      instrumentcheckschedule: '点检计划',
+      msagrr: 'GRR',
+      msabias: '偏倚',
+      msastability: '稳定性',
+      msalinearity: '线性',
+      /* ── 环境监测管理 ── */
+      envmonitorplan: '监测方案设置',
+      envmonitorledger: '监测参数台账',
+      envmonitorstats: '监测参数统计',
     }[currentMenu.value] || '物料列表');
     });
 
@@ -19907,6 +20295,17 @@ const app = createApp({
       return dictTypes.value.filter((t) => t.code.includes(kw) || t.name.includes(kw));
     });
 
+    const dictModuleGroups = computed(() => {
+      const filtered = dictFilteredTypes.value;
+      return DICT_MODULES.map((module) => ({
+        module,
+        expanded: dictModuleExpanded[module] !== undefined ? dictModuleExpanded[module] : true,
+        types: filtered.filter((t) => t.module === module),
+      })).filter((g) => g.types.length > 0);
+    });
+
+    const dictModuleExpanded = reactive({});
+
     const dictSelectedType = computed(() => dictTypes.value.find((t) => t.id === dictSelectedTypeId.value) || null);
 
     const dictTabLabel = computed(() => (
@@ -19933,6 +20332,7 @@ const app = createApp({
     const dictTypeRules = {
       code: [{ required: true, message: '请输入类型编码', trigger: 'blur' }],
       name: [{ required: true, message: '请输入类型名称', trigger: 'blur' }],
+      module: [{ required: true, message: '请选择所属模块', trigger: 'change' }],
     };
 
     const dictItemRules = {
@@ -20586,6 +20986,44 @@ const app = createApp({
       else if (index === 'cyl-pack-list') currentMenu.value = 'cylpack';
       else if (index === 'cyl-annual-inspect-list') currentMenu.value = 'cylannualinspect';
       else if (index === 'cyl-annual-do-list') currentMenu.value = 'cylannualdo';
+      /* ── 条码管理 ── */
+      else if (index === 'barcode-fixed-flow') currentMenu.value = 'barcodefixedflow';
+      else if (index === 'barcode-split') currentMenu.value = 'barcodesplit';
+      else if (index === 'barcode-merge') currentMenu.value = 'barcodemerge';
+      else if (index === 'barcode-outer-split') currentMenu.value = 'barcodeoutersplit';
+      else if (index === 'barcode-scrap') currentMenu.value = 'barcodescrap';
+      else if (index === 'barcode-frozen-list') currentMenu.value = 'barcodefrozen';
+      else if (index === 'barcode-abnormal-freeze') currentMenu.value = 'barcodeabnormalfreeze';
+      else if (index === 'barcode-unfreeze') currentMenu.value = 'barcodeunfreeze';
+      /* ── 批次追溯 ── */
+      else if (index === 'batch-event-list') currentMenu.value = 'batchevents';
+      else if (index === 'batch-trace-map') currentMenu.value = 'batchtracemap';
+      /* ── 生产管理 ── */
+      else if (index === 'prod-order-list') currentMenu.value = 'prodorder';
+      else if (index === 'batch-formula-list') currentMenu.value = 'batchformula';
+      else if (index === 'batch-work-order-list') currentMenu.value = 'batchworkorder';
+      /* ── 设备管理 ── */
+      else if (index === 'instrument-scrap-apply') currentMenu.value = 'instrumentscrapapply';
+      else if (index === 'instrument-scrap-record') currentMenu.value = 'instrumentscraprecord';
+      else if (index === 'instrument-periodic') currentMenu.value = 'instrumentperiodic';
+      else if (index === 'instrument-inner-cal') currentMenu.value = 'instrumentinnercal';
+      else if (index === 'instrument-outer-cal') currentMenu.value = 'instrumentoutercal';
+      else if (index === 'instrument-inter-check') currentMenu.value = 'instrumentintercheck';
+      else if (index === 'instrument-compare') currentMenu.value = 'instrumentcompare';
+      else if (index === 'instrument-use-record') currentMenu.value = 'instrumentuserecord';
+      else if (index === 'instrument-repair') currentMenu.value = 'instrumentrepair';
+      else if (index === 'instrument-maintain-plan') currentMenu.value = 'instrumentmaintainplan';
+      else if (index === 'instrument-maintain-schedule') currentMenu.value = 'instrumentmaintainschedule';
+      else if (index === 'instrument-check-plan') currentMenu.value = 'instrumentcheckplan';
+      else if (index === 'instrument-check-schedule') currentMenu.value = 'instrumentcheckschedule';
+      else if (index === 'msa-grr') currentMenu.value = 'msagrr';
+      else if (index === 'msa-bias') currentMenu.value = 'msabias';
+      else if (index === 'msa-stability') currentMenu.value = 'msastability';
+      else if (index === 'msa-linearity') currentMenu.value = 'msalinearity';
+      /* ── 环境监测管理 ── */
+      else if (index === 'env-monitor-plan') currentMenu.value = 'envmonitorplan';
+      else if (index === 'env-monitor-ledger') currentMenu.value = 'envmonitorledger';
+      else if (index === 'env-monitor-stats') currentMenu.value = 'envmonitorstats';
       else return;
       selectedIds.value = [];
       supSelectedIds.value = [];
@@ -22540,6 +22978,14 @@ const app = createApp({
 
     function onDictTypeQuery() {
       dictTypeFilterKeyword.value = dictTypeKeyword.value.trim();
+      const kw = dictTypeFilterKeyword.value;
+      dictModuleGroups.forEach((g) => {
+        if (!kw) {
+          g.expanded = true;
+        } else {
+          g.expanded = g.types.some((t) => t.code.includes(kw) || t.name.includes(kw));
+        }
+      });
     }
     function onSelectDictType(t) {
       dictSelectedTypeId.value = t.id;
@@ -28055,7 +28501,7 @@ function onAwFormSave() {
       onIqaiAddLine, onIqaiCopyLine, onIqaiRemoveLine, onIqaiOpenMatPicker, onIqaiMatPickerConfirm, onIqaiPickMaterialDblclick,
       onIqaiLineProdChange, onIqaiLineSamplePointChange, onIqaiLineTeamChange, onIqaiLinePlanChange,
       dictTypeKeyword, dictSelectedTypeId, dictFilteredTypes, dictTabLabel, dictToolbarTitle,
-      dictQueryExpanded, dictQuery, dictFiltered, dictPagedData, dictEmptyText,
+      dictQueryExpanded, dictModuleGroups, DICT_MODULES, dictQuery, dictFiltered, dictPagedData, dictEmptyText,
       dictSelectedIds, dictPage, dictPageSize, dictColumns, dictSelectedTypeLabel,
       dictTypeFormVisible, dictTypeFormMode, dictTypeFormRef, dictTypeForm, dictTypeRules,
       dictItemFormVisible, dictItemFormMode, dictItemFormTitle, dictItemFormRef, dictItemForm, dictItemRules,
