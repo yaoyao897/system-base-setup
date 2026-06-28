@@ -625,6 +625,10 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   <span class="menu-item-label">气瓶档案</span>
                 </el-menu-item>
               </el-sub-menu>
+              <el-menu-item index="reactor-system-archive-list" disabled>
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">反应系统档案</span>
+              </el-menu-item>
               <el-menu-item index="app-info-config-list" disabled>
                 <menu-icon name="doc"></menu-icon>
                 <span class="menu-item-label">APP信息查看配置</span>
@@ -646,12 +650,18 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 <menu-icon name="doc"></menu-icon>
                 <span class="menu-item-label">阀门档案-不锈钢</span>
               </el-menu-item>
-              
-              <el-menu-item index="valve-cylinder-list">阀门档案-气瓶</el-menu-item>
-              <el-menu-item index="annual-warning-list">年检预警</el-menu-item>
-              <el-menu-item index="bottle-frame-list">瓶框档案</el-menu-item>
-              <el-menu-item index="cylinder-process-list">钢瓶工序</el-menu-item>
-              <el-menu-item index="cylinder-craft-list">钢瓶工艺</el-menu-item>
+              <el-menu-item index="bottle-frame-list">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">瓶框档案</span>
+              </el-menu-item>
+              <el-menu-item index="cylinder-process-list">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">钢瓶工序</span>
+              </el-menu-item>
+              <el-menu-item index="cylinder-craft-list">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">钢瓶工艺</span>
+              </el-menu-item>
 <el-menu-item index="valve-cylinder-list">
                 <menu-icon name="doc"></menu-icon>
                 <span class="menu-item-label">阀门档案-气瓶</span>
@@ -731,14 +741,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">自动化报检</span>
             </el-menu-item>
-          
-            <el-menu-item index="spectrum-file-list">谱图文件</el-menu-item>
-            <el-menu-item index="inspect-ledger-list">检验台账</el-menu-item>
-            <el-menu-item index="data-entry-list">数据录入</el-menu-item>
-            <el-menu-item index="inspect-apply-list">报检单</el-menu-item>
-            <el-menu-item index="pending-review-list">待复核</el-menu-item>
-            <el-menu-item index="pending-sample-list">待取样</el-menu-item>
-            <el-menu-item index="extra-sample-add-list">加样申请</el-menu-item>
+
 
 </el-sub-menu>
           <el-sub-menu index="basic-spc-data">
@@ -771,7 +774,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <span class="menu-item-label">σ计算方法</span>
             </el-menu-item>
           
-            <el-menu-item index="spc-rule-list">规则设置</el-menu-item>
 </el-sub-menu>
           <el-sub-menu index="basic-equip-data">
             <template #title>
@@ -786,7 +788,17 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <el-icon><FolderOpened /></el-icon>
               <span>实验室资料</span>
             </template>
+            <el-menu-item index="lab-reagent-list" disabled>试剂列表</el-menu-item>
+            <el-menu-item index="lab-solution-list" disabled>试液列表</el-menu-item>
             <el-menu-item index="lab-sample-list">样品列表</el-menu-item>
+            <el-menu-item index="lab-consumable-list" disabled>耗材列表</el-menu-item>
+            <el-menu-item index="lab-standard-list" disabled>标准物质列表</el-menu-item>
+            <el-menu-item index="lab-warehouse-list" disabled>仓库列表</el-menu-item>
+            <el-menu-item index="lab-reagent-archive" disabled>试剂档案</el-menu-item>
+            <el-menu-item index="lab-solution-archive" disabled>试液档案</el-menu-item>
+            <el-menu-item index="lab-sample-archive" disabled>样品档案</el-menu-item>
+            <el-menu-item index="lab-standard-archive" disabled>标准物质档案</el-menu-item>
+            <el-menu-item index="lab-form-list" disabled>实验室表单</el-menu-item>
           </el-sub-menu>
           <el-sub-menu index="basic-capture-data">
             <template #title>
@@ -838,10 +850,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <span class="menu-item-label">表单设计器</span>
             </el-menu-item>
           </el-sub-menu>
-          <el-menu-item index="basic-production" disabled>
-            <menu-icon name="clipboard"></menu-icon>
-            <span class="menu-item-label">生产资料</span>
-          </el-menu-item>
         </el-sub-menu>
         <!-- 仓储管理 -->
         <el-sub-menu index="wms-mgmt">
@@ -869,6 +877,116 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <el-menu-item index="empty-pack-pick-list">
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">空包材领用</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="wms-purchase">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">采购</span>
+            </template>
+            <el-menu-item index="purchase-inbound-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">采购入库</span>
+            </el-menu-item>
+            <el-menu-item index="purchase-return-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">采购退货</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="wms-produce">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">生产</span>
+            </template>
+            <el-menu-item index="prod-pick-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">生产领料</span>
+            </el-menu-item>
+            <el-menu-item index="prod-return-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">生产退料</span>
+            </el-menu-item>
+            <el-menu-item index="prod-inbound-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">生产入库</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="wms-sales">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">销售</span>
+            </template>
+            <el-menu-item index="sales-prepare-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">销售备货</span>
+            </el-menu-item>
+            <el-menu-item index="sales-ship-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">销售发货</span>
+            </el-menu-item>
+            <el-menu-item index="sales-return-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">销售退货</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="wms-warehouse-inner">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">库内</span>
+            </template>
+            <el-menu-item index="inner-split-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">库内分装</span>
+            </el-menu-item>
+            <el-menu-item index="inner-merge-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">库内汇入</span>
+            </el-menu-item>
+            <el-menu-item index="inner-transfer-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">库内转移</span>
+            </el-menu-item>
+            <el-menu-item index="inner-order-change-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">库内转序</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="wms-other">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">其他</span>
+            </template>
+            <el-menu-item index="other-inbound-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">其他入库</span>
+            </el-menu-item>
+            <el-menu-item index="other-outbound-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">其他出库</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="wms-stocktake">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">盘点</span>
+            </template>
+            <el-menu-item index="stock-full-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">库存全盘</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="wms-report">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">报表统计</span>
+            </template>
+            <el-menu-item index="wms-warehouse-stock-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仓库库存</span>
+            </el-menu-item>
+            <el-menu-item index="wms-expiry-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">过期清单</span>
             </el-menu-item>
           </el-sub-menu>
         </el-sub-menu>
@@ -959,6 +1077,31 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <menu-icon name="doc"></menu-icon>
             <span class="menu-item-label">批次工单</span>
           </el-menu-item>
+          <el-sub-menu index="prod-record">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">生产记录</span>
+            </template>
+            <el-menu-item index="prod-feed-record-list" disabled>投料记录</el-menu-item>
+            <el-menu-item index="prod-loss-record-list" disabled>物料损耗</el-menu-item>
+            <el-menu-item index="prod-ctrl-param-ledger-list" disabled>中控参数台账</el-menu-item>
+            <el-menu-item index="prod-equip-run-ledger-list" disabled>设备运行台账</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="prod-store">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">存放管理</span>
+            </template>
+            <el-menu-item index="prod-split-list" disabled>生产分装</el-menu-item>
+            <el-menu-item index="prod-merge-list" disabled>生产汇入</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="prod-stats">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">统计报表</span>
+            </template>
+            <el-menu-item index="prod-line-warehouse-stock-list" disabled>线边仓库存</el-menu-item>
+          </el-sub-menu>
         </el-sub-menu>
         <!-- 钢瓶管理 -->
         <el-sub-menu index="cylinder-mgmt">
@@ -998,6 +1141,37 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <menu-icon name="doc"></menu-icon>
             <span class="menu-item-label">钢瓶年检</span>
           </el-menu-item>
+          <el-sub-menu index="cyl-scrap">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">钢瓶报废</span>
+            </template>
+            <el-menu-item index="cyl-pending-scrap-list" disabled>待报废清单</el-menu-item>
+            <el-menu-item index="cyl-scrap-list" disabled>钢瓶报废</el-menu-item>
+          </el-sub-menu>
+        </el-sub-menu>
+        <!-- 容器管理 -->
+        <el-sub-menu index="container-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">容器管理</span>
+          </template>
+          <el-sub-menu index="container-scrap">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">报废处理</span>
+            </template>
+            <el-menu-item index="container-scrap-list" disabled>报废处理</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="container-freeze">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">异常冻结</span>
+            </template>
+            <el-menu-item index="container-frozen-list" disabled>冻结中清单</el-menu-item>
+            <el-menu-item index="container-abnormal-freeze" disabled>异常冻结</el-menu-item>
+            <el-menu-item index="container-unfreeze" disabled>冻结解除</el-menu-item>
+          </el-sub-menu>
         </el-sub-menu>
         <!-- 质量管理 -->
         <el-sub-menu index="quality-mgmt">
@@ -1030,6 +1204,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">数据录入-按样品</span>
             </el-menu-item>
+            <el-menu-item index="pending-review-doc-list" disabled>待复核报检单</el-menu-item>
           <!-- 检验管理-数据 -->
           <el-sub-menu index="quality-inspect-mgmt2">
             <template #title><span class="menu-item-label">检验管理-数据</span></template>
@@ -1081,6 +1256,10 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           <!-- 偏差处置 -->
           <el-sub-menu index="quality-deviation">
             <template #title><span class="menu-item-label">偏差处置</span></template>
+            <el-menu-item index="qcprocdeviation-list" disabled>生产过程偏差</el-menu-item>
+            <el-menu-item index="qcmatdeviation-list" disabled>生产物料偏差</el-menu-item>
+            <el-menu-item index="qcfilldeviation-list" disabled>充装产品偏差</el-menu-item>
+            <el-menu-item index="qcpurchasedeviation-list" disabled>采购收料偏差</el-menu-item>
             <el-menu-item index="qcctrldeviation-list">中控参数偏差</el-menu-item>
           </el-sub-menu>
           <!-- 纠正预防 -->
@@ -1101,6 +1280,82 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <el-menu-item index="qcreportconfig-list">报告配置</el-menu-item>
           </el-sub-menu>
 
+          <el-sub-menu index="quality-control-limit">
+            <template #title><span class="menu-item-label">控制限变更</span></template>
+            <el-menu-item index="qclimitcalc-list" disabled>控限计算</el-menu-item>
+            <el-menu-item index="qclimitchange-list" disabled>控限变更</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="quality-continuous">
+            <template #title><span class="menu-item-label">持续改进</span></template>
+            <el-menu-item index="qccontinuous-list" disabled>持续改进</el-menu-item>
+            <el-menu-item index="qcimprovehandle-list" disabled>改进处理</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="quality-system">
+            <template #title><span class="menu-item-label">质量体系管理</span></template>
+            <el-menu-item index="qcinneraudit-list" disabled>内部评审</el-menu-item>
+            <el-menu-item index="qcmgrreview-list" disabled>管理评审</el-menu-item>
+            <el-menu-item index="qcouteraudit-list" disabled>外部评审</el-menu-item>
+          </el-sub-menu>
+          <!-- 质量报告补全 -->
+          <el-menu-item index="qcreportdatasource-list" disabled>质量报告数据源</el-menu-item>
+          <el-menu-item index="qcreporttemplate-list" disabled>模板文件</el-menu-item>
+          <!-- SPC管理补全 -->
+          <el-sub-menu index="quality-spc-stats">
+            <template #title><span class="menu-item-label">检验SPC统计</span></template>
+            <el-menu-item index="qcspcmulti-list" disabled>检验SPC-多图</el-menu-item>
+            <el-menu-item index="qcspcsingle-list" disabled>检验SPC-单图</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="quality-spc-ctrl-stats">
+            <template #title><span class="menu-item-label">中控SPC统计</span></template>
+            <el-menu-item index="qcspcctrlmq-list" disabled>计量SPC-多图</el-menu-item>
+            <el-menu-item index="qcspcctrlsq-list" disabled>计量SPC-单图</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="quality-spc-report">
+            <template #title><span class="menu-item-label">SPC报告</span></template>
+            <el-menu-item index="qcspcreportissue-list" disabled>SPC报告开具</el-menu-item>
+            <el-menu-item index="qcspcreportledger-list" disabled>SPC报告台账</el-menu-item>
+          </el-sub-menu>
+          </el-sub-menu>
+        </el-sub-menu>
+        <!-- 实验室管理 -->
+        <el-sub-menu index="lab-mgmt">
+          <template #title>
+            <menu-icon name="clipboard"></menu-icon>
+            <span class="menu-item-label">实验室管理</span>
+          </template>
+          <el-sub-menu index="lab-reagent-mgmt">
+            <template #title><span class="menu-item-label">试剂管理</span></template>
+            <el-menu-item index="lab-reagent-in-list" disabled>试剂入库</el-menu-item>
+            <el-menu-item index="lab-reagent-out-list" disabled>试剂出库</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="lab-solution-mgmt">
+            <template #title><span class="menu-item-label">试液管理</span></template>
+            <el-menu-item index="lab-solution-in-list" disabled>试液入库</el-menu-item>
+            <el-menu-item index="lab-solution-out-list" disabled>试液出库</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="lab-consumable-mgmt">
+            <template #title><span class="menu-item-label">耗材管理</span></template>
+            <el-menu-item index="lab-consumable-in-list" disabled>耗材入库</el-menu-item>
+            <el-menu-item index="lab-consumable-out-list" disabled>耗材出库</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="lab-sample-mgmt">
+            <template #title><span class="menu-item-label">样品管理</span></template>
+            <el-menu-item index="lab-sample-in-list" disabled>样品入库</el-menu-item>
+            <el-menu-item index="lab-sample-out-list" disabled>样品出库</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="lab-standard-mgmt">
+            <template #title><span class="menu-item-label">标准物质管理</span></template>
+            <el-menu-item index="lab-standard-in-list" disabled>标准物质入库</el-menu-item>
+            <el-menu-item index="lab-standard-out-list" disabled>标准物质出库</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="lab-scrap-mgmt">
+            <template #title><span class="menu-item-label">报废处理</span></template>
+            <el-menu-item index="lab-pending-scrap-list" disabled>待报废清单</el-menu-item>
+            <el-menu-item index="lab-scrap-list" disabled>报废处理</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="lab-stock-board">
+            <template #title><span class="menu-item-label">库存看板</span></template>
+            <el-menu-item index="lab-stock-board-list" disabled>库存看板</el-menu-item>
           </el-sub-menu>
         </el-sub-menu>
         <!-- 设备管理 -->
@@ -1114,6 +1369,10 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <menu-icon name="doc"></menu-icon>
               <span class="menu-item-label">仪器管理</span>
             </template>
+            <el-menu-item index="instrument-ledger-list" disabled>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">仪器台账</span>
+            </el-menu-item>
             <el-sub-menu index="device-instrument-scrap">
               <template #title>
                 <span class="menu-item-label">仪器报废</span>
@@ -1207,6 +1466,58 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 <span class="menu-item-label">线性</span>
               </el-menu-item>
             </el-sub-menu>
+            <el-sub-menu index="device-instrument-enable">
+              <template #title><span class="menu-item-label">仪器启用</span></template>
+              <el-menu-item index="instrument-enable-apply" disabled>启用申请</el-menu-item>
+              <el-menu-item index="instrument-enable-record" disabled>启用记录</el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-instrument-disable">
+              <template #title><span class="menu-item-label">仪器停用</span></template>
+              <el-menu-item index="instrument-disable-apply" disabled>停用申请</el-menu-item>
+              <el-menu-item index="instrument-disable-record" disabled>停用记录</el-menu-item>
+            </el-sub-menu>
+          </el-sub-menu>
+          <!-- 设备管理 -->
+          <el-sub-menu index="device-equip-mgmt">
+            <template #title>
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">设备管理</span>
+            </template>
+            <el-sub-menu index="device-equip-repair">
+              <template #title><span class="menu-item-label">设备维修</span></template>
+              <el-menu-item index="equip-fault-report-list" disabled>故障报修</el-menu-item>
+              <el-menu-item index="equip-fault-repair-list" disabled>故障维修</el-menu-item>
+              <el-menu-item index="equip-replace-repair-list" disabled>替换件维修</el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-equip-scheduled">
+              <template #title><span class="menu-item-label">设备定检</span></template>
+              <el-menu-item index="equip-pending-scheduled-list" disabled>待定检清单</el-menu-item>
+              <el-menu-item index="equip-scheduled-list" disabled>设备定检</el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-equip-verify">
+              <template #title><span class="menu-item-label">设备校验</span></template>
+              <el-menu-item index="equip-pending-verify-list" disabled>待校验清单</el-menu-item>
+              <el-menu-item index="equip-verify-list" disabled>设备校验</el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-equip-check">
+              <template #title><span class="menu-item-label">设备点检</span></template>
+              <el-menu-item index="equip-check-plan-list" disabled>点检方案</el-menu-item>
+              <el-menu-item index="equip-check-schedule-list" disabled>点检计划</el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-equip-patrol">
+              <template #title><span class="menu-item-label">设备巡检</span></template>
+              <el-menu-item index="equip-patrol-plan-list" disabled>巡检方案</el-menu-item>
+              <el-menu-item index="equip-patrol-schedule-list" disabled>巡检计划</el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-equip-maintain">
+              <template #title><span class="menu-item-label">设备保养</span></template>
+              <el-menu-item index="equip-maintain-plan-list" disabled>保养方案</el-menu-item>
+              <el-menu-item index="equip-maintain-schedule-list" disabled>保养计划</el-menu-item>
+            </el-sub-menu>
+            <el-sub-menu index="device-equip-scrap">
+              <template #title><span class="menu-item-label">设备报废</span></template>
+              <el-menu-item index="equip-scrap-list" disabled>设备报废</el-menu-item>
+            </el-sub-menu>
           </el-sub-menu>
         </el-sub-menu>
         <!-- 环境监测管理 -->
@@ -1234,6 +1545,19 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <menu-icon name="clipboard"></menu-icon>
             <span class="menu-item-label">能源管理</span>
           </template>
+          <el-sub-menu index="energy-data-mgmt">
+            <template #title><span class="menu-item-label">数据管理</span></template>
+            <el-menu-item index="energy-collect-task-list" disabled>能源采集任务</el-menu-item>
+            <el-menu-item index="energy-collect-flow-list" disabled>能源采集流水</el-menu-item>
+            <el-menu-item index="energy-loss-flow-list" disabled>能源损耗流水</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="energy-report-mgmt">
+            <template #title><span class="menu-item-label">报表管理</span></template>
+            <el-menu-item index="energy-accounting-model-list" disabled>能源核算模型</el-menu-item>
+            <el-menu-item index="energy-accounting-stats-list" disabled>能源核算统计</el-menu-item>
+            <el-menu-item index="energy-report-config-list" disabled>报表方案配置</el-menu-item>
+            <el-menu-item index="energy-stats-report-list" disabled>能源统计报表</el-menu-item>
+          </el-sub-menu>
         </el-sub-menu>
         <!-- 通知管理 -->
         <el-sub-menu index="notification-mgmt">
