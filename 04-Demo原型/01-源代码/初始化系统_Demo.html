@@ -551,54 +551,40 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <span class="menu-item-label">数据字典</span>
             </el-menu-item>
           </el-sub-menu>
-          <el-sub-menu index="basic-capture-data">
+          <el-sub-menu index="basic-warehouse">
             <template #title>
               <menu-icon name="clipboard"></menu-icon>
-              <span class="menu-item-label">采集资料</span>
+              <span class="menu-item-label">仓储资料</span>
             </template>
-            <el-menu-item index="capture-point-list">
+            <el-menu-item index="warehouse-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">点位配置</span>
+              <span class="menu-item-label">仓库</span>
             </el-menu-item>
-            <el-menu-item index="capture-item-list">
+            <el-menu-item index="stock-warning-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">采集项目</span>
+              <span class="menu-item-label">库存预警</span>
             </el-menu-item>
-            <el-menu-item index="capture-plan-list">
+            <el-menu-item index="inspect-process-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">采集方案</span>
+              <span class="menu-item-label">检查工序</span>
+            </el-menu-item>
+            <el-menu-item index="inspect-craft-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">检查工艺</span>
             </el-menu-item>
           </el-sub-menu>
-          <el-sub-menu index="basic-label-config">
+          <el-sub-menu index="basic-order">
             <template #title>
               <menu-icon name="clipboard"></menu-icon>
-              <span class="menu-item-label">标签配置</span>
+              <span class="menu-item-label">订单资料</span>
             </template>
-            <el-menu-item index="label-datasource-list">
+            <el-menu-item index="purchase-order-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">标签数据源</span>
+              <span class="menu-item-label">采购订单</span>
             </el-menu-item>
-            <el-menu-item index="label-config-list">
+            <el-menu-item index="sales-order-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">标签配置</span>
-            </el-menu-item>
-            <el-menu-item index="label-print-task-list">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">打印任务</span>
-            </el-menu-item>
-          </el-sub-menu>
-          <el-sub-menu index="basic-form-config">
-            <template #title>
-              <menu-icon name="clipboard"></menu-icon>
-              <span class="menu-item-label">表单配置</span>
-            </template>
-            <el-menu-item index="form-datasource-list">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">表单数据源</span>
-            </el-menu-item>
-            <el-menu-item index="form-designer">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">表单设计器</span>
+              <span class="menu-item-label">销售订单</span>
             </el-menu-item>
           </el-sub-menu>
           <el-sub-menu index="basic-container">
@@ -689,7 +675,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </el-menu-item>
             </el-sub-menu>
           </el-sub-menu>
-          
           <el-sub-menu index="basic-prod-data">
             <template #title>
               <el-icon><FolderOpened /></el-icon>
@@ -705,7 +690,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <el-menu-item index="prod-process-list">生产工序</el-menu-item>
             <el-menu-item index="prod-craft-list">生产工艺</el-menu-item>
           </el-sub-menu>
-
 <el-sub-menu index="basic-insp-data">
             <template #title>
               <menu-icon name="clipboard"></menu-icon>
@@ -757,15 +741,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             <el-menu-item index="extra-sample-add-list">加样申请</el-menu-item>
 
 </el-sub-menu>
-
-          <el-sub-menu index="basic-lab-data">
-            <template #title>
-              <el-icon><FolderOpened /></el-icon>
-              <span>实验室资料</span>
-            </template>
-            <el-menu-item index="lab-sample-list">样品列表</el-menu-item>
-          </el-sub-menu>
-
           <el-sub-menu index="basic-spc-data">
             <template #title>
               <menu-icon name="clipboard"></menu-icon>
@@ -798,40 +773,69 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           
             <el-menu-item index="spc-rule-list">规则设置</el-menu-item>
 </el-sub-menu>
-          <el-sub-menu index="basic-warehouse">
+          <el-sub-menu index="basic-equip-data">
+            <template #title>
+              <el-icon><FolderOpened /></el-icon>
+              <span>设备资料</span>
+            </template>
+            <el-menu-item index="equip-device-list" disabled>设备台账</el-menu-item>
+            <el-menu-item index="equip-tag-list" disabled>位号卡片</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="basic-lab-data">
+            <template #title>
+              <el-icon><FolderOpened /></el-icon>
+              <span>实验室资料</span>
+            </template>
+            <el-menu-item index="lab-sample-list">样品列表</el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="basic-capture-data">
             <template #title>
               <menu-icon name="clipboard"></menu-icon>
-              <span class="menu-item-label">仓储资料</span>
+              <span class="menu-item-label">采集资料</span>
             </template>
-            <el-menu-item index="warehouse-list">
+            <el-menu-item index="capture-point-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">仓库</span>
+              <span class="menu-item-label">点位配置</span>
             </el-menu-item>
-            <el-menu-item index="stock-warning-list">
+            <el-menu-item index="capture-item-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">库存预警</span>
+              <span class="menu-item-label">采集项目</span>
             </el-menu-item>
-            <el-menu-item index="inspect-process-list">
+            <el-menu-item index="capture-plan-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">检查工序</span>
-            </el-menu-item>
-            <el-menu-item index="inspect-craft-list">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">检查工艺</span>
+              <span class="menu-item-label">采集方案</span>
             </el-menu-item>
           </el-sub-menu>
-          <el-sub-menu index="basic-order">
+          <el-sub-menu index="basic-label-config">
             <template #title>
               <menu-icon name="clipboard"></menu-icon>
-              <span class="menu-item-label">订单资料</span>
+              <span class="menu-item-label">标签配置</span>
             </template>
-            <el-menu-item index="purchase-order-list">
+            <el-menu-item index="label-datasource-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">采购订单</span>
+              <span class="menu-item-label">标签数据源</span>
             </el-menu-item>
-            <el-menu-item index="sales-order-list">
+            <el-menu-item index="label-config-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">销售订单</span>
+              <span class="menu-item-label">标签配置</span>
+            </el-menu-item>
+            <el-menu-item index="label-print-task-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">打印任务</span>
+            </el-menu-item>
+          </el-sub-menu>
+          <el-sub-menu index="basic-form-config">
+            <template #title>
+              <menu-icon name="clipboard"></menu-icon>
+              <span class="menu-item-label">表单配置</span>
+            </template>
+            <el-menu-item index="form-datasource-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">表单数据源</span>
+            </el-menu-item>
+            <el-menu-item index="form-designer">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">表单设计器</span>
             </el-menu-item>
           </el-sub-menu>
           <el-menu-item index="basic-production" disabled>
