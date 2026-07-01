@@ -9900,7 +9900,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             draggable="true"
             @dragstart="onIcLibDragStart($event, p)"
             @dblclick="onIcAddNodeFromLib(p)"
-          >{{ p.name }}（{{ p.processType || '通用' }}）</div>
+          >{{ p.name }}</div>
           <el-empty v-if="!icLibFiltered.length" description="暂无启用工序" :image-size="48" />
         </div>
       </aside>
@@ -9944,7 +9944,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             class="demo-craft-node"
             :class="{ selected: icSelectedNodeId === node.id, unconfigured: !node.configured }"
             :style="{ left: node.x + 'px', top: node.y + 'px' }"
-            @dblclick.stop="onIcOpenFlowCtrl(node)"
           >
             <span
               class="demo-craft-node__port demo-craft-node__port--in"
@@ -9957,10 +9956,9 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               title="拖拽至目标工序入点连线"
               @mousedown.stop.prevent="onIcOutPortMouseDown($event, node)"
             ></span>
-            <div class="demo-craft-node__body" @mousedown.stop="onIcNodeMouseDown($event, node)" @click.stop="icSelectedNodeId = node.id">
+            <div class="demo-craft-node__body" @mousedown.stop="onIcNodeMouseDown($event, node)" @click.stop="onIcOpenFlowCtrl(node)">
               <button type="button" class="demo-craft-node__del" title="删除节点" @click.stop="onIcRemoveNode(node)">×</button>
               <div class="demo-craft-node__title">{{ node.processName }}</div>
-              <div class="demo-craft-node__sub">（{{ node.processType }}）</div>
               <el-button link type="primary" size="small" @click.stop="onIcOpenFlowCtrl(node)">配置</el-button>
             </div>
           </div>
@@ -17694,16 +17692,16 @@ function emptyIpForm() {
   };
 }
 
-const CRAFT_PACKAGE_TYPES = ['流水码类型', '桶装类型', '槽车类型', '储罐类型', '不锈钢桶类型', '气瓶类型'];
-const CRAFT_BUSINESS_DOCS = ['采购出入库', '生产领料', '生产退料', '生产入库', '其他出入库', '销售出入库'];
+const CRAFT_PACKAGE_TYPES = ['流水码', '桶装类型', '槽车类型', '储罐类型', '不锈钢类型', '气瓶类型'];
+const CRAFT_BUSINESS_DOCS = ['采购入库', '采购出库', '生产领料', '生产退料', '生产入库', '其他入库', '其他出库', '销售出库', '销售入库'];
 const CRAFT_PACKING_SPECS = [
   { id: 'spec-1', name: '200L标准桶', packageTypes: ['桶装类型'] },
   { id: 'spec-2', name: '50L便携桶', packageTypes: ['桶装类型'] },
-  { id: 'spec-3', name: '500ml流水码', packageTypes: ['流水码类型'] },
-  { id: 'spec-4', name: '1L流水码', packageTypes: ['流水码类型'] },
+  { id: 'spec-3', name: '500ml流水码', packageTypes: ['流水码'] },
+  { id: 'spec-4', name: '1L流水码', packageTypes: ['流水码'] },
   { id: 'spec-5', name: '20m³槽车', packageTypes: ['槽车类型'] },
   { id: 'spec-6', name: '30m³储罐', packageTypes: ['储罐类型'] },
-  { id: 'spec-7', name: '100L不锈钢桶', packageTypes: ['不锈钢桶类型'] },
+  { id: 'spec-7', name: '100L不锈钢桶', packageTypes: ['不锈钢类型'] },
   { id: 'spec-8', name: '40L气瓶', packageTypes: ['气瓶类型'] },
 ];
 
@@ -17796,9 +17794,9 @@ function buildSeedInspectCrafts() {
   const crafts = [
     {
       id: 'ic-1', code: 'IC-001', name: '桶装入厂检验工艺',
-      packageTypes: ['桶装类型', '流水码类型'],
+      packageTypes: ['桶装类型', '流水码'],
       packingSpecs: ['200L标准桶'],
-      businessDocs: ['采购出入库', '其他出入库'],
+      businessDocs: ['采购入库', '其他入库'],
       enableStatus: '启用', remark: '桶装物料入厂默认工艺',
       createdBy: '张三', createdAt: '2023-08-10 10:30', inUse: true,
       flowGraph: {
@@ -17820,7 +17818,7 @@ function buildSeedInspectCrafts() {
       id: 'ic-2', code: 'IC-002', name: '气瓶出库检验',
       packageTypes: ['气瓶类型'],
       packingSpecs: [],
-      businessDocs: ['销售出入库', '其他出入库'],
+      businessDocs: ['销售出库', '其他入库'],
       enableStatus: '启用', remark: '',
       createdBy: '李四', createdAt: '2023-08-08 14:20', inUse: false,
       flowGraph: emptyFlowGraph(),
@@ -24100,6 +24098,7 @@ const app = createApp({
       icCfgDraft.edges = icCfgDraft.edges.filter((x) => x.id !== edge.id);
     }
     function onIcOpenFlowCtrl(node) {
+      icSelectedNodeId.value = node.id;
       icFcNodeId.value = node.id;
       const copy = JSON.parse(JSON.stringify(node));
       Object.assign(icFcDraft, {
