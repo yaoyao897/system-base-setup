@@ -494,6 +494,8 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
 .demo-sn-print-preview{border:1px dashed var(--color-border);border-radius:8px;padding:24px;text-align:center;background:#FAFAFA}
 .demo-sn-print-preview__code{font-size:20px;font-weight:600;letter-spacing:1px;margin:12px 0}
 .demo-sn-mat-pick .el-dialog__body{padding:12px 20px;max-height:min(78vh,680px);overflow:hidden;display:flex;flex-direction:column}
+.sn-detail-panel{margin:12px 0;padding:12px 16px;background:var(--color-header-bg);border:1px solid var(--color-border);border-radius:6px}
+.sn-detail-panel__title{font-size:13px;font-weight:600;color:var(--color-text-main);margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--color-border)}
 /* 桶装档案（复用流水码档案弹窗/批量/打印样式类） */
 /* 采购订单 */
 .demo-po-subpage{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -4299,35 +4301,35 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <div class="page-panel" v-else-if="currentMenu === 'serialarchive'">
           <div class="page-tabs">
             <el-tabs model-value="all">
-              <el-tab-pane name="all" label="流水码档案" />
+              <el-tab-pane name="all" label="流水码档案"></el-tab-pane>
             </el-tabs>
           </div>
           <section class="query-area">
             <div class="query-area__row">
               <div class="query-area__fields">
                 <el-form :inline="true" class="query-form" @keyup.enter="onSnQuery">
-                  <el-form-item label="条码号"><el-input v-model="snQuery.barcode" clearable placeholder="请输入" /></el-form-item>
-                  <el-form-item label="物料信息"><el-input v-model="snQuery.material" clearable placeholder="编码/名称/规格" /></el-form-item>
+                  <el-form-item label="条码号"><el-input v-model="snQuery.barcode" clearable placeholder="请输入"></el-input></el-form-item>
+                  <el-form-item label="物料信息"><el-input v-model="snQuery.material" clearable placeholder="编码/名称/规格"></el-input></el-form-item>
                   <el-form-item label="使用状态">
-                    <el-select v-model="snQuery.useStatus" clearable placeholder="全部" style="width:180px">
-                      <el-option label="全部" value="" /><el-option label="在用" value="在用" /><el-option label="冻结" value="冻结" /><el-option label="报废" value="报废" />
+                    <el-select v-model="snQuery.useStatus" clearable placeholder="全部" style="width:100%">
+                      <el-option label="全部" value=""></el-option><el-option label="在用" value="在用"></el-option><el-option label="冻结" value="冻结"></el-option><el-option label="报废" value="报废"></el-option>
                     </el-select>
                   </el-form-item>
                   <template v-if="snQueryExpanded">
                     <el-form-item label="库存状态">
-                      <el-select v-model="snQuery.stockStatus" clearable placeholder="全部" style="width:180px">
-                        <el-option label="全部" value="" /><el-option label="厂外" value="厂外" /><el-option label="线边仓" value="线边仓" /><el-option label="仓库" value="仓库" />
+                      <el-select v-model="snQuery.stockStatus" clearable placeholder="全部" style="width:100%">
+                        <el-option label="全部" value=""></el-option><el-option label="厂外" value="厂外"></el-option><el-option label="线边仓" value="线边仓"></el-option><el-option label="仓库" value="仓库"></el-option>
                       </el-select>
                     </el-form-item>
                     <el-form-item label="绑定状态">
-                      <el-select v-model="snQuery.bindStatus" clearable placeholder="全部" style="width:180px">
-                        <el-option label="全部" value="" /><el-option label="已绑定" value="已绑定" /><el-option label="未绑定" value="未绑定" />
+                      <el-select v-model="snQuery.bindStatus" clearable placeholder="全部" style="width:100%">
+                        <el-option label="全部" value=""></el-option><el-option label="已绑定" value="已绑定"></el-option><el-option label="未绑定" value="未绑定"></el-option>
                       </el-select>
                     </el-form-item>
-                    <el-form-item label="来源单号"><el-input v-model="snQuery.sourceOrderNo" clearable placeholder="请输入" /></el-form-item>
-                    <el-form-item label="创建人"><el-input v-model="snQuery.createdBy" clearable placeholder="请输入" /></el-form-item>
-                    <el-form-item label="创建时间起"><el-date-picker v-model="snQuery.createdAtStart" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:180px" /></el-form-item>
-                    <el-form-item label="创建时间止"><el-date-picker v-model="snQuery.createdAtEnd" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:180px" /></el-form-item>
+                    <el-form-item label="来源单号"><el-input v-model="snQuery.sourceOrderNo" clearable placeholder="请输入"></el-input></el-form-item>
+                    <el-form-item label="创建人"><el-input v-model="snQuery.createdBy" clearable placeholder="请输入"></el-input></el-form-item>
+                    <el-form-item label="创建时间起"><el-date-picker v-model="snQuery.createdAtStart" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%"></el-date-picker></el-form-item>
+                    <el-form-item label="创建时间止"><el-date-picker v-model="snQuery.createdAtEnd" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%"></el-date-picker></el-form-item>
                   </template>
                 </el-form>
               </div>
@@ -4345,16 +4347,17 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 <span class="list-toolbar__sel">已选: {{ snSelectedIds.length }} (当页已选: {{ snPageSelectedCount }})</span>
               </div>
               <div class="list-toolbar__actions">
-                <el-button @click="onSnPrintLabel">打印标签</el-button>
-                <el-button @click="onSnBatchAdd">批量新增</el-button>
                 <el-button type="primary" @click="onSnAdd">新增</el-button>
+                <el-button type="primary" @click="onSnBatchAdd">批量新增</el-button>
                 <el-button type="danger" @click="onSnBatchDelete">批量删除</el-button>
-                <el-button @click="ElMessage.info('模板导入（示例）')">导入数据</el-button>
+                <el-button @click="ElMessage.info('导入（示例）')">导入</el-button>
+                <el-button @click="ElMessage.info('下载导入模板（示例）')">下载导入模板</el-button>
                 <el-button @click="onSnExport">导出</el-button>
+                <el-button @click="onSnPrintLabel">打印标签</el-button>
                 <div class="list-toolbar__icons">
                   <el-tooltip content="刷新"><button type="button" class="icon-btn" @click="onSnQuery">⟳</button></el-tooltip>
                   <el-tooltip content="列设置"><button type="button" class="icon-btn" @click="ElMessage.info('列设置（基线能力）')">☰</button></el-tooltip>
-                  <el-tooltip content="表格设置"><button type="button" class="icon-btn" @click="ElMessage.info('表格设置（基线能力）')">⚙</button></el-tooltip>
+                  <el-tooltip content="高度"><button type="button" class="icon-btn" @click="ElMessage.info('表格高度（基线能力）')">☷</button></el-tooltip>
                 </div>
               </div>
             </div>
@@ -4369,14 +4372,29 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 <template #sn_bind_status="{ row }">
                   <span class="tag" :class="row.bindStatus === '已绑定' ? 'tag-b' : 'tag-gr'">{{ row.bindStatus }}</span>
                 </template>
-                <template #sn_step="{ row }">
-                  <span class="tag" :class="row.currentStep === '已完成' ? 'tag-g' : row.currentStep === '执行中' ? 'tag-b' : 'tag-gr'">{{ row.currentStep }}</span>
-                </template>
                 <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
                 <template #sn_row_actions="{ row }">
                   <el-button link type="primary" :disabled="!snCanEdit(row)" @click="onSnEdit(row)">编辑</el-button>
+                  <el-button link type="primary" @click="onSnToggleDetail(row)">{{ snExpandedId === row.id ? '收起▲' : '详情' }}</el-button>
                 </template>
               </demo-vxe-grid>
+              <!-- 展开子表 -->
+              <div v-if="snExpandedRow" class="sn-detail-panel">
+                <h4 class="sn-detail-panel__title">物料信息</h4>
+                <demo-vxe-grid :data="[snExpandedRow]" :columns="snMaterialSubColumns" :fixed-height="100">
+                  <template #sn_bind_status="{ row }">
+                    <span class="tag" :class="row.bindStatus === '已绑定' ? 'tag-b' : 'tag-gr'">{{ row.bindStatus }}</span>
+                  </template>
+                  <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                </demo-vxe-grid>
+                <h4 class="sn-detail-panel__title" style="margin-top:16px">绑定状态</h4>
+                <demo-vxe-grid :data="[snExpandedRow]" :columns="snBindSubColumns" :fixed-height="100">
+                  <template #sn_bind_status="{ row }">
+                    <span class="tag" :class="row.bindStatus === '已绑定' ? 'tag-b' : 'tag-gr'">{{ row.bindStatus }}</span>
+                  </template>
+                  <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                </demo-vxe-grid>
+              </div>
               <div class="list-pager">
                 <el-pagination v-model:current-page="snPage" v-model:page-size="snPageSize" :total="snFiltered.length" :page-sizes="[10, 20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
                   <template #total="{ total }">共 {{ total }} 条记录</template>
@@ -10036,91 +10054,92 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
   <!-- 流水码档案 · 新增/编辑 -->
   <el-dialog v-model="snFormVisible" class="demo-dialog--biz demo-dialog--sn-form" :title="snFormMode === 'add' ? '新增流水码档案' : '编辑流水码档案'" fullscreen align-center destroy-on-close append-to-body @closed="resetSnForm">
     <el-form ref="snFormRef" :model="snForm" :rules="snFormRules" label-width="120px">
-      <div class="demo-form-section__title"><span>条码与包装</span></div>
-      <div class="demo-form-grid">
-        <el-form-item label="条码号" prop="barcode"><el-input v-model="snForm.barcode" placeholder="TM+日期+流水" :disabled="snFormMode === 'edit'" /></el-form-item>
-        <el-form-item label="包装规格" prop="packSpecId">
-          <el-select v-model="snForm.packSpecId" filterable placeholder="请选择" style="width:100%">
-            <el-option v-for="p in snPackSpecOptions" :key="p.code" :label="p.name" :value="p.code" />
-          </el-select>
-        </el-form-item>
-      </div>
-      <div class="demo-form-section__title"><span>物料信息</span></div>
-      <div class="demo-form-grid">
-        <el-form-item label="物料信息" prop="materialId" class="span-2">
-          <div class="demo-picker-field" @click="onSnOpenMatPick('form')">
-            <el-input :model-value="snForm.materialInfo || ''" readonly placeholder="请选择物料" class="demo-picker-input" />
-            <el-button type="button" @click.stop="onSnOpenMatPick('form')">选择</el-button>
-          </div>
-        </el-form-item>
-        <el-form-item label="物料批号"><el-input v-model="snForm.materialBatch" placeholder="选填" /></el-form-item>
-        <el-form-item label="库存单位"><span class="demo-readonly">{{ snForm.stockUnit || '—' }}</span></el-form-item>
-        <el-form-item label="建档数量" prop="recordQty"><el-input-number v-model="snForm.recordQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" @change="onSnRecordQtyChange" /></el-form-item>
-        <el-form-item label="当前数量" prop="currentQty"><el-input-number v-model="snForm.currentQty" :min="0" :precision="4" :controls="false" style="width:100%" /></el-form-item>
-      </div>
-      <div class="demo-form-section__title"><span>供应商与效期</span></div>
-      <div class="demo-form-grid">
-        <el-form-item label="供应商信息">
-          <el-select v-model="snForm.supplierId" clearable filterable placeholder="选填" style="width:100%" @change="onSnSupplierChange">
-            <el-option v-for="s in snSupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="生产厂家">
-          <el-select v-model="snForm.manufacturerId" clearable filterable placeholder="选填" style="width:100%">
-            <el-option v-for="s in snSupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="生产日期"><el-date-picker v-model="snForm.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%" @change="onSnFormDateChange" /></el-form-item>
-        <el-form-item label="有效期">
-          <div class="demo-valid-period">
-            <el-input v-model="snValidValueInput" class="demo-valid-period__value" clearable placeholder="选填，0～9999" maxlength="4" @input="onSnFormDateChange"></el-input>
-            <el-select v-model="snForm.validUnit" class="demo-valid-period__unit" teleported popper-class="demo-valid-period-popper" @change="onSnFormDateChange">
-              <el-option label="天" value="天"></el-option>
-              <el-option label="月" value="月"></el-option>
-              <el-option label="年" value="年"></el-option>
+      <section class="demo-form-section">
+        <h4 class="demo-form-section__title"><span>条码与包装</span></h4>
+        <div class="demo-form-grid">
+          <el-form-item label="条码号" prop="barcode">
+            <el-input v-model="snForm.barcode" :disabled="snFormMode === 'edit'" placeholder="TM+日期+流水"></el-input>
+          </el-form-item>
+          <el-form-item label="包装规格">
+            <el-select v-model="snForm.packSpecId" filterable placeholder="请选择" style="width:100%">
+              <el-option v-for="p in snPackSpecOptions" :key="p.code" :label="p.name" :value="p.code"></el-option>
             </el-select>
-          </div>
-        </el-form-item>
-        <el-form-item label="失效日期"><span class="demo-readonly">{{ snForm.expireDate || '—' }}</span></el-form-item>
-      </div>
-      <div class="demo-form-section__title"><span>备注</span></div>
-      <el-form-item label="备注" class="span-2"><el-input v-model="snForm.remark" type="textarea" :rows="2" placeholder="选填" /></el-form-item>
+          </el-form-item>
+        </div>
+      </section>
+      <section class="demo-form-section">
+        <h4 class="demo-form-section__title"><span>物料及效期</span></h4>
+        <div class="demo-form-grid">
+          <el-form-item label="物料信息" class="span-2">
+            <div class="demo-picker-field" @click="onSnOpenMatPick('form')">
+              <el-input :model-value="snForm.materialInfo || ''" readonly placeholder="请点击选择（仅条码管理物料）" class="demo-picker-input"></el-input>
+              <el-button type="button" @click.stop="onSnOpenMatPick('form')">选择</el-button>
+            </div>
+          </el-form-item>
+          <el-form-item label="物料批号"><el-input v-model="snForm.materialBatch" placeholder="选填"></el-input></el-form-item>
+          <el-form-item label="库存单位"><span class="demo-readonly">{{ snForm.stockUnit || '—' }}</span></el-form-item>
+          <el-form-item label="建档数量" prop="recordQty"><el-input-number v-model="snForm.recordQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" @change="onSnRecordQtyChange"></el-input-number></el-form-item>
+          <el-form-item label="当前数量" prop="currentQty"><el-input-number v-model="snForm.currentQty" :min="0.0001" :precision="4" :controls="false" style="width:100%"></el-input-number></el-form-item>
+          <el-form-item label="生产厂家">
+            <el-select v-model="snForm.manufacturerId" clearable filterable placeholder="选填" style="width:100%">
+              <el-option v-for="s in snSupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="供应商信息">
+            <el-select v-model="snForm.supplierId" clearable filterable placeholder="选填" style="width:100%" @change="onSnSupplierChange">
+              <el-option v-for="s in snSupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="生产日期"><el-date-picker v-model="snForm.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%" @change="onSnFormDateChange"></el-date-picker></el-form-item>
+          <el-form-item label="有效期">
+            <div class="demo-valid-period">
+              <el-input v-model="snValidValueInput" class="demo-valid-period__value" clearable placeholder="选填，0～9999" maxlength="4" @input="onSnFormDateChange"></el-input>
+              <el-select v-model="snForm.validUnit" class="demo-valid-period__unit" teleported popper-class="demo-valid-period-popper" @change="onSnFormDateChange">
+                <el-option label="天" value="天"></el-option>
+                <el-option label="月" value="月"></el-option>
+                <el-option label="年" value="年"></el-option>
+              </el-select>
+            </div>
+          </el-form-item>
+          <el-form-item label="失效日期"><span class="demo-readonly">{{ snForm.expireDate || '—' }}</span></el-form-item>
+        </div>
+      </section>
+      <section class="demo-form-section">
+        <h4 class="demo-form-section__title"><span>备注</span></h4>
+        <el-form-item label="备注" class="span-2"><el-input v-model="snForm.remark" type="textarea" :rows="2" placeholder="选填"></el-input></el-form-item>
+      </section>
     </el-form>
     <template #footer>
       <el-button @click="snFormVisible = false">取消</el-button>
-      <el-button type="primary" @click="onSnFormSave">确定</el-button>
+      <el-button type="primary" @click="onSnFormSave">确认</el-button>
     </template>
   </el-dialog>
 
   <!-- 流水码档案 · 批量新增 -->
   <el-dialog v-model="snBatchVisible" class="demo-dialog--biz demo-dialog--sn-batch" title="流水码批量新增" width="min(96vw,1280px)" top="4vh" align-center destroy-on-close append-to-body @closed="resetSnBatch">
     <div class="demo-sn-batch-hd">
-      <div class="demo-form-section__title"><span>表头字段</span></div>
-      <el-form :inline="true" class="query-form" label-width="110px">
-        <el-form-item label="条码号" required><el-input v-model="snBatchHeader.barcode" placeholder="TM+日期+流水" style="width:200px" /></el-form-item>
-        <el-form-item label="包装规格" required>
-          <el-select v-model="snBatchHeader.packSpecId" filterable placeholder="请选择" style="width:180px">
-            <el-option v-for="p in snPackSpecOptions" :key="p.code" :label="p.name" :value="p.code" />
+      <el-form :inline="true" class="query-form" label-width="100px">
+        <el-form-item label="条码号" required><el-input v-model="snBatchHeader.barcode" clearable placeholder="条码号前缀"></el-input></el-form-item>
+        <el-form-item label="包装规格">
+          <el-select v-model="snBatchHeader.packSpecId" filterable placeholder="选填" style="width:100%">
+            <el-option v-for="p in snPackSpecOptions" :key="p.code" :label="p.name" :value="p.code"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="备注"><el-input v-model="snBatchHeader.remark" clearable placeholder="选填" style="width:200px" /></el-form-item>
-      </el-form>
-      <div class="demo-form-section__title"><span>额外字段</span></div>
-      <el-form :inline="true" class="query-form" label-width="110px">
-        <el-form-item label="条码生成个数" required><el-input-number v-model="snBatchHeader.genCount" :min="1" :max="20" :precision="0" controls-position="right" /></el-form-item>
-        <el-form-item label="建档数量" required><el-input-number v-model="snBatchHeader.recordQty" :min="0.0001" :precision="4" :controls="false" /></el-form-item>
-        <el-form-item label="物料批号"><el-input v-model="snBatchHeader.materialBatch" clearable placeholder="选填" style="width:160px" /></el-form-item>
-        <el-form-item label="供应商信息">
-          <el-select v-model="snBatchHeader.supplierId" clearable filterable placeholder="选填" style="width:180px" @change="onSnBatchSupplierChange">
-            <el-option v-for="s in snSupplierOptions" :key="s.id" :label="s.name" :value="s.id" />
+        <el-form-item label="备注"><el-input v-model="snBatchHeader.remark" clearable placeholder="选填"></el-input></el-form-item>
+        <el-form-item label="条码生成个数" required><el-input-number v-model="snBatchHeader.genCount" :min="1" :max="20" :precision="0" controls-position="right"></el-input-number></el-form-item>
+        <el-form-item label="建档数量" required><el-input-number v-model="snBatchHeader.recordQty" :min="0.0001" :precision="4" :controls="false"></el-input-number></el-form-item>
+        <el-form-item label="物料批号" required><el-input v-model="snBatchHeader.materialBatch" clearable placeholder="请输入"></el-input></el-form-item>
+        <el-form-item label="供应商信息" required>
+          <el-select v-model="snBatchHeader.supplierId" filterable placeholder="请选择" style="width:100%" @change="onSnBatchSupplierChange">
+            <el-option v-for="s in snSupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="生产厂家">
-          <el-select v-model="snBatchHeader.manufacturerId" clearable filterable placeholder="选填" style="width:180px">
-            <el-option v-for="s in snSupplierOptions" :key="s.id" :label="s.name" :value="s.id" />
+        <el-form-item label="生产厂家" required>
+          <el-select v-model="snBatchHeader.manufacturerId" filterable placeholder="请选择" style="width:100%">
+            <el-option v-for="s in snSupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="生产日期"><el-date-picker v-model="snBatchHeader.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:160px" /></el-form-item>
+        <el-form-item label="生产日期" required><el-date-picker v-model="snBatchHeader.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%"></el-date-picker></el-form-item>
       </el-form>
     </div>
     <div class="demo-sn-batch-ops">
@@ -10128,8 +10147,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
       <el-button type="danger" @click="onSnBatchRemoveRows">批量删除</el-button>
     </div>
     <demo-vxe-grid :data="snBatchRows" :columns="snBatchColumns" :selected-ids="snBatchSelectedIds" :fixed-height="320" @update:selected-ids="snBatchSelectedIds = $event">
-      <template #sn_batch_barcode="{ row }"><el-input v-model="row.barcode" size="small"></el-input></template>
-      <template #sn_batch_remark="{ row }"><el-input v-model="row.remark" size="small" placeholder="选填"></el-input></template>
       <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
     </demo-vxe-grid>
     <template #footer>
@@ -15594,7 +15611,7 @@ const SN_DATA_REMARKS = [
 ];
 const SN_FUNC_REMARKS = [
   { no: 1, name: '编辑', desc: '仅「在用」且「厂外」状态可编辑。' },
-  { no: 2, name: '批量删除', desc: '仅未保存的批量新增数据可删除。' },
+  { no: 2, name: '批量删除', desc: '仅初始新增、尚未进入业务流转的流水码可删除。' },
   { no: 3, name: '打印标签', desc: '勾选行后选择标签模板，预览并发送打印任务。' },
 ];
 const SN_LABEL_TEMPLATES = [
@@ -15603,47 +15620,52 @@ const SN_LABEL_TEMPLATES = [
 ];
 const SN_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
-  { type: 'seq', title: '序号', width: 56, fixed: 'left' },
   { field: 'useStatus', title: '使用状态', width: 90, slots: { default: 'sn_use_status' } },
   { field: 'stockStatus', title: '库存状态', width: 90, slots: { default: 'sn_stock_status' } },
   { field: 'stockLocation', title: '库存位置', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
-  { field: 'barcode', title: '条码号', width: 150, fixed: 'left', showOverflow: 'tooltip' },
-  { field: 'packSpecName', title: '包装规格', width: 110 },
-  { field: 'sourceOrderNo', title: '来源单号', width: 130, slots: { default: 'dash' } },
-  { field: 'sourceBarcode', title: '来源条码号', width: 130, slots: { default: 'dash' } },
+  { field: 'barcode', title: '条码号', width: 150, showOverflow: 'tooltip' },
+  { title: '操作', width: 120, fixed: 'right', slots: { default: 'sn_row_actions' } },
+];
+// 展开子表1 — 物料信息
+const SN_MATERIAL_SUB_COLUMNS = [
   { field: 'materialInfo', title: '物料信息', width: 200, showOverflow: 'tooltip' },
   { field: 'materialBatch', title: '物料批号', width: 110, slots: { default: 'dash' } },
   { field: 'currentQty', title: '当前数量', width: 100 },
   { field: 'stockUnit', title: '库存单位', width: 90 },
   { field: 'supplierInfo', title: '供应商信息', width: 160, showOverflow: 'tooltip' },
   { field: 'manufacturerName', title: '生产厂家', width: 120, slots: { default: 'dash' } },
+  { field: 'prodDate', title: '生产日期', width: 110, slots: { default: 'dash' } },
   { field: 'validPeriod', title: '有效期', width: 90, slots: { default: 'dash' } },
   { field: 'expireDate', title: '失效日期', width: 110, slots: { default: 'dash' } },
+];
+// 展开子表2 — 绑定状态
+const SN_BIND_SUB_COLUMNS = [
   { field: 'bindStatus', title: '绑定状态', width: 100, slots: { default: 'sn_bind_status' } },
   { field: 'bindOuterPack', title: '当前绑定外包材', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
-  { field: 'currentStep', title: '当前步骤', width: 100, slots: { default: 'sn_step' } },
+  { field: 'currentStep', title: '当前步骤', width: 100, slots: { default: 'dash' } },
   { field: 'currentDocNo', title: '当前单据号', width: 120, slots: { default: 'dash' } },
   { field: 'stage', title: '所属阶段', width: 110, slots: { default: 'dash' } },
   { field: 'lastOpBy', title: '最新一次操作人', width: 120 },
   { field: 'lastOpAt', title: '最新一次操作时间', width: 170 },
-  { title: '操作', width: 80, fixed: 'right', slots: { default: 'sn_row_actions' } },
 ];
 const SN_BATCH_COLUMNS = [
   { type: 'checkbox', width: 48 },
   { type: 'seq', title: '序号', width: 56 },
-  { field: 'barcode', title: '条码号', width: 150, slots: { default: 'sn_batch_barcode' } },
-  { field: 'packSpecName', title: '包装规格', width: 110 },
-  { field: 'materialInfo', title: '物料信息', width: 180, showOverflow: 'tooltip' },
-  { field: 'materialBatch', title: '物料批号', width: 100, slots: { default: 'dash' } },
-  { field: 'recordQty', title: '建档数量', width: 100 },
-  { field: 'currentQty', title: '当前数量', width: 100 },
+  { field: 'materialCode', title: '物料编码', width: 140, slots: { default: 'sn_batch_material_code' } },
+  { field: 'materialName', title: '物料名称', width: 120 },
+  { field: 'materialSpec', title: '物料规格', width: 120, showOverflow: 'tooltip' },
+  { field: 'materialCategory', title: '物料种类', width: 100 },
   { field: 'stockUnit', title: '库存单位', width: 90 },
-  { field: 'supplierInfo', title: '供应商信息', width: 140, slots: { default: 'dash' } },
-  { field: 'manufacturerName', title: '生产厂家', width: 120, slots: { default: 'dash' } },
-  { field: 'prodDate', title: '生产日期', width: 110, slots: { default: 'dash' } },
-  { field: 'validPeriod', title: '有效期', width: 90, slots: { default: 'dash' } },
+  { field: 'initQty', title: '初始数量', width: 110, slots: { default: 'sn_batch_init_qty' } },
+  { field: 'remainQty', title: '剩余数量', width: 110, slots: { default: 'sn_batch_remain_qty' } },
+  { field: 'batchNo', title: '批号', width: 130, slots: { default: 'sn_batch_no' } },
+  { field: 'batchType', title: '批号类型', width: 110, slots: { default: 'sn_batch_type' } },
+  { field: 'manufacturerName', title: '生产厂家', width: 140, slots: { default: 'sn_batch_mfr' } },
+  { field: 'supplierName', title: '供应商名称', width: 140, slots: { default: 'sn_batch_supplier' } },
+  { field: 'prodDate', title: '生产日期', width: 130, slots: { default: 'sn_batch_prod_date' } },
+  { field: 'validPeriod', title: '有效期（天）', width: 110, slots: { default: 'sn_batch_valid' } },
   { field: 'expireDate', title: '失效日期', width: 110, slots: { default: 'dash' } },
-  { field: 'remark', title: '备注', width: 140, slots: { default: 'sn_batch_remark' } },
+  { field: 'createdAt', title: '创建时间', width: 170 },
 ];
 const SN_MAT_PICK_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
@@ -15664,11 +15686,10 @@ function snTodayYmd() {
   const p = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
 }
-function snNextBarcodes(archives, count = 1) {
-  const date = snTodayYmd();
-  const prefix = `TM${date}`;
+function snNextBarcodes(archives, count = 1, customPrefix = '') {
+  const prefix = customPrefix || `TM${snTodayYmd()}`;
   const nums = archives.map((a) => {
-    const m = new RegExp(`^TM${date}(\\d{4})$`).exec(a.barcode);
+    const m = new RegExp(`^${prefix}(\\d{4})$`).exec(a.barcode);
     return m ? parseInt(m[1], 10) : 0;
   });
   let start = Math.max(0, ...nums);
@@ -17566,11 +17587,9 @@ function emptySnForm() {
 }
 function emptySnBatchHeader() {
   return {
-    genCount: 5, packSpecId: '', materialId: '', materialCode: '', materialName: '', materialSpec: '',
-    materialInfo: '', materialBatch: '', stockUnit: '',
-    recordQty: 1, currentQty: 1,
-    supplierId: '', manufacturerId: '',
-    prodDate: '', validValue: null, validUnit: '天',
+    barcode: `TM${snTodayYmd()}`, remark: '', genCount: 5, packSpecId: '',
+    materialBatch: '', recordQty: 1,
+    supplierId: '', manufacturerId: '', prodDate: '',
   };
 }
 function emptyBrForm() {
@@ -24176,8 +24195,12 @@ const app = createApp({
     const snPage = ref(1);
     const snPageSize = ref(10);
     const snColumns = SN_COLUMNS;
+    const snMaterialSubColumns = SN_MATERIAL_SUB_COLUMNS;
+    const snBindSubColumns = SN_BIND_SUB_COLUMNS;
     const snBatchColumns = SN_BATCH_COLUMNS;
     const snMatPickColumns = SN_MAT_PICK_COLUMNS;
+    const snExpandedId = ref('');
+    const snExpandedRow = computed(() => snExpandedId.value ? snFiltered.value.find((r) => r.id === snExpandedId.value) || null : null);
 
     const snPackSpecOptions = computed(() => SEED_DICT_ITEMS.filter((d) => d.typeId === 'dt-pack' && d.enableStatus === '启用'));
     const snSupplierOptions = computed(() => supTableData.value.filter((s) => s.enableStatus === '启用'));
@@ -24221,7 +24244,7 @@ const app = createApp({
       return 'tag-gr';
     }
 
-    function onSnQuery() { snPage.value = 1; snSelectedIds.value = []; }
+    function onSnQuery() { snPage.value = 1; snSelectedIds.value = []; snExpandedId.value = ''; }
     function onSnResetQuery() {
       Object.assign(snQuery, {
         barcode: '', material: '', useStatus: '', stockStatus: '', bindStatus: '',
@@ -24230,6 +24253,7 @@ const app = createApp({
       snQueryExpanded.value = false;
       snPage.value = 1;
       snSelectedIds.value = [];
+      snExpandedId.value = '';
     }
     function onSnExport() {
       const rows = snSelectedIds.value.length
@@ -24244,11 +24268,12 @@ const app = createApp({
     const snFormRef = ref(null);
     const snForm = reactive(emptySnForm());
     const snFormRules = {
-      barcode: [{ required: true, message: '请填写条码号', trigger: 'blur' }],
-      packSpecId: [{ required: true, message: '请选择包装规格', trigger: 'change' }],
-      materialId: [{ required: true, message: '请选择物料信息', trigger: 'change' }],
-      recordQty: [{ required: true, message: '请填写建档数量', trigger: 'blur' }],
-      currentQty: [{ required: true, message: '请填写当前数量', trigger: 'blur' }],
+      barcode: [
+        { required: true, message: '请填写条码号', trigger: 'blur' },
+        { pattern: /^TM\d{12}$/, message: '条码号格式应为 TM + 年月日 + 4 位流水', trigger: 'blur' },
+      ],
+      recordQty: [{ validator: (rule, value, cb) => { if (value != null && value > 0) cb(); else cb(new Error('建档数量必须为正数')); }, trigger: 'blur' }],
+      currentQty: [{ validator: (rule, value, cb) => { if (value != null && value > 0) cb(); else cb(new Error('当前数量必须为正数')); }, trigger: 'blur' }],
     };
 
     const snValidValueInput = computed({
@@ -24336,18 +24361,21 @@ const app = createApp({
       fillSnFormFromRow(row);
       snFormVisible.value = true;
     }
+    function onSnToggleDetail(row) {
+      snExpandedId.value = snExpandedId.value === row.id ? '' : row.id;
+    }
     function onSnFormSave() {
       snFormRef.value?.validate?.((ok) => {
         if (!ok) return;
-        if (snForm.recordQty <= 0) { ElMessage.warning('建档数量须为正数'); return; }
-        if (snForm.currentQty < 0) { ElMessage.warning('当前数量须为非负数'); return; }
+        if (snForm.recordQty <= 0) { ElMessage.warning('建档数量必须为正数'); return; }
+        if (snForm.currentQty <= 0) { ElMessage.warning('当前数量必须为正数'); return; }
         const dup = allBarcodeArchives().find((r) => r.barcode === snForm.barcode.trim() && r.id !== snForm.id);
         if (dup) { ElMessage.warning('条码号已存在'); return; }
         const payload = snBuildPayloadFromForm();
         if (snFormMode.value === 'edit') {
           const idx = snTableData.value.findIndex((r) => r.id === snForm.id);
           if (idx >= 0) snTableData.value[idx] = { ...snTableData.value[idx], ...payload, lastOpBy: '当前用户', lastOpAt: snFormatNow() };
-          ElMessage.success('保存成功');
+          ElMessage.success('编辑流水码成功');
         } else {
           snTableData.value.unshift({
             id: `sn-${Date.now()}`,
@@ -24358,9 +24386,9 @@ const app = createApp({
             currentStep: '待执行', currentDocNo: '', stage: '出库阶段',
             lastOpBy: '当前用户', lastOpAt: snFormatNow(),
             createdBy: '当前用户', createdAt: snFormatNow(),
-            isDraft: false,
+            isDraft: true,
           });
-          ElMessage.success('新增成功');
+          ElMessage.success('新增流水码成功');
         }
         snFormVisible.value = false;
       });
@@ -24368,21 +24396,6 @@ const app = createApp({
 
     const snBatchVisible = ref(false);
     const snBatchHeader = reactive(emptySnBatchHeader());
-    const snBatchValidValueInput = computed({
-      get() {
-        const v = snBatchHeader.validValue;
-        if (v === null || v === undefined || v === '') return '';
-        return String(v);
-      },
-      set(raw) {
-        const digits = String(raw ?? '').replace(/\D/g, '');
-        if (!digits) {
-          snBatchHeader.validValue = null;
-          return;
-        }
-        snBatchHeader.validValue = Math.min(9999, parseInt(digits, 10));
-      },
-    });
     const snBatchRows = ref([]);
     const snBatchSelectedIds = ref([]);
     function resetSnBatch() {
@@ -24393,39 +24406,63 @@ const app = createApp({
     function onSnBatchAdd() { resetSnBatch(); snBatchVisible.value = true; }
     function onSnBatchSupplierChange() { snBatchHeader.manufacturerId = snBatchHeader.supplierId || ''; }
     function onSnBatchGenerate() {
+      if (!/^TM\d{8}$/.test(snBatchHeader.barcode || '')) { ElMessage.warning('条码号前缀格式应为 TM + 年月日'); return; }
       if (!snBatchHeader.genCount || snBatchHeader.genCount < 1) { ElMessage.warning('请填写条码生成个数'); return; }
-      if (!snBatchHeader.packSpecId) { ElMessage.warning('请选择包装规格'); return; }
-      if (!snBatchHeader.materialId) { ElMessage.warning('请选择物料信息'); return; }
-      if (!snBatchHeader.recordQty || snBatchHeader.recordQty <= 0) { ElMessage.warning('建档数量须为正数'); return; }
-      if (snBatchHeader.currentQty == null || snBatchHeader.currentQty < 0) { ElMessage.warning('当前数量须为非负数'); return; }
-      const pack = snPackSpecOptions.value.find((p) => p.id === snBatchHeader.packSpecId || p.code === snBatchHeader.packSpecId);
+      if (!snBatchHeader.materialBatch) { ElMessage.warning('请填写物料批号'); return; }
+      if (!snBatchHeader.recordQty || snBatchHeader.recordQty <= 0) { ElMessage.warning('建档数量必须为正数'); return; }
+      if (!snBatchHeader.supplierId) { ElMessage.warning('请选择供应商信息'); return; }
+      if (!snBatchHeader.manufacturerId) { ElMessage.warning('请选择生产厂家'); return; }
+      if (!snBatchHeader.prodDate) { ElMessage.warning('请选择生产日期'); return; }
       const sup = snSupplierOptions.value.find((s) => s.id === snBatchHeader.supplierId);
       const mfr = snSupplierOptions.value.find((s) => s.id === snBatchHeader.manufacturerId);
-      const validValue = snBatchHeader.validValue;
-      const validUnit = snBatchHeader.validUnit;
-      const validPeriod = snBuildValidPeriod(validValue, validUnit);
-      const expireDate = snCalcExpireDate(snBatchHeader.prodDate, validValue, validUnit);
+      const pack = snPackSpecOptions.value.find((p) => p.id === snBatchHeader.packSpecId || p.code === snBatchHeader.packSpecId);
       const existing = [...allBarcodeArchives(), ...snBatchRows.value];
-      const codes = snNextBarcodes(existing, snBatchHeader.genCount);
+      const codes = snNextBarcodes(existing, snBatchHeader.genCount, snBatchHeader.barcode);
       snBatchRows.value = codes.map((barcode) => ({
         id: `tmp-${barcode}`,
         barcode,
         packSpecId: snBatchHeader.packSpecId,
         packSpecName: pack?.name || '',
-        materialId: snBatchHeader.materialId,
-        materialInfo: snBatchHeader.materialInfo,
-        materialBatch: snBatchHeader.materialBatch,
-        recordQty: snBatchHeader.recordQty,
-        currentQty: snBatchHeader.currentQty,
-        stockUnit: snBatchHeader.stockUnit,
-        supplierInfo: sup ? `${sup.code} / ${sup.name}` : '',
+        materialCode: '',
+        materialName: '',
+        materialSpec: '',
+        materialCategory: '',
+        stockUnit: '',
+        initQty: snBatchHeader.recordQty,
+        remainQty: snBatchHeader.recordQty,
+        batchNo: snBatchHeader.materialBatch,
+        batchType: '供应商批次',
         manufacturerName: mfr?.name || '',
+        supplierName: sup?.name || '',
+        supplierId: snBatchHeader.supplierId,
+        manufacturerId: snBatchHeader.manufacturerId,
         prodDate: snBatchHeader.prodDate || '',
-        validPeriod,
-        expireDate,
-        remark: '',
+        validValue: null,
+        validUnit: '天',
+        validPeriod: '',
+        expireDate: '',
+        createdAt: snFormatNow(),
+        remark: snBatchHeader.remark || '',
       }));
       snBatchSelectedIds.value = [];
+    }
+    function onSnBatchMaterialCodeChange(row) {
+      const material = snBarcodeMaterials.value.find((m) => m.code === (row.materialCode || '').trim());
+      if (!material) {
+        row.materialName = ''; row.materialSpec = ''; row.materialCategory = ''; row.stockUnit = '';
+        ElMessage.warning('未找到该条码管理物料');
+        return;
+      }
+      row.materialName = material.name;
+      row.materialSpec = material.spec;
+      row.materialCategory = material.categoryName;
+      row.stockUnit = material.stockUnit;
+    }
+    function onSnBatchRowExpireChange(row) {
+      const digits = String(row.validValue ?? '').replace(/\D/g, '').slice(0, 4);
+      row.validValue = digits;
+      row.validPeriod = digits ? `${digits}天` : '';
+      row.expireDate = snCalcExpireDate(row.prodDate, digits, '天');
     }
     function onSnBatchRemoveRows() {
       if (!snBatchSelectedIds.value.length) { ElMessage.warning('请先勾选数据'); return; }
@@ -24439,35 +24476,61 @@ const app = createApp({
       const allCodes = new Set(allBarcodeArchives().map((r) => r.barcode));
       for (const row of snBatchRows.value) {
         if (!row.barcode?.trim()) { ElMessage.warning('请填写条码号'); return; }
+        if (!/^TM\d{12}$/.test(row.barcode.trim())) { ElMessage.warning(`条码号 ${row.barcode} 格式不正确`); return; }
         if (allCodes.has(row.barcode.trim())) { ElMessage.warning('条码号已存在'); return; }
+        if (!row.materialCode || !row.materialName) { ElMessage.warning(`请完善 ${row.barcode} 的物料信息`); return; }
+        if (row.initQty == null || row.initQty < 0 || row.remainQty == null || row.remainQty < 0) { ElMessage.warning('初始数量、剩余数量必须为非负数'); return; }
+        if (!row.batchNo || !row.batchType) { ElMessage.warning('请完善批号和批号类型'); return; }
         allCodes.add(row.barcode.trim());
       }
       const now = snFormatNow();
       snBatchRows.value.forEach((row) => {
         snTableData.value.unshift({
           id: `sn-${Date.now()}-${row.barcode}`,
-          ...row,
           barcode: row.barcode.trim(),
+          packSpecId: row.packSpecId,
+          packSpecName: row.packSpecName,
+          materialId: '',
+          materialCode: row.materialCode,
+          materialName: row.materialName,
+          materialSpec: row.materialSpec,
+          materialInfo: [row.materialCode, row.materialName, row.materialSpec].filter(Boolean).join(' / ') || '',
+          materialBatch: row.batchNo,
+          recordQty: row.initQty,
+          currentQty: row.remainQty,
+          stockUnit: row.stockUnit,
+          supplierId: row.supplierId || '',
+          supplierCode: '',
+          supplierName: row.supplierName || '',
+          supplierInfo: row.supplierName || '',
+          manufacturerId: row.manufacturerId || '',
+          manufacturerName: row.manufacturerName || '',
+          prodDate: row.prodDate || '',
+          validValue: row.validValue,
+          validUnit: row.validUnit || '天',
+          validPeriod: row.validPeriod || '',
+          expireDate: row.expireDate || '',
+          remark: row.remark || '',
           useStatus: '在用', stockStatus: '厂外', stockLocation: '',
           sourceOrderNo: '', sourceBarcode: '',
           bindStatus: '未绑定', bindOuterPack: '',
-          currentStep: '待执行', currentDocNo: '', stage: '出库阶段',
+          currentStep: '', currentDocNo: '', stage: '',
           lastOpBy: '当前用户', lastOpAt: now,
           createdBy: '当前用户', createdAt: now,
-          isDraft: false,
+          isDraft: true,
         });
       });
       snBatchVisible.value = false;
-      ElMessage.success('批量新增成功');
+      ElMessage.success(`批量新增成功，共生成 ${snBatchRows.value.length} 条流水码`);
     }
     function onSnBatchDelete() {
       if (!snSelectedIds.value.length) { ElMessage.warning('请先勾选数据'); return; }
       const drafts = snTableData.value.filter((r) => snSelectedIds.value.includes(r.id) && r.isDraft);
-      if (!drafts.length) { ElMessage.warning('仅未保存的批量新增数据可删除'); return; }
-      ElMessageBox.confirm('确认删除所选未保存数据？', '删除确认', { type: 'warning' }).then(() => {
+      if (!drafts.length) { ElMessage.warning('仅初始新增的流水码可删除'); return; }
+      ElMessageBox.confirm('⚠️是否确定删除?', '删除确认', { type: 'warning', confirmButtonText: '确认', cancelButtonText: '取消' }).then(() => {
         snTableData.value = snTableData.value.filter((r) => !(snSelectedIds.value.includes(r.id) && r.isDraft));
         snSelectedIds.value = [];
-        ElMessage.success('删除成功');
+        ElMessage.success(`批量删除成功，共删除 ${drafts.length} 条`);
       }).catch(() => {});
     }
 
@@ -24521,8 +24584,8 @@ const app = createApp({
       const m = snBarcodeMaterials.value.find((x) => x.id === snMatPickSelectedIds.value[0]);
       if (!m) return;
       const info = snMaterialInfo(m);
-      if (snMatPickTarget.value === 'batch') {
-        Object.assign(snBatchHeader, {
+      if (snMatPickTarget.value === 'form') {
+        Object.assign(snForm, {
           materialId: m.id, materialCode: m.code, materialName: m.name, materialSpec: m.spec,
           materialInfo: info, stockUnit: m.stockUnit || m.baseUnit,
         });
@@ -28861,16 +28924,18 @@ function onAwFormSave() {
       onFdDesign, onFdAddField, fdMoveField, fdRemoveField, onFdCfgSave, onFdCfgPreview, onFdOpenPreview,
       fdComponentLabel, fdHasPlaceholder, fdHasValidation, fdShowPreviewInput, fdTextStyle, resetFdForm,
       SN_DATA_REMARKS, SN_FUNC_REMARKS, SN_LABEL_TEMPLATES,
-      snColumns, snBatchColumns, snMatPickColumns, snPackSpecOptions, snSupplierOptions,
+      snColumns, snMaterialSubColumns, snBindSubColumns, snBatchColumns, snMatPickColumns, snPackSpecOptions, snSupplierOptions,
       snQueryExpanded, snQuery, snSelectedIds, snPage, snPageSize, snFiltered, snPagedData, snPageSelectedCount,
+      snExpandedId, snExpandedRow,
       snFormVisible, snFormMode, snFormRef, snForm, snFormRules, snValidValueInput,
-      snBatchVisible, snBatchHeader, snBatchValidValueInput, snBatchRows, snBatchSelectedIds,
+      snBatchVisible, snBatchHeader, snBatchRows, snBatchSelectedIds,
       snPrintStep1Visible, snPrintStep2Visible, snPrintLabelId, snPrintRows, snPrintPreviewIndex, snPrintLabelName, snPrintCurrent,
       snMatPickVisible, snMatPickKeyword, snMatPickFiltered, snMatPickSelectedIds,
       snCanEdit, snUseStatusTag, snStockStatusTag,
-      onSnQuery, onSnResetQuery, onSnExport, onSnAdd, onSnEdit, onSnFormSave, resetSnForm,
+      onSnQuery, onSnResetQuery, onSnExport, onSnAdd, onSnEdit, onSnToggleDetail, onSnFormSave, resetSnForm,
       onSnBatchAdd, onSnBatchGenerate, onSnBatchRemoveRows, onSnBatchConfirm, onSnBatchDelete, resetSnBatch,
-      onSnBatchSupplierChange, onSnSupplierChange, onSnRecordQtyChange, onSnFormDateChange,
+      onSnBatchSupplierChange, onSnBatchMaterialCodeChange, onSnBatchRowExpireChange,
+      onSnSupplierChange, onSnRecordQtyChange, onSnFormDateChange,
       onSnPrintLabel, onSnPrintNext, onSnPrintSubmit,
       onSnOpenMatPick, onSnMatPickQuery, onSnMatPickSelect, onSnMatPickConfirm,
       BR_DATA_REMARKS, BR_FUNC_REMARKS, BR_LABEL_TEMPLATES, BR_BARREL_TYPE_OPTIONS, BR_VOLUME_OPTIONS,
