@@ -10038,14 +10038,14 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
     <el-form ref="snFormRef" :model="snForm" :rules="snFormRules" label-width="120px">
       <div class="demo-form-section__title"><span>条码与包装</span></div>
       <div class="demo-form-grid">
-        <el-form-item label="条码号" prop="barcode"><el-input v-model="snForm.barcode" placeholder="TM+日期+流水" /></el-form-item>
+        <el-form-item label="条码号" prop="barcode"><el-input v-model="snForm.barcode" placeholder="TM+日期+流水" :disabled="snFormMode === 'edit'" /></el-form-item>
         <el-form-item label="包装规格" prop="packSpecId">
           <el-select v-model="snForm.packSpecId" filterable placeholder="请选择" style="width:100%">
             <el-option v-for="p in snPackSpecOptions" :key="p.code" :label="p.name" :value="p.code" />
           </el-select>
         </el-form-item>
       </div>
-      <div class="demo-form-section__title"><span>物料与数量</span></div>
+      <div class="demo-form-section__title"><span>物料信息</span></div>
       <div class="demo-form-grid">
         <el-form-item label="物料信息" prop="materialId" class="span-2">
           <div class="demo-picker-field" @click="onSnOpenMatPick('form')">
@@ -10095,23 +10095,21 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
   <!-- 流水码档案 · 批量新增 -->
   <el-dialog v-model="snBatchVisible" class="demo-dialog--biz demo-dialog--sn-batch" title="流水码批量新增" width="min(96vw,1280px)" top="4vh" align-center destroy-on-close append-to-body @closed="resetSnBatch">
     <div class="demo-sn-batch-hd">
-      <el-form :inline="true" class="query-form" label-width="100px">
-        <el-form-item label="条码生成个数" required><el-input-number v-model="snBatchHeader.genCount" :min="1" :max="20" :precision="0" controls-position="right" /></el-form-item>
+      <div class="demo-form-section__title"><span>表头字段</span></div>
+      <el-form :inline="true" class="query-form" label-width="110px">
+        <el-form-item label="条码号" required><el-input v-model="snBatchHeader.barcode" placeholder="TM+日期+流水" style="width:200px" /></el-form-item>
         <el-form-item label="包装规格" required>
           <el-select v-model="snBatchHeader.packSpecId" filterable placeholder="请选择" style="width:180px">
             <el-option v-for="p in snPackSpecOptions" :key="p.code" :label="p.name" :value="p.code" />
           </el-select>
         </el-form-item>
-        <el-form-item label="物料信息" required>
-          <div class="demo-picker-field" @click="onSnOpenMatPick('batch')">
-            <el-input :model-value="snBatchHeader.materialInfo || ''" readonly placeholder="请选择" class="demo-picker-input" />
-            <el-button type="button" size="small" @click.stop="onSnOpenMatPick('batch')">选择</el-button>
-          </div>
-        </el-form-item>
-        <el-form-item label="物料批号"><el-input v-model="snBatchHeader.materialBatch" clearable placeholder="选填" style="width:160px" /></el-form-item>
-        <el-form-item label="库存单位"><span class="demo-readonly">{{ snBatchHeader.stockUnit || '—' }}</span></el-form-item>
+        <el-form-item label="备注"><el-input v-model="snBatchHeader.remark" clearable placeholder="选填" style="width:200px" /></el-form-item>
+      </el-form>
+      <div class="demo-form-section__title"><span>额外字段</span></div>
+      <el-form :inline="true" class="query-form" label-width="110px">
+        <el-form-item label="条码生成个数" required><el-input-number v-model="snBatchHeader.genCount" :min="1" :max="20" :precision="0" controls-position="right" /></el-form-item>
         <el-form-item label="建档数量" required><el-input-number v-model="snBatchHeader.recordQty" :min="0.0001" :precision="4" :controls="false" /></el-form-item>
-        <el-form-item label="当前数量" required><el-input-number v-model="snBatchHeader.currentQty" :min="0" :precision="4" :controls="false" /></el-form-item>
+        <el-form-item label="物料批号"><el-input v-model="snBatchHeader.materialBatch" clearable placeholder="选填" style="width:160px" /></el-form-item>
         <el-form-item label="供应商信息">
           <el-select v-model="snBatchHeader.supplierId" clearable filterable placeholder="选填" style="width:180px" @change="onSnBatchSupplierChange">
             <el-option v-for="s in snSupplierOptions" :key="s.id" :label="s.name" :value="s.id" />
@@ -10123,22 +10121,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           </el-select>
         </el-form-item>
         <el-form-item label="生产日期"><el-date-picker v-model="snBatchHeader.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:160px" /></el-form-item>
-        <el-form-item label="有效期">
-          <div class="demo-valid-period">
-            <el-input
-              v-model="snBatchValidValueInput"
-              class="demo-valid-period__value"
-              clearable
-              placeholder="选填，0～9999"
-              maxlength="4"
-            ></el-input>
-            <el-select v-model="snBatchHeader.validUnit" class="demo-valid-period__unit" teleported popper-class="demo-valid-period-popper">
-              <el-option label="天" value="天"></el-option>
-              <el-option label="月" value="月"></el-option>
-              <el-option label="年" value="年"></el-option>
-            </el-select>
-          </div>
-        </el-form-item>
       </el-form>
     </div>
     <div class="demo-sn-batch-ops">
