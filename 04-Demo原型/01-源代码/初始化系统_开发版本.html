@@ -64,12 +64,13 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"He
 .menu-icon{width:16px;height:16px;margin-right:8px;flex-shrink:0;stroke:currentColor;fill:none}
 .menu-badge{color:var(--color-badge);font-size:12px;margin-left:2px;font-weight:400}
 .app-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
-.app-header{height:52px;padding:0 20px;background:#fff;border-bottom:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between}
+.app-header{height:52px;padding:0 20px;background:#fff;border-bottom:1px solid var(--color-border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;flex-shrink:0}
 .app-header .el-breadcrumb{margin-bottom:0;padding:0}
 .app-header .el-breadcrumb__inner{font-size:13px;color:var(--color-text-secondary);font-weight:400}
 .app-header .el-breadcrumb__item:last-child .el-breadcrumb__inner{color:var(--color-text-main);font-weight:500}
 .app-header__actions{display:flex;gap:8px;align-items:center}
 .demo-ui-mode .el-button{padding:5px 14px;font-size:12px}
+.demo-remarks-mode-btn{flex-shrink:0;font-weight:500}
 .epo-app-layout{flex:1;min-height:0;display:flex;gap:24px;padding:20px;align-items:flex-start;justify-content:center;overflow:auto;background:var(--color-bg-page)}
 .epo-app-phone{width:375px;min-height:640px;max-height:calc(100vh - 120px);background:#fff;border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.1);overflow:hidden;display:flex;flex-direction:column;border:6px solid #1a1a1a;flex-shrink:0}
 .epo-app-phone__status{height:20px;background:#fafafa;flex-shrink:0}
@@ -395,15 +396,19 @@ body.demo-remarks-hidden .dev-notes-panel{display:none}
 .demo-flow-interval-toolbar{margin-bottom:8px;display:flex;gap:8px}
 .demo-flow-ctrl-section .demo-form-section__title{margin-top:8px}
 /* 供应商列表底部开发备注表 */
-.demo-bottom-notes{padding:0 20px 16px;flex-shrink:0;max-height:26vh;overflow-y:auto}
+.demo-bottom-notes{padding:0 20px 16px;flex-shrink:0;max-height:42vh;overflow-y:auto}
 .demo-bottom-notes h4{font-size:13px;font-weight:600;margin:12px 0 8px;color:var(--color-text-main);position:sticky;top:0;z-index:1;background:var(--color-bg-card);padding:4px 0}
-.demo-remarks-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px}
+.demo-field-remarks{max-height:28vh;overflow-y:auto;margin-top:12px;padding:0 4px;border-top:1px solid var(--color-border)}
+.demo-field-remarks h4{font-size:13px;font-weight:600;margin:0;padding:8px 0;position:sticky;top:0;z-index:1;background:var(--color-bg-card);color:var(--color-text-main)}
+.demo-field-remarks .demo-remarks-table{margin-bottom:4px}
+.demo-remarks-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55;margin-bottom:12px}
 .demo-remarks-table th{padding:8px 12px;text-align:left;font-weight:600;border:1px solid var(--color-border)}
 .demo-remarks-table td{padding:8px 12px;border:1px solid var(--color-border);vertical-align:top}
 .demo-remarks-table--precision th{background:#FFFBE6;color:#AD8B00}
 .demo-remarks-table--data th{background:#FFF7E6;color:#D46B08}
 .demo-remarks-table--func th{background:#EEF2F8;color:#1A4099}
 body.demo-remarks-hidden .demo-bottom-notes{display:none}
+body.demo-remarks-hidden .demo-field-remarks{display:none}
 .list-area--with-bottom{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .list-area--with-bottom .list-body{flex:1;min-height:0}
 /* 数据字典左右分栏 */
@@ -593,33 +598,46 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <menu-icon name="clipboard"></menu-icon>
               <span class="menu-item-label">包材资料</span>
             </template>
-            <el-menu-item index="barrel-archive-list">
+            <el-menu-item index="serial-archive-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">桶装档案</span>
+              <span class="menu-item-label">流水码档案</span>
             </el-menu-item>
-            <el-menu-item index="tanker-archive-list">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">槽车档案</span>
-            </el-menu-item>
-            <el-menu-item index="ss-bottle-archive-list">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">不锈钢瓶档案</span>
-            </el-menu-item>
-            <el-menu-item index="cylinder-archive-list">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">气瓶档案</span>
-            </el-menu-item>
-            <el-menu-item index="tank-archive-list">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">储罐档案</span>
-            </el-menu-item>
-            <el-menu-item index="reactor-system-archive-list">
-              <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">反应系统档案</span>
-            </el-menu-item>
+            <el-sub-menu index="basic-fixed-pack">
+              <template #title>
+                <span class="menu-item-label">固定包材档案</span>
+              </template>
+              <el-menu-item index="barrel-archive-list">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">桶装档案</span>
+              </el-menu-item>
+              <el-menu-item index="tanker-archive-list">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">槽车档案</span>
+              </el-menu-item>
+              <el-menu-item index="tank-archive-list">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">储罐档案</span>
+              </el-menu-item>
+              <el-menu-item index="ss-bottle-archive-list">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">不锈钢瓶档案</span>
+              </el-menu-item>
+              <el-menu-item index="cylinder-archive-list">
+                <menu-icon name="doc"></menu-icon>
+                <span class="menu-item-label">气瓶档案</span>
+              </el-menu-item>
+            </el-sub-menu>
             <el-menu-item index="app-info-config-list">
               <menu-icon name="doc"></menu-icon>
-              <span class="menu-item-label">APP 信息查看配置</span>
+              <span class="menu-item-label">APP信息查看配置</span>
+            </el-menu-item>
+            <el-menu-item index="pack-process-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">包材工序</span>
+            </el-menu-item>
+            <el-menu-item index="pack-craft-list">
+              <menu-icon name="doc"></menu-icon>
+              <span class="menu-item-label">包材工艺</span>
             </el-menu-item>
           </el-sub-menu>
         </el-sub-menu>
@@ -677,7 +695,12 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <el-button :type="demoUiMode === 'app' ? 'primary' : 'default'" size="small" @click="setDemoUiMode('app')">APP</el-button>
             </el-button-group>
           </div>
-          <el-tooltip content="开发备注"><button type="button" class="app-header__icon" :class="{ on: showDevNotes }" @click="toggleDevNotes">📝</button></el-tooltip>
+          <el-button
+            size="small"
+            class="demo-remarks-mode-btn"
+            :type="showDevNotes ? 'primary' : 'default'"
+            @click="toggleDevNotes"
+          >备注模式</el-button>
           <el-tooltip content="恢复初始数据"><button type="button" class="app-header__icon" @click="onReset">↺</button></el-tooltip>
         </div>
       </header>
@@ -956,7 +979,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
           </section>
 
-          <section class="list-area">
+          <section class="list-area list-area--with-bottom">
             <div class="list-toolbar">
               <div class="list-toolbar__info">
                 <span class="list-toolbar__title">物料列表</span>
@@ -969,8 +992,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 <el-button @click="onImport">导入</el-button>
               </div>
             </div>
-            <div class="list-main-row">
-              <div class="list-body">
+            <div class="list-body">
                 <demo-vxe-grid
                   :data="pagedData"
                   :columns="columns"
@@ -1011,12 +1033,21 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   </el-pagination>
                 </div>
               </div>
-              <aside class="dev-notes-panel">
-                <h4>开发备注 · 物料列表</h4>
-                <ol>
-                  <li v-for="(n, i) in DEV_NOTES_MAT" :key="i">{{ n }}</li>
-                </ol>
-              </aside>
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 物料列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in MAT_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 物料列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in MAT_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 物料列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in MAT_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 物料列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in MAT_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
             </div>
           </section>
         </div>
@@ -1049,7 +1080,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
           </section>
 
-          <section class="list-area">
+          <section class="list-area list-area--with-bottom">
             <div class="list-toolbar">
               <div class="list-toolbar__info">
                 <span class="list-toolbar__title">物料单位换算</span>
@@ -1062,8 +1093,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 <el-button type="danger" @click="onMucBatchDelete">批量删除</el-button>
               </div>
             </div>
-            <div class="list-main-row">
-              <div class="list-body">
+            <div class="list-body">
                 <demo-vxe-grid
                   :data="mucPagedData"
                   :columns="mucColumns"
@@ -1098,12 +1128,21 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   </el-pagination>
                 </div>
               </div>
-              <aside class="dev-notes-panel">
-                <h4>开发备注 · 物料单位换算</h4>
-                <ol>
-                  <li v-for="(n, i) in DEV_NOTES_MUC" :key="i">{{ n }}</li>
-                </ol>
-              </aside>
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 物料单位换算</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in MUC_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 物料单位换算</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in MUC_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 物料单位换算</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in MUC_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 物料单位换算</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in MUC_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
             </div>
           </section>
         </div>
@@ -1201,21 +1240,21 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 </el-pagination>
               </div>
             </div>
-            <div class="demo-bottom-notes">
-              <h4>数据备注</h4>
+                        <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 供应商列表</h4>
               <table class="demo-remarks-table demo-remarks-table--data">
                 <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                <tbody>
-                  <tr v-for="r in SUP_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                </tbody>
+                <tbody><tr v-for="r in SUP_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
               </table>
-              <h4>功能备注</h4>
+              <h4>② 按钮功能交互 · 供应商列表</h4>
               <table class="demo-remarks-table demo-remarks-table--func">
                 <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                <tbody>
-                  <tr v-for="r in SUP_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                </tbody>
+                <tbody><tr v-for="r in SUP_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
               </table>
+              <h4>③ 字段取值规格 · 供应商列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in SUP_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 供应商列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in SUP_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
             </div>
           </section>
         </div>
@@ -1313,21 +1352,21 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 </el-pagination>
               </div>
             </div>
-            <div class="demo-bottom-notes">
-              <h4>数据备注</h4>
+                        <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 客户列表</h4>
               <table class="demo-remarks-table demo-remarks-table--data">
                 <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                <tbody>
-                  <tr v-for="r in CUS_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                </tbody>
+                <tbody><tr v-for="r in CUS_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
               </table>
-              <h4>功能备注</h4>
+              <h4>② 按钮功能交互 · 客户列表</h4>
               <table class="demo-remarks-table demo-remarks-table--func">
                 <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                <tbody>
-                  <tr v-for="r in CUS_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                </tbody>
+                <tbody><tr v-for="r in CUS_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
               </table>
+              <h4>③ 字段取值规格 · 客户列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in CUS_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 客户列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in CUS_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
             </div>
           </section>
         </div>
@@ -1427,28 +1466,21 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 </el-pagination>
               </div>
             </div>
-            <div class="demo-bottom-notes">
-              <h4>精度规则备注</h4>
-              <table class="demo-remarks-table demo-remarks-table--precision">
-                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                <tbody>
-                  <tr v-for="r in UNT_PRECISION_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                </tbody>
-              </table>
-              <h4>数据备注</h4>
+                        <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 单位列表</h4>
               <table class="demo-remarks-table demo-remarks-table--data">
                 <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                <tbody>
-                  <tr v-for="r in UNT_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                </tbody>
+                <tbody><tr v-for="r in UNT_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
               </table>
-              <h4>功能备注</h4>
+              <h4>② 按钮功能交互 · 单位列表</h4>
               <table class="demo-remarks-table demo-remarks-table--func">
                 <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                <tbody>
-                  <tr v-for="r in UNT_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                </tbody>
+                <tbody><tr v-for="r in UNT_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
               </table>
+              <h4>③ 字段取值规格 · 单位列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in UNT_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 单位列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in UNT_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
             </div>
           </section>
         </div>
@@ -2917,20 +2949,20 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   </div>
                   <div class="demo-dict-hint">{{ DICT_HINT_TEXT }}</div>
                   <div class="demo-bottom-notes">
-                    <h4>数据备注</h4>
+                    <h4>① 列表数据源 · 数据字典</h4>
                     <table class="demo-remarks-table demo-remarks-table--data">
                       <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                      <tbody>
-                        <tr v-for="r in DICT_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                      </tbody>
+                      <tbody><tr v-for="r in DICT_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
                     </table>
-                    <h4>功能备注</h4>
+                    <h4>② 按钮功能交互 · 数据字典</h4>
                     <table class="demo-remarks-table demo-remarks-table--func">
                       <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                      <tbody>
-                        <tr v-for="r in DICT_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr>
-                      </tbody>
+                      <tbody><tr v-for="r in DICT_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
                     </table>
+                    <h4>③ 字段取值规格 · 数据字典</h4>
+                    <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in DICT_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+                    <h4>④ 单据流转图 · 数据字典</h4>
+                    <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in DICT_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
                   </div>
                 </template>
               </section>
@@ -2994,7 +3026,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
             </div>
           </section>
-          <section class="list-area">
+          <section class="list-area list-area--with-bottom">
             <div class="list-toolbar">
               <div class="list-toolbar__info">
                 <span class="list-toolbar__title">{{ whActiveTab === 'warehouse' ? '仓库' : '库位' }}</span>
@@ -3045,6 +3077,23 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
+            </div>
+
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 仓库列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in WH_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 仓库列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in WH_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 仓库列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in WH_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 仓库列表</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in WH_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
             </div>
           </section>
         </div>
@@ -3098,7 +3147,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
             </div>
           </section>
-          <section class="list-area">
+          <section class="list-area list-area--with-bottom">
             <div class="list-toolbar">
               <div class="list-toolbar__info">
                 <span class="list-toolbar__title">{{ swActiveTab === 'warehouse' ? '仓库预警' : '物料预警' }}</span>
@@ -3147,6 +3196,23 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 </el-pagination>
               </div>
             </div>
+
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 库存预警</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in SW_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 库存预警</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in SW_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 库存预警</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in SW_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 库存预警</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in SW_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
           </section>
         </div>
 
@@ -3188,7 +3254,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
             </div>
           </section>
-          <section class="list-area">
+          <section class="list-area list-area--with-bottom">
             <div class="list-toolbar">
               <div class="list-toolbar__info">
                 <span class="list-toolbar__title">检查工序</span>
@@ -3237,6 +3303,23 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                 </el-pagination>
               </div>
             </div>
+
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 检查工序</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in IP_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 检查工序</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in IP_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 检查工序</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in IP_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 检查工序</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in IP_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
           </section>
         </div>
 
@@ -3278,7 +3361,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               </div>
             </div>
           </section>
-          <section class="list-area">
+          <section class="list-area list-area--with-bottom">
             <div class="list-toolbar">
               <div class="list-toolbar__info">
                 <span class="list-toolbar__title">检查工艺</span>
@@ -3341,6 +3424,23 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   <template #total="{ total }">共 {{ total }} 条记录</template>
                 </el-pagination>
               </div>
+            </div>
+
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 检查工艺</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in IC_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 检查工艺</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in IC_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 检查工艺</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in IC_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 检查工艺</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in IC_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
             </div>
           </section>
         </div>
@@ -3589,7 +3689,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="tkPagedData" :columns="tkColumns" :selected-ids="tkSelectedIds" @update:selected-ids="tkSelectedIds = $event">
-                
+
                 <template #tk_use_status="{ row }"><span class="tag" :class="snUseStatusTag(row.useStatus)">{{ row.useStatus }}</span></template>
                 <template #tk_stock_status="{ row }"><span class="tag" :class="snStockStatusTag(row.stockStatus)">{{ row.stockStatus }}</span></template>
                 <template #tk_bind_status="{ row }"><span class="tag" :class="row.bindStatus === '已绑定' ? 'tag-b' : 'tag-gr'">{{ row.bindStatus }}</span></template>
@@ -3672,7 +3772,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="tgPagedData" :columns="tgColumns" :selected-ids="tgSelectedIds" @update:selected-ids="tgSelectedIds = $event">
-                
+
                 <template #tg_use_status="{ row }"><span class="tag" :class="snUseStatusTag(row.useStatus)">{{ row.useStatus }}</span></template>
                 <template #tg_stock_status="{ row }"><span class="tag" :class="snStockStatusTag(row.stockStatus)">{{ row.stockStatus }}</span></template>
                 <template #tg_virtual="{ row }"><span>{{ row.isVirtual || '—' }}</span></template>
@@ -3763,7 +3863,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="ssPagedData" :columns="ssColumns" :selected-ids="ssSelectedIds" @update:selected-ids="ssSelectedIds = $event">
-                
+
                 <template #ss_empty_full="{ row }"><span class="tag" :class="row.emptyFullStatus === '满瓶' ? 'tag-b' : 'tag-gr'">{{ row.emptyFullStatus }}</span></template>
                 <template #ss_process="{ row }"><span class="tag tag-gr">{{ row.processStatus }}</span></template>
                 <template #ss_inspect="{ row }"><span class="tag" :class="row.inspectStatus === '检验合格' ? 'tag-g' : 'tag-gr'">{{ row.inspectStatus }}</span></template>
@@ -3856,7 +3956,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
             </div>
             <div class="list-body">
               <demo-vxe-grid :data="cyPagedData" :columns="cyColumns" :selected-ids="cySelectedIds" @update:selected-ids="cySelectedIds = $event">
-                
+
                 <template #cy_process="{ row }"><span class="tag tag-gr">{{ row.processStatus }}</span></template>
                 <template #cy_inspect="{ row }"><span class="tag" :class="row.inspectStatus === '检验合格' ? 'tag-g' : 'tag-gr'">{{ row.inspectStatus }}</span></template>
                 <template #cy_empty_full="{ row }"><span class="tag" :class="row.emptyFullStatus === '满瓶' ? 'tag-b' : 'tag-gr'">{{ row.emptyFullStatus }}</span></template>
@@ -3888,6 +3988,278 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
               <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in PACK_FIELD_REMARKS.CY" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
               <h4>④ 单据流转图 · 气瓶档案</h4>
               <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in PACK_FLOW_REMARKS.CY" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <!-- APP信息查看配置 -->
+        <div class="page-panel" v-else-if="currentMenu === 'appinfoconfig'">
+          <div class="page-tabs">
+            <el-tabs model-value="all"><el-tab-pane name="all" label="APP信息查看配置" /></el-tabs>
+          </div>
+          <section class="query-area">
+            <div class="query-area__row">
+              <div class="query-area__fields">
+                <el-form :inline="true" class="query-form" @keyup.enter="onAicQuery">
+                  <el-form-item label="模板编码"><el-input v-model="aicQuery.templateCode" clearable placeholder="请输入"></el-input></el-form-item>
+                  <el-form-item label="模板名称"><el-input v-model="aicQuery.templateName" clearable placeholder="请输入"></el-input></el-form-item>
+                  <el-form-item label="启用状态">
+                    <el-select v-model="aicQuery.enableStatus" clearable placeholder="全部" style="width:180px">
+                      <el-option label="全部" value=""></el-option><el-option label="启用" value="启用"></el-option><el-option label="禁用" value="禁用"></el-option>
+                    </el-select>
+                  </el-form-item>
+                  <template v-if="aicQueryExpanded">
+                    <el-form-item label="表单名称">
+                      <el-select v-model="aicQuery.formName" clearable filterable placeholder="全部" style="width:180px">
+                        <el-option label="全部" value=""></el-option>
+                        <el-option v-for="n in AIC_FORM_OPTIONS" :key="n" :label="n" :value="n"></el-option>
+                      </el-select>
+                    </el-form-item>
+                    <el-form-item label="适用档案类型">
+                      <el-select v-model="aicQuery.archiveType" clearable placeholder="全部" style="width:180px">
+                        <el-option label="全部" value=""></el-option>
+                        <el-option v-for="t in AIC_ARCHIVE_TYPES" :key="t" :label="t" :value="t"></el-option>
+                      </el-select>
+                    </el-form-item>
+                  </template>
+                </el-form>
+              </div>
+              <div class="query-area__actions">
+                <el-button type="primary" @click="onAicQuery">查询</el-button>
+                <el-button @click="onAicResetQuery">重置</el-button>
+                <el-button link type="primary" @click="aicQueryExpanded = !aicQueryExpanded">{{ aicQueryExpanded ? '收起' : '更多' }}</el-button>
+              </div>
+            </div>
+          </section>
+          <section class="list-area list-area--with-bottom">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info">
+                <span class="list-toolbar__title">APP信息查看配置</span>
+                <span class="list-toolbar__sel">已选: {{ aicSelectedIds.length }} (当页已选: {{ aicPageSelectedCount }})</span>
+              </div>
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onAicAdd">新增</el-button>
+                <el-button type="danger" :disabled="!aicSelectedIds.length" @click="onAicBatchDelete">批量删除</el-button>
+                <el-button @click="onAicImport">导入</el-button>
+                <el-button @click="onAicExport">导出</el-button>
+                <div class="list-toolbar__icons">
+                  <el-tooltip content="刷新"><button type="button" class="icon-btn" @click="onAicQuery">⟳</button></el-tooltip>
+                  <el-tooltip content="列设置"><button type="button" class="icon-btn" @click="ElMessage.info('列设置（基线能力）')">☰</button></el-tooltip>
+                </div>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid :data="aicPagedData" :columns="aicColumns" :selected-ids="aicSelectedIds" @update:selected-ids="aicSelectedIds = $event">
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #aic_enable_status="{ row }">
+                  <span class="tag" :class="row.enableStatus === '启用' ? 'tag-g' : 'tag-gr'">{{ row.enableStatus }}</span>
+                </template>
+                <template #aic_row_actions="{ row }">
+                  <el-button link type="primary" @click="onAicEdit(row)">编辑</el-button>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination v-model:current-page="aicPage" v-model:page-size="aicPageSize" :total="aicFiltered.length" :page-sizes="[20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · APP信息查看配置</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in AIC_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · APP信息查看配置</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in AIC_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · APP信息查看配置</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in AIC_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · APP信息查看配置</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in AIC_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <!-- 包材工序 -->
+        <div class="page-panel" v-else-if="currentMenu === 'packprocess'">
+          <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="包材工序" /></el-tabs></div>
+          <section class="query-area">
+            <div class="query-area__row">
+              <div class="query-area__fields">
+                <el-form :inline="true" class="query-form" @keyup.enter="onPkpQuery">
+                  <el-form-item label="工序编码"><el-input v-model="pkpQuery.code" clearable placeholder="请输入"></el-input></el-form-item>
+                  <el-form-item label="工序名称"><el-input v-model="pkpQuery.name" clearable placeholder="请输入"></el-input></el-form-item>
+                  <el-form-item label="表单名称">
+                    <el-select v-model="pkpQuery.formId" clearable filterable placeholder="全部" style="width:180px">
+                      <el-option label="全部" value=""></el-option>
+                      <el-option v-for="f in PACK_PROC_FORMS" :key="f.id" :label="f.name" :value="f.id"></el-option>
+                    </el-select>
+                  </el-form-item>
+                  <template v-if="pkpQueryExpanded">
+                    <el-form-item label="启用状态">
+                      <el-select v-model="pkpQuery.enableStatus" clearable placeholder="全部" style="width:180px">
+                        <el-option label="全部" value=""></el-option><el-option label="启用" value="启用"></el-option><el-option label="禁用" value="禁用"></el-option>
+                      </el-select>
+                    </el-form-item>
+                  </template>
+                </el-form>
+              </div>
+              <div class="query-area__actions">
+                <el-button type="primary" @click="onPkpQuery">查询</el-button>
+                <el-button @click="onPkpResetQuery">重置</el-button>
+                <el-button link type="primary" @click="pkpQueryExpanded = !pkpQueryExpanded">{{ pkpQueryExpanded ? '收起' : '更多' }}</el-button>
+              </div>
+            </div>
+          </section>
+          <section class="list-area list-area--with-bottom">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info">
+                <span class="list-toolbar__title">包材工序</span>
+                <span class="list-toolbar__sel">已选: {{ pkpSelectedIds.length }} (当页已选: {{ pkpPageSelectedCount }})</span>
+              </div>
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onPkpAdd">新增</el-button>
+                <el-button type="danger" :disabled="!pkpSelectedIds.length" @click="onPkpBatchDelete">批量删除</el-button>
+                <el-button @click="onPkpImport">导入</el-button>
+                <el-button @click="onPkpExport">导出</el-button>
+                <div class="list-toolbar__icons">
+                  <el-tooltip content="刷新"><button type="button" class="icon-btn" @click="onPkpQuery">⟳</button></el-tooltip>
+                  <el-tooltip content="列设置"><button type="button" class="icon-btn" @click="ElMessage.info('列设置（基线能力）')">☰</button></el-tooltip>
+                </div>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid :data="pkpPagedData" :columns="pkpColumns" :selected-ids="pkpSelectedIds" @update:selected-ids="pkpSelectedIds = $event">
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #enable_status_tag="{ row }">
+                  <span class="tag" :class="row.enableStatus === '启用' ? 'tag-g' : 'tag-gr'">{{ row.enableStatus }}</span>
+                </template>
+                <template #pkp_row_actions="{ row }">
+                  <div class="row-op">
+                    <el-button link type="primary" @click="onPkpEdit(row)">编辑</el-button>
+                  </div>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination v-model:current-page="pkpPage" v-model:page-size="pkpPageSize" :total="pkpFiltered.length" :page-sizes="[20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 包材工序</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in PKP_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 包材工序</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in PKP_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 包材工序</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in PKP_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 包材工序</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in PKP_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
+          </section>
+        </div>
+
+        <!-- 包材工艺 -->
+        <div class="page-panel" v-else-if="currentMenu === 'packcraft'">
+          <div class="page-tabs"><el-tabs model-value="all"><el-tab-pane name="all" label="包材工艺" /></el-tabs></div>
+          <section class="query-area">
+            <div class="query-area__row">
+              <div class="query-area__fields">
+                <el-form :inline="true" class="query-form" @keyup.enter="onPkcQuery">
+                  <el-form-item label="工艺编码"><el-input v-model="pkcQuery.code" clearable placeholder="请输入"></el-input></el-form-item>
+                  <el-form-item label="工艺名称"><el-input v-model="pkcQuery.name" clearable placeholder="请输入"></el-input></el-form-item>
+                  <el-form-item label="适用业务单据">
+                    <el-select v-model="pkcQuery.businessDoc" clearable filterable placeholder="全部" style="width:180px">
+                      <el-option label="全部" value=""></el-option>
+                      <el-option v-for="d in CRAFT_BUSINESS_DOCS" :key="d" :label="d" :value="d"></el-option>
+                    </el-select>
+                  </el-form-item>
+                  <template v-if="pkcQueryExpanded">
+                    <el-form-item label="适用包材类型">
+                      <el-select v-model="pkcQuery.packageType" clearable placeholder="全部" style="width:180px">
+                        <el-option label="全部" value=""></el-option>
+                        <el-option v-for="t in CRAFT_PACKAGE_TYPES" :key="t" :label="t" :value="t"></el-option>
+                      </el-select>
+                    </el-form-item>
+                    <el-form-item label="启用状态">
+                      <el-select v-model="pkcQuery.enableStatus" clearable placeholder="全部" style="width:180px">
+                        <el-option label="全部" value=""></el-option><el-option label="启用" value="启用"></el-option><el-option label="禁用" value="禁用"></el-option>
+                      </el-select>
+                    </el-form-item>
+                  </template>
+                </el-form>
+              </div>
+              <div class="query-area__actions">
+                <el-button type="primary" @click="onPkcQuery">查询</el-button>
+                <el-button @click="onPkcResetQuery">重置</el-button>
+                <el-button link type="primary" @click="pkcQueryExpanded = !pkcQueryExpanded">{{ pkcQueryExpanded ? '收起' : '更多' }}</el-button>
+              </div>
+            </div>
+          </section>
+          <section class="list-area list-area--with-bottom">
+            <div class="list-toolbar">
+              <div class="list-toolbar__info">
+                <span class="list-toolbar__title">包材工艺</span>
+                <span class="list-toolbar__sel">已选: {{ pkcSelectedIds.length }} (当页已选: {{ pkcPageSelectedCount }})</span>
+              </div>
+              <div class="list-toolbar__actions">
+                <el-button type="primary" @click="onPkcAdd">新增</el-button>
+                <el-button type="danger" :disabled="!pkcSelectedIds.length" @click="onPkcBatchDelete">批量删除</el-button>
+                <div class="list-toolbar__icons">
+                  <el-tooltip content="刷新"><button type="button" class="icon-btn" @click="onPkcQuery">⟳</button></el-tooltip>
+                  <el-tooltip content="列设置"><button type="button" class="icon-btn" @click="ElMessage.info('列设置（基线能力）')">☰</button></el-tooltip>
+                </div>
+              </div>
+            </div>
+            <div class="list-body">
+              <demo-vxe-grid :data="pkcPagedData" :columns="pkcColumns" :selected-ids="pkcSelectedIds" @update:selected-ids="pkcSelectedIds = $event">
+                <template #pkc_multi="{ row, column }"><span>{{ joinMulti(row[column.field]) || '—' }}</span></template>
+                <template #pkc_specs="{ row }"><span>{{ row.packingSpecs?.length ? joinMulti(row.packingSpecs) : '—' }}</span></template>
+                <template #dash="{ row, column }"><span>{{ row[column.field] || '—' }}</span></template>
+                <template #enable_status_tag="{ row }">
+                  <span class="tag" :class="row.enableStatus === '启用' ? 'tag-g' : 'tag-gr'">{{ row.enableStatus }}</span>
+                </template>
+                <template #pkc_row_actions="{ row }">
+                  <div class="row-op">
+                    <el-button link type="primary" @click="onPkcCraftConfig(row)">工艺配置</el-button>
+                    <el-button link type="primary" @click="onPkcEdit(row)">编辑</el-button>
+                    <el-button link type="primary" @click="onPkcCopy(row)">复制</el-button>
+                  </div>
+                </template>
+              </demo-vxe-grid>
+              <div class="list-pager">
+                <el-pagination v-model:current-page="pkcPage" v-model:page-size="pkcPageSize" :total="pkcFiltered.length" :page-sizes="[20, 50, 100]" layout="prev, pager, next, sizes, jumper, ->, total">
+                  <template #total="{ total }">共 {{ total }} 条记录</template>
+                </el-pagination>
+              </div>
+            </div>
+
+            <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 包材工艺</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in PKC_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 包材工艺</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in PKC_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 包材工艺</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in PKC_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 包材工艺</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in PKC_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
             </div>
           </section>
         </div>
@@ -3991,18 +4363,22 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   </el-pagination>
                 </div>
               </div>
-              <div class="demo-bottom-notes">
-                <h4>数据备注</h4>
-                <table class="demo-remarks-table demo-remarks-table--data">
-                  <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                  <tbody><tr v-for="r in PO_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody>
-                </table>
-                <h4>功能备注</h4>
-                <table class="demo-remarks-table demo-remarks-table--func">
-                  <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                  <tbody><tr v-for="r in PO_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody>
-                </table>
-              </div>
+                          <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 采购订单</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in PO_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 采购订单</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in PO_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 采购订单</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in PO_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 采购订单</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in PO_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
             </section>
         </div>
 
@@ -4107,18 +4483,22 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
                   </el-pagination>
                 </div>
               </div>
-              <div class="demo-bottom-notes">
-                <h4>数据备注</h4>
-                <table class="demo-remarks-table demo-remarks-table--data">
-                  <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                  <tbody><tr v-for="r in SO_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody>
-                </table>
-                <h4>功能备注</h4>
-                <table class="demo-remarks-table demo-remarks-table--func">
-                  <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
-                  <tbody><tr v-for="r in SO_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td>{{ r.name }}</td><td>{{ r.desc }}</td></tr></tbody>
-                </table>
-              </div>
+                          <div class="demo-bottom-notes">
+              <h4>① 列表数据源 · 销售订单</h4>
+              <table class="demo-remarks-table demo-remarks-table--data">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in SO_DATA_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>② 按钮功能交互 · 销售订单</h4>
+              <table class="demo-remarks-table demo-remarks-table--func">
+                <thead><tr><th style="width:56px">序号</th><th style="width:120px">名称</th><th>需求描述</th></tr></thead>
+                <tbody><tr v-for="r in SO_FUNC_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+              </table>
+              <h4>③ 字段取值规格 · 销售订单</h4>
+              <table class="demo-remarks-table demo-remarks-table--data"><thead><tr><th style="width:56px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead><tbody><tr v-for="r in SO_FIELD_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+              <h4>④ 单据流转图 · 销售订单</h4>
+              <table class="demo-remarks-table demo-remarks-table--func"><thead><tr><th style="width:56px">序号</th><th style="width:140px">流程</th><th>流转步骤</th></tr></thead><tbody><tr v-for="r in SO_FLOW_REMARKS" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody></table>
+            </div>
             </section>
         </div>
 
@@ -7348,6 +7728,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </template>
       </div>
     </el-form>
+    <demo-field-remarks :items="MAT_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="formVisible = false">取消</el-button>
       <el-button type="primary" @click="onFormSave">确定</el-button>
@@ -7398,6 +7779,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </template>
       </div>
     </el-form>
+    <demo-field-remarks :items="MUC_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="mucFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onMucFormSave">确定</el-button>
@@ -7453,6 +7835,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </template>
       </div>
     </el-form>
+    <demo-field-remarks :items="SUP_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="supFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onSupFormSave">确定</el-button>
@@ -7508,6 +7891,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </template>
       </div>
     </el-form>
+    <demo-field-remarks :items="CUS_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="cusFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onCusFormSave">确定</el-button>
@@ -7551,6 +7935,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </template>
       </div>
     </el-form>
+    <demo-field-remarks :items="UNT_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="untFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onUntFormSave">确定</el-button>
@@ -8664,6 +9049,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-switch v-model="dictTypeForm.systemDev" />
       </el-form-item>
     </el-form>
+    <demo-field-remarks :items="DICT_FIELD_REMARKS" title="字典类型字段备注"></demo-field-remarks>
     <template #footer>
       <el-button @click="dictTypeFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onDictTypeFormSave">确定</el-button>
@@ -8695,6 +9081,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="创建时间"><span class="demo-readonly">{{ dictItemForm.createdAt }}</span></el-form-item>
       </template>
     </el-form>
+    <demo-field-remarks :items="DICT_FIELD_REMARKS" title="字典项字段备注"></demo-field-remarks>
     <template #footer>
       <el-button @click="dictItemFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onDictItemFormSave">确定</el-button>
@@ -8764,6 +9151,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="创建时间"><span class="demo-readonly">{{ whLocationForm.createdAt }}</span></el-form-item>
       </template>
     </el-form>
+    <demo-field-remarks :items="WH_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="whFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onWhFormSave">确定</el-button>
@@ -8832,6 +9220,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="创建时间"><span class="demo-readonly">{{ swMatForm.createdAt }}</span></el-form-item>
       </template>
     </el-form>
+    <demo-field-remarks :items="SW_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="swFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onSwFormSave">确定</el-button>
@@ -8865,6 +9254,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="创建时间"><span class="demo-readonly">{{ ipForm.createdAt }}</span></el-form-item>
       </template>
     </el-form>
+    <demo-field-remarks :items="IP_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="ipFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onIpFormSave">确定</el-button>
@@ -8908,6 +9298,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="创建时间"><span class="demo-readonly">{{ icForm.createdAt }}</span></el-form-item>
       </template>
     </el-form>
+    <demo-field-remarks :items="IC_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="icFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onIcFormSave">确定</el-button>
@@ -9127,6 +9518,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="备注" class="span-2"><el-input v-model="snForm.remark" type="textarea" :rows="2" placeholder="选填"></el-input></el-form-item>
       </section>
     </el-form>
+    <demo-field-remarks :items="PACK_FIELD_REMARKS.SN"></demo-field-remarks>
     <template #footer>
       <el-button @click="snFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onSnFormSave">确认</el-button>
@@ -9251,12 +9643,9 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
   <!-- 桶装档案 · 新增/编辑 -->
   <el-dialog v-model="brFormVisible" class="demo-dialog--biz demo-dialog--sn-form" :title="brFormMode === 'add' ? '新增桶装档案' : '编辑桶装档案'" fullscreen align-center destroy-on-close append-to-body @closed="resetBrForm">
     <el-form ref="brFormRef" :model="brForm" :rules="brFormRules" label-width="120px">
-      <div class="demo-form-section__title"><span>条码信息</span></div>
+      <div class="demo-form-section__title"><span>基本信息</span></div>
       <div class="demo-form-grid">
-        <el-form-item label="条码号" prop="barcode"><el-input v-model="brForm.barcode" :disabled="brFormMode === 'edit'" placeholder="TM+日期+流水" /></el-form-item>
-      </div>
-      <div class="demo-form-section__title"><span>桶装信息</span></div>
-      <div class="demo-form-grid">
+        <el-form-item label="条码号"><el-input v-model="brForm.barcode" :disabled="brFormMode === 'edit'" placeholder="TM+日期+流水" /></el-form-item>
         <el-form-item label="桶装编号" prop="barrelNo"><el-input v-model="brForm.barrelNo" :disabled="brFormMode === 'edit'" placeholder="桶体物理编号" /></el-form-item>
         <el-form-item label="充装介质">
           <el-select v-model="brForm.fillMedium" clearable filterable placeholder="选填" style="width:100%">
@@ -9274,7 +9663,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           </el-select>
         </el-form-item>
       </div>
-      <div class="demo-form-section__title"><span>物料与数量</span></div>
+      <div class="demo-form-section__title"><span>物料及明细信息</span></div>
       <div class="demo-form-grid">
         <el-form-item label="物料信息" class="span-2">
           <div class="demo-picker-field" @click="onSnOpenMatPick('br-form')">
@@ -9286,9 +9675,6 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="库存单位" :required="!!brForm.materialId"><span class="demo-readonly">{{ brForm.stockUnit || '—' }}</span></el-form-item>
         <el-form-item label="建档数量" prop="recordQty" :required="!!brForm.materialId"><el-input-number v-model="brForm.recordQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" @change="onBrRecordQtyChange" /></el-form-item>
         <el-form-item label="当前数量" prop="currentQty" :required="!!brForm.materialId"><el-input-number v-model="brForm.currentQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" /></el-form-item>
-      </div>
-      <div class="demo-form-section__title"><span>供应商与效期</span></div>
-      <div class="demo-form-grid">
         <el-form-item label="供应商信息" :required="!!brForm.materialId">
           <el-select v-model="brForm.supplierId" clearable filterable placeholder="选填" style="width:100%" @change="onBrSupplierChange">
             <el-option v-for="s in brSupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id" />
@@ -9312,9 +9698,9 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </el-form-item>
         <el-form-item label="失效日期"><span class="demo-readonly">{{ brForm.expireDate || '—' }}</span></el-form-item>
       </div>
-      <div class="demo-form-section__title"><span>备注</span></div>
       <el-form-item label="备注" class="span-2"><el-input v-model="brForm.remark" type="textarea" :rows="2" placeholder="选填" /></el-form-item>
     </el-form>
+    <demo-field-remarks :items="PACK_FIELD_REMARKS.BR"></demo-field-remarks>
     <template #footer>
       <el-button @click="brFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onBrFormSave">确定</el-button>
@@ -9466,8 +9852,9 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
   <!-- 槽车档案 · 新增/编辑 -->
   <el-dialog v-model="tkFormVisible" class="demo-dialog--biz demo-dialog--sn-form" :title="tkFormMode === 'add' ? '新增槽车档案' : '编辑槽车档案'" fullscreen align-center destroy-on-close append-to-body @closed="resetTkForm">
     <el-form ref="tkFormRef" :model="tkForm" :rules="tkFormRules" label-width="120px">
+      <div class="demo-form-section__title"><span>槽车基本信息</span></div>
       <div class="demo-form-grid demo-form-grid--3">
-        <el-form-item label="条码号" prop="barcode"><el-input v-model="tkForm.barcode" :disabled="tkFormMode === 'edit'" placeholder="SC+日期+流水" /></el-form-item>
+        <el-form-item label="条码号"><el-input v-model="tkForm.barcode" :disabled="tkFormMode === 'edit'" placeholder="SC+日期+流水" /></el-form-item>
         <el-form-item label="槽车编号" prop="tankerNo">
           <el-input v-model="tkForm.tankerNo" :disabled="tkFormMode === 'edit'" placeholder="请输入" @change="onTkTankerNoChange" />
         </el-form-item>
@@ -9489,9 +9876,12 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="所属物流公司"><span class="demo-readonly">{{ tkForm.logCompany || '—' }}</span></el-form-item>
         <el-form-item label="主司机"><el-input v-model="tkForm.mainDriver" placeholder="选填" /></el-form-item>
         <el-form-item label="副司机"><el-input v-model="tkForm.subDriver" placeholder="选填" /></el-form-item>
-        <el-form-item label="物料信息" class="span-2">
+      </div>
+      <div class="demo-form-section__title"><span>物料及明细信息</span></div>
+      <div class="demo-form-grid demo-form-grid--3">
+        <el-form-item label="物料信息" prop="materialId" class="span-2">
           <div class="demo-picker-field" @click="onSnOpenMatPick('tk-form')">
-            <el-input :model-value="tkForm.materialInfo || ''" readonly placeholder="选填" class="demo-picker-input" />
+            <el-input :model-value="tkForm.materialInfo || ''" readonly placeholder="请选择" class="demo-picker-input" />
             <el-button type="button" @click.stop="onSnOpenMatPick('tk-form')">选择</el-button>
           </div>
         </el-form-item>
@@ -9522,6 +9912,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
       </div>
       <el-form-item label="备注" class="span-2"><el-input v-model="tkForm.remark" type="textarea" :rows="2" placeholder="选填" /></el-form-item>
     </el-form>
+    <demo-field-remarks :items="PACK_FIELD_REMARKS.TK"></demo-field-remarks>
     <template #footer>
       <el-button @click="tkFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onTkFormSave">保存</el-button>
@@ -9559,6 +9950,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
   <!-- 储罐档案 · 新增/编辑 -->
   <el-dialog v-model="tgFormVisible" class="demo-dialog--biz demo-dialog--sn-form" :title="tgFormMode === 'add' ? '新增储罐档案' : '编辑储罐档案'" fullscreen align-center destroy-on-close append-to-body @closed="resetTgForm">
     <el-form ref="tgFormRef" :model="tgForm" :rules="tgFormRules" label-width="130px">
+      <div class="demo-form-section__title"><span>储罐基本信息</span></div>
       <div class="demo-form-grid demo-form-grid--3">
         <el-form-item label="条码号" prop="barcode"><el-input v-model="tgForm.barcode" :disabled="tgFormMode === 'edit'" placeholder="系统自动生成，可修改" /></el-form-item>
         <el-form-item label="储罐编号" prop="tankNo"><el-select v-model="tgForm.tankNo" :disabled="tgFormMode === 'edit'" filterable placeholder="请选择" style="width:100%" @change="onTgTankNoChange"><el-option v-for="t in SEED_TANK_MASTERS" :key="t.code" :label="`${t.code} / ${t.name}`" :value="t.code" /></el-select></el-form-item>
@@ -9589,6 +9981,9 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </el-form-item>
         <el-form-item label="关联储罐编号"><span class="demo-readonly">{{ tgForm.refTankCode || '—' }}</span></el-form-item>
         <el-form-item label="点位名称"><span class="demo-readonly">{{ tgForm.pointName || '—' }}</span></el-form-item>
+      </div>
+      <div class="demo-form-section__title"><span>物料及明细信息</span></div>
+      <div class="demo-form-grid demo-form-grid--3">
         <el-form-item label="物料信息" class="span-2">
           <div class="demo-picker-field" @click="onSnOpenMatPick('tg-form')">
             <el-input :model-value="tgForm.materialInfo || ''" readonly placeholder="请选择物料" class="demo-picker-input" />
@@ -9622,6 +10017,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
       </div>
       <el-form-item label="备注" class="span-2"><el-input v-model="tgForm.remark" type="textarea" :rows="2" placeholder="选填" /></el-form-item>
     </el-form>
+    <demo-field-remarks :items="PACK_FIELD_REMARKS.TG"></demo-field-remarks>
     <template #footer><el-button @click="tgFormVisible = false">取消</el-button><el-button type="primary" @click="onTgFormSave">保存</el-button></template>
   </el-dialog>
 
@@ -9683,9 +10079,10 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
   <!-- 不锈钢瓶档案 · 新增/编辑 -->
   <el-dialog v-model="ssFormVisible" class="demo-dialog--biz demo-dialog--sn-form" :title="ssFormMode === 'add' ? '新增不锈钢瓶档案' : '编辑不锈钢瓶档案'" fullscreen align-center destroy-on-close append-to-body @closed="resetSsForm">
     <el-form ref="ssFormRef" :model="ssForm" :rules="ssFormRules" label-width="130px">
+      <div class="demo-form-section__title"><span>不锈钢瓶基本信息</span></div>
       <div class="demo-form-grid demo-form-grid--3">
         <el-form-item label="钢瓶编号" prop="bottleNo"><el-input v-model="ssForm.bottleNo" placeholder="钢瓶物理编号" /></el-form-item>
-        <el-form-item label="条码号" prop="barcode"><el-input v-model="ssForm.barcode" placeholder="TM+日期+流水" /></el-form-item>
+        <el-form-item label="条码号"><el-input v-model="ssForm.barcode" placeholder="TM+日期+流水" /></el-form-item>
         <el-form-item label="充装介质" prop="fillMedium">
           <el-select v-model="ssForm.fillMedium" clearable filterable placeholder="请选择" style="width:100%">
             <el-option v-for="n in ssFillMediumOptions" :key="n" :label="n" :value="n" />
@@ -9718,22 +10115,25 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         <el-form-item label="净重"><el-input-number v-model="ssForm.netWeight" :min="0" :precision="2" :controls="false" style="width:100%" @change="onSsWeightChange" /></el-form-item>
         <el-form-item label="毛重"><span class="demo-readonly">{{ ssForm.grossWeight ?? '—' }}</span></el-form-item>
         <el-form-item label="阀门信息"><el-input v-model="ssForm.valveInfo" readonly placeholder="Demo 简化只读" /></el-form-item>
-        <el-form-item label="物料信息" prop="materialId" class="span-2">
+      </div>
+      <div class="demo-form-section__title"><span>物料及明细信息</span></div>
+      <div class="demo-form-grid demo-form-grid--3">
+        <el-form-item label="物料信息" class="span-2">
           <div class="demo-picker-field" @click="onSnOpenMatPick('ss-form')">
-            <el-input :model-value="ssForm.materialInfo || ''" readonly placeholder="请选择物料" class="demo-picker-input" />
+            <el-input :model-value="ssForm.materialInfo || ''" readonly placeholder="选填" class="demo-picker-input" />
             <el-button type="button" @click.stop="onSnOpenMatPick('ss-form')">选择</el-button>
           </div>
         </el-form-item>
-        <el-form-item label="物料批号"><el-input v-model="ssForm.materialBatch" placeholder="选填" /></el-form-item>
-        <el-form-item label="库存单位"><span class="demo-readonly">{{ ssForm.stockUnit || '—' }}</span></el-form-item>
-        <el-form-item label="建档数量" prop="recordQty"><el-input-number v-model="ssForm.recordQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" @change="onSsRecordQtyChange" /></el-form-item>
-        <el-form-item label="当前数量" prop="currentQty"><el-input-number v-model="ssForm.currentQty" :min="0" :precision="4" :controls="false" style="width:100%" /></el-form-item>
-        <el-form-item label="供应商">
-          <el-select v-model="ssForm.supplierId" clearable filterable placeholder="选填" style="width:100%" @change="onSsSupplierChange">
+        <el-form-item label="物料批号" :required="!!ssForm.materialId"><el-input v-model="ssForm.materialBatch" :placeholder="ssForm.materialId ? '请输入' : '选填'" /></el-form-item>
+        <el-form-item label="库存单位" :required="!!ssForm.materialId"><span class="demo-readonly">{{ ssForm.stockUnit || '—' }}</span></el-form-item>
+        <el-form-item label="建档数量"><el-input-number v-model="ssForm.recordQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" @change="onSsRecordQtyChange" /></el-form-item>
+        <el-form-item label="当前数量" prop="currentQty" :required="!!ssForm.materialId"><el-input-number v-model="ssForm.currentQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" /></el-form-item>
+        <el-form-item label="供应商" :required="!!ssForm.materialId">
+          <el-select v-model="ssForm.supplierId" clearable filterable :placeholder="ssForm.materialId ? '请选择' : '选填'" style="width:100%" @change="onSsSupplierChange">
             <el-option v-for="s in ssSupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id" />
           </el-select>
         </el-form-item>
-        <el-form-item label="生产日期"><el-date-picker v-model="ssForm.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%" @change="onSsFormDateChange" /></el-form-item>
+        <el-form-item label="生产日期" :required="!!ssForm.materialId"><el-date-picker v-model="ssForm.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%" @change="onSsFormDateChange" /></el-form-item>
         <el-form-item label="有效期">
           <div class="demo-valid-period">
             <el-input v-model="ssValidValueInput" class="demo-valid-period__value" clearable placeholder="选填" maxlength="4" @input="onSsFormDateChange"></el-input>
@@ -9746,6 +10146,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
       </div>
       <el-form-item label="备注" class="span-2"><el-input v-model="ssForm.remark" type="textarea" :rows="2" placeholder="选填" /></el-form-item>
     </el-form>
+    <demo-field-remarks :items="PACK_FIELD_REMARKS.SS"></demo-field-remarks>
     <template #footer><el-button @click="ssFormVisible = false">取消</el-button><el-button type="primary" @click="onSsFormSave">保存</el-button></template>
   </el-dialog>
 
@@ -9844,9 +10245,10 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
   <!-- 气瓶档案 · 新增/编辑 -->
   <el-dialog v-model="cyFormVisible" class="demo-dialog--biz demo-dialog--sn-form" :title="cyFormMode === 'add' ? '新增气瓶档案' : '编辑气瓶档案'" fullscreen align-center destroy-on-close append-to-body @closed="resetCyForm">
     <el-form ref="cyFormRef" :model="cyForm" :rules="cyFormRules" label-width="130px">
+      <div class="demo-form-section__title"><span>钢瓶基本信息</span></div>
       <div class="demo-form-grid demo-form-grid--3">
         <el-form-item label="钢瓶编号" prop="bottleNo"><el-input v-model="cyForm.bottleNo" placeholder="钢瓶物理编号" /></el-form-item>
-        <el-form-item label="条码号" prop="barcode"><el-input v-model="cyForm.barcode" placeholder="TM+日期+流水" /></el-form-item>
+        <el-form-item label="条码号"><el-input v-model="cyForm.barcode" placeholder="TM+日期+流水" /></el-form-item>
         <el-form-item label="充装介质" prop="fillMedium">
           <el-select v-model="cyForm.fillMedium" clearable filterable placeholder="请选择" style="width:100%">
             <el-option v-for="n in cyFillMediumOptions" :key="n" :label="n" :value="n" />
@@ -9879,22 +10281,30 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
           </div>
         </el-form-item>
         <el-form-item label="下次年检日期"><span class="demo-readonly">{{ cyForm.nextAnnualDate || '—' }}</span></el-form-item>
-        <el-form-item label="物料信息" prop="materialId" class="span-2">
+      </div>
+      <div class="demo-form-section__title"><span>物料及明细信息</span></div>
+      <div class="demo-form-grid demo-form-grid--3">
+        <el-form-item label="物料信息" class="span-2">
           <div class="demo-picker-field" @click="onSnOpenMatPick('cy-form')">
-            <el-input :model-value="cyForm.materialInfo || ''" readonly placeholder="请选择物料" class="demo-picker-input" />
+            <el-input :model-value="cyForm.materialInfo || ''" readonly placeholder="选填" class="demo-picker-input" />
             <el-button type="button" @click.stop="onSnOpenMatPick('cy-form')">选择</el-button>
           </div>
         </el-form-item>
-        <el-form-item label="物料批号"><el-input v-model="cyForm.materialBatch" placeholder="选填" /></el-form-item>
-        <el-form-item label="库存单位"><span class="demo-readonly">{{ cyForm.stockUnit || '—' }}</span></el-form-item>
-        <el-form-item label="建档数量" prop="recordQty"><el-input-number v-model="cyForm.recordQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" @change="onCyRecordQtyChange" /></el-form-item>
-        <el-form-item label="当前数量" prop="currentQty"><el-input-number v-model="cyForm.currentQty" :min="0" :precision="4" :controls="false" style="width:100%" /></el-form-item>
-        <el-form-item label="供应商">
-          <el-select v-model="cyForm.supplierId" clearable filterable placeholder="选填" style="width:100%" @change="onCySupplierChange">
+        <el-form-item label="物料批号" :required="!!cyForm.materialId"><el-input v-model="cyForm.materialBatch" :placeholder="cyForm.materialId ? '请输入' : '选填'" /></el-form-item>
+        <el-form-item label="库存单位" :required="!!cyForm.materialId"><span class="demo-readonly">{{ cyForm.stockUnit || '—' }}</span></el-form-item>
+        <el-form-item label="建档数量" prop="recordQty" :required="!!cyForm.materialId"><el-input-number v-model="cyForm.recordQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" @change="onCyRecordQtyChange" /></el-form-item>
+        <el-form-item label="当前数量" prop="currentQty" :required="!!cyForm.materialId"><el-input-number v-model="cyForm.currentQty" :min="0.0001" :precision="4" :controls="false" style="width:100%" /></el-form-item>
+        <el-form-item label="供应商信息" :required="!!cyForm.materialId">
+          <el-select v-model="cyForm.supplierId" clearable filterable :placeholder="cyForm.materialId ? '请选择' : '选填'" style="width:100%" @change="onCySupplierChange">
             <el-option v-for="s in cySupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id" />
           </el-select>
         </el-form-item>
-        <el-form-item label="生产日期"><el-date-picker v-model="cyForm.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%" @change="onCyFormDateChange" /></el-form-item>
+        <el-form-item label="生产厂家" :required="!!cyForm.materialId">
+          <el-select v-model="cyForm.manufacturerId" clearable filterable :placeholder="cyForm.materialId ? '请选择' : '选填'" style="width:100%">
+            <el-option v-for="s in cySupplierOptions" :key="s.id" :label="`${s.code} / ${s.name}`" :value="s.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="生产日期" :required="!!cyForm.materialId"><el-date-picker v-model="cyForm.prodDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width:100%" @change="onCyFormDateChange" /></el-form-item>
         <el-form-item label="有效期">
           <div class="demo-valid-period">
             <el-input v-model="cyValidValueInput" class="demo-valid-period__value" clearable placeholder="选填" maxlength="4" @input="onCyFormDateChange"></el-input>
@@ -9907,6 +10317,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
       </div>
       <el-form-item label="备注" class="span-2"><el-input v-model="cyForm.remark" type="textarea" :rows="2" placeholder="选填" /></el-form-item>
     </el-form>
+    <demo-field-remarks :items="PACK_FIELD_REMARKS.CY"></demo-field-remarks>
     <template #footer><el-button @click="cyFormVisible = false">取消</el-button><el-button type="primary" @click="onCyFormSave">保存</el-button></template>
   </el-dialog>
 
@@ -9985,6 +10396,193 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
     <template #footer><el-button @click="cyPrintStep2Visible = false">取消</el-button><el-button type="primary" @click="onCyPrintSubmit">打印</el-button></template>
   </el-dialog>
 
+  <!-- APP信息查看配置 · 新增/编辑 -->
+  <el-dialog v-model="aicFormVisible" class="demo-dialog--biz" :title="aicFormMode === 'add' ? '新增APP信息查看模板' : '编辑APP信息查看模板'" width="680px" align-center destroy-on-close append-to-body :close-on-click-modal="false" @closed="resetAicForm">
+    <el-alert v-if="aicFormMode === 'edit' && aicForm.referenced" title="已被业务数据引用，关键字段不可更改" type="warning" :closable="false" show-icon style="margin-bottom:16px"></el-alert>
+    <el-form ref="aicFormRef" :model="aicForm" :rules="aicFormRules" label-width="110px">
+      <h4 class="demo-form-section__title"><span>基本信息</span></h4>
+      <el-form-item label="模板编码" prop="templateCode">
+        <el-input v-model="aicForm.templateCode" :disabled="aicFormMode === 'edit' && aicForm.referenced" maxlength="30" placeholder="字母、数字、下划线，最长30位" clearable></el-input>
+      </el-form-item>
+      <el-form-item label="模板名称" prop="templateName">
+        <el-input v-model="aicForm.templateName" maxlength="30" placeholder="请输入" clearable></el-input>
+      </el-form-item>
+      <el-form-item label="表单名称" prop="formName">
+        <el-select v-model="aicForm.formName" :disabled="aicFormMode === 'edit' && aicForm.referenced" filterable clearable placeholder="请选择" style="width:100%">
+          <el-option v-for="n in AIC_FORM_OPTIONS" :key="n" :label="n" :value="n"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="适用档案类型" prop="archiveTypes">
+        <el-select v-model="aicForm.archiveTypes" :disabled="aicFormMode === 'edit' && aicForm.referenced" multiple filterable collapse-tags collapse-tags-tooltip placeholder="请选择" style="width:100%">
+          <el-option v-for="t in AIC_ARCHIVE_TYPES" :key="t" :label="t" :value="t"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="备注" prop="remark">
+        <el-input v-model="aicForm.remark" type="textarea" :rows="3" maxlength="200" show-word-limit placeholder="请输入"></el-input>
+      </el-form-item>
+      <el-form-item label="启用状态" prop="enableStatus">
+        <el-switch v-model="aicForm.enableStatus" active-text="启用" inactive-text="禁用" active-value="启用" inactive-value="禁用"></el-switch>
+      </el-form-item>
+    </el-form>
+    <demo-field-remarks :items="AIC_FIELD_REMARKS"></demo-field-remarks>
+    <template #footer>
+      <el-button @click="aicFormVisible = false">取消</el-button>
+      <el-button type="primary" :loading="aicSubmitting" @click="onAicFormSave">确认</el-button>
+    </template>
+  </el-dialog>
+  <el-dialog v-model="aicImportVisible" class="demo-dialog--biz" title="导入数据" width="560px" align-center append-to-body>
+    <el-alert title="请使用 APP信息查看配置导入模板，上传后将按新增规则校验。" type="info" :closable="false" show-icon style="margin-bottom:16px"></el-alert>
+    <el-upload drag :auto-upload="false" :limit="1" accept=".xlsx,.xls" :on-change="onAicImportFileChange" :on-remove="onAicImportFileRemove"><div style="padding:20px">点击或拖拽 Excel 文件到此处</div></el-upload>
+    <template #footer><el-button @click="aicImportVisible = false">取消</el-button><el-button @click="onAicDownloadTemplate">下载导入模板</el-button><el-button type="primary" :disabled="!aicImportFileName" @click="onAicImportConfirm">导入数据文件</el-button></template>
+  </el-dialog>
+  <el-dialog v-model="aicExportVisible" class="demo-dialog--biz" title="导出数据" width="480px" align-center append-to-body>
+    <el-radio-group v-model="aicExportScope"><el-radio value="selected" :disabled="!aicSelectedIds.length">导出已勾选数据（{{ aicSelectedIds.length }} 条）</el-radio><el-radio value="filtered">导出当前筛选结果（{{ aicFiltered.length }} 条）</el-radio></el-radio-group>
+    <template #footer><el-button @click="aicExportVisible = false">取消</el-button><el-button type="primary" @click="onAicExportConfirm">确定导出数据</el-button></template>
+  </el-dialog>
+
+  <!-- 包材工序 · 新增/编辑 -->
+  <el-dialog v-model="pkpFormVisible" class="demo-dialog--biz" :title="pkpFormTitle" width="640px" top="10vh" align-center destroy-on-close append-to-body @closed="resetPkpForm">
+    <el-form ref="pkpFormRef" :model="pkpForm" :rules="pkpRules" label-width="100px">
+      <h4 class="demo-form-section__title"><span>工序信息</span></h4>
+      <el-form-item label="工序编码" prop="code"><el-input v-model="pkpForm.code" placeholder="请输入"></el-input></el-form-item>
+      <el-form-item label="工序名称" prop="name"><el-input v-model="pkpForm.name" placeholder="请输入"></el-input></el-form-item>
+      <el-form-item label="表单名称" prop="formId">
+        <el-select v-model="pkpForm.formId" filterable placeholder="请选择" style="width:100%" @change="onPkpFormIdChange">
+          <el-option v-for="f in PACK_PROC_FORMS" :key="f.id" :label="f.name" :value="f.id"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="启用状态" prop="enableStatus">
+        <el-switch v-model="pkpForm.enableStatus" active-text="启用" inactive-text="禁用" active-value="启用" inactive-value="禁用"></el-switch>
+      </el-form-item>
+      <el-form-item label="备注"><el-input v-model="pkpForm.remark" type="textarea" :rows="2" placeholder="选填"></el-input></el-form-item>
+      <template v-if="pkpFormMode === 'edit'">
+        <el-form-item label="创建人"><span class="demo-readonly">{{ pkpForm.createdBy }}</span></el-form-item>
+        <el-form-item label="创建时间"><span class="demo-readonly">{{ pkpForm.createdAt }}</span></el-form-item>
+      </template>
+    </el-form>
+    <demo-field-remarks :items="PKP_FIELD_REMARKS"></demo-field-remarks>
+    <template #footer><el-button @click="pkpFormVisible = false">取消</el-button><el-button type="primary" @click="onPkpFormSave">确认</el-button></template>
+  </el-dialog>
+  <el-dialog v-model="pkpImportVisible" class="demo-dialog--biz" title="导入数据" width="560px" align-center append-to-body>
+    <el-alert title="请使用包材工序导入模板，上传后将按新增规则校验；校验不通过将提示错误信息。" type="info" :closable="false" show-icon style="margin-bottom:16px"></el-alert>
+    <el-upload drag :auto-upload="false" :limit="1" accept=".xlsx,.xls" :on-change="onPkpImportFileChange" :on-remove="onPkpImportFileRemove"><div style="padding:20px">点击或拖拽 Excel 文件到此处</div></el-upload>
+    <template #footer><el-button @click="pkpImportVisible = false">取消</el-button><el-button @click="onPkpDownloadTemplate">下载导入模板</el-button><el-button type="primary" :disabled="!pkpImportFileName" @click="onPkpImportConfirm">导入数据文件</el-button></template>
+  </el-dialog>
+
+  <!-- 包材工艺 · 新增/编辑/复制 -->
+  <el-dialog v-model="pkcFormVisible" class="demo-dialog--biz" :title="pkcFormTitle" width="720px" top="8vh" align-center destroy-on-close append-to-body @closed="resetPkcForm">
+    <el-form ref="pkcFormRef" :model="pkcForm" :rules="pkcRules" label-width="120px">
+      <h4 class="demo-form-section__title"><span>工艺主表</span></h4>
+      <el-form-item label="工艺编码" prop="code"><el-input v-model="pkcForm.code" placeholder="请输入"></el-input></el-form-item>
+      <el-form-item label="工艺名称" prop="name"><el-input v-model="pkcForm.name" placeholder="请输入"></el-input></el-form-item>
+      <el-form-item label="适用业务单据" prop="businessDocs">
+        <el-select v-model="pkcForm.businessDocs" multiple filterable collapse-tags collapse-tags-tooltip placeholder="至少选择 1 项" style="width:100%">
+          <el-option v-for="d in CRAFT_BUSINESS_DOCS" :key="d" :label="d" :value="d"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="适用包材类型" prop="packageTypes">
+        <el-select v-model="pkcForm.packageTypes" multiple filterable collapse-tags collapse-tags-tooltip placeholder="至少选择 1 项" style="width:100%" @change="onPkcPackageTypesChange">
+          <el-option v-for="t in CRAFT_PACKAGE_TYPES" :key="t" :label="t" :value="t"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item v-if="pkcForm.packageTypes.includes('流水码')" label="适用包装规格">
+        <el-select v-model="pkcForm.packingSpecs" multiple filterable collapse-tags collapse-tags-tooltip placeholder="选填" style="width:100%">
+          <el-option v-for="s in pkcFormPackingSpecOptions" :key="s.id" :label="s.name" :value="s.name"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="启用状态" prop="enableStatus">
+        <el-switch v-model="pkcForm.enableStatus" active-text="启用" inactive-text="禁用" active-value="启用" inactive-value="禁用"></el-switch>
+      </el-form-item>
+      <el-form-item label="备注"><el-input v-model="pkcForm.remark" type="textarea" :rows="2" placeholder="选填"></el-input></el-form-item>
+      <template v-if="pkcFormMode === 'edit'">
+        <el-form-item label="创建人"><span class="demo-readonly">{{ pkcForm.createdBy }}</span></el-form-item>
+        <el-form-item label="创建时间"><span class="demo-readonly">{{ pkcForm.createdAt }}</span></el-form-item>
+      </template>
+    </el-form>
+    <demo-field-remarks :items="PKC_FIELD_REMARKS"></demo-field-remarks>
+    <template #footer><el-button @click="pkcFormVisible = false">取消</el-button><el-button type="primary" @click="onPkcFormSave">确认</el-button></template>
+  </el-dialog>
+  <el-dialog v-model="pkcCfgVisible" class="demo-dialog--craft-cfg" width="92%" top="4vh" align-center destroy-on-close append-to-body :show-close="true" :before-close="pkcCfgBeforeClose">
+    <template #header>
+      <div class="demo-craft-cfg__header">
+        <span>工艺配置</span>
+        <span class="demo-craft-cfg__subtitle" v-if="pkcCfgCraft">{{ pkcCfgCraft.code }} / {{ pkcCfgCraft.name }}</span>
+      </div>
+    </template>
+    <el-alert v-if="pkcCfgCraft && pkcCfgCraft.enableStatus === '禁用'" title="当前工艺已禁用，流程配置不可编辑" type="warning" :closable="false" show-icon style="margin-bottom:12px"></el-alert>
+    <div class="demo-craft-cfg" :class="{ 'is-readonly': pkcCfgCraft && pkcCfgCraft.enableStatus === '禁用' }">
+      <aside class="demo-craft-cfg__lib">
+        <div class="demo-craft-cfg__lib-title">包材工序</div>
+        <div class="demo-craft-cfg__lib-search">
+          <el-input v-model="pkcLibKeyword" clearable placeholder="包材工序名称" @keyup.enter="onPkcLibQuery"></el-input>
+          <el-button type="primary" @click="onPkcLibQuery">查询</el-button>
+        </div>
+        <div class="demo-craft-cfg__lib-list">
+          <div v-for="p in pkcLibFiltered" :key="p.id" class="demo-craft-lib-item" draggable="true" @dragstart="onPkcLibDragStart($event, p)" @dblclick="onPkcAddNodeFromLib(p)">{{ p.name }}</div>
+          <el-empty v-if="!pkcLibFiltered.length" description="暂无启用工序" :image-size="48"></el-empty>
+        </div>
+      </aside>
+      <div class="demo-craft-cfg__canvas-wrap">
+        <div class="demo-craft-cfg__canvas" ref="pkcCanvasRef" @dragover.prevent @drop="onPkcCanvasDrop" @click="onPkcCanvasBgClick">
+          <svg class="demo-craft-cfg__edges" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="demo-pkcraft-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8C8C8C"></path></marker></defs>
+            <line v-for="edge in pkcCfgDraft.edges" :key="edge.id" :x1="pkcEdgeCoord(edge).x1" :y1="pkcEdgeCoord(edge).y1" :x2="pkcEdgeCoord(edge).x2" :y2="pkcEdgeCoord(edge).y2" marker-end="url(#demo-pkcraft-arrow)" @contextmenu.prevent="onPkcEdgeContextMenu($event, edge)"></line>
+            <line v-if="pkcLinkPreview" class="demo-craft-cfg__preview-line" :x1="pkcLinkPreview.x1" :y1="pkcLinkPreview.y1" :x2="pkcLinkPreview.x2" :y2="pkcLinkPreview.y2"></line>
+          </svg>
+          <div v-if="!pkcCfgDraft.nodes.length" class="demo-craft-cfg__empty">从左侧拖入包材工序</div>
+          <div v-for="node in pkcCfgDraft.nodes" :key="node.id" class="demo-craft-node" :class="{ selected: pkcSelectedNodeId === node.id, unconfigured: !node.configured }" :style="{ left: node.x + 'px', top: node.y + 'px' }">
+            <span class="demo-craft-node__port demo-craft-node__port--in" :class="{ hot: pkcHoverInNodeId === node.id }" data-port-in :data-node-id="node.id"></span>
+            <span class="demo-craft-node__port demo-craft-node__port--out" title="拖拽至目标工序入点连线" @mousedown.stop.prevent="onPkcOutPortMouseDown($event, node)"></span>
+            <div class="demo-craft-node__body" @mousedown.stop="onPkcNodeMouseDown($event, node)" @click.stop="onPkcOpenFlowCtrl(node)">
+              <button type="button" class="demo-craft-node__del" title="删除节点" @click.stop="onPkcRemoveNode(node)">×</button>
+              <div class="demo-craft-node__title">{{ node.processName }}</div>
+              <el-button link type="primary" size="small" @click.stop="onPkcOpenFlowCtrl(node)">配置</el-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <template #footer>
+      <el-button @click="onPkcCfgCancel">取消</el-button>
+      <el-button type="primary" :disabled="pkcCfgCraft && pkcCfgCraft.enableStatus === '禁用'" @click="onPkcCfgSave">确定</el-button>
+    </template>
+  </el-dialog>
+  <el-dialog v-model="pkcFcVisible" class="demo-dialog--biz" title="流程控制" width="720px" top="8vh" align-center destroy-on-close append-to-body :z-index="3000" @closed="onPkcFcClosed">
+    <el-form ref="pkcFcFormRef" :model="pkcFcDraft" label-width="120px">
+      <el-form-item label="包材工序编码"><el-input :model-value="pkcFcDraft.processCode" disabled></el-input></el-form-item>
+      <el-form-item label="包材工序名称"><el-input :model-value="pkcFcDraft.processName" disabled></el-input></el-form-item>
+      <el-form-item label="包材工序类型"><el-input :model-value="pkcFcDraft.processType" disabled></el-input></el-form-item>
+      <div class="demo-form-section__title"><span>作业说明</span></div>
+      <el-form-item label="作业说明"><el-input v-model="pkcFcDraft.flowControl.workDesc" type="textarea" :rows="3" placeholder="输入作业指导说明"></el-input></el-form-item>
+      <el-form-item label="作业说明附件">
+        <el-upload :auto-upload="false" :limit="1" accept=".pdf,image/*" :file-list="pkcFcFileList" :on-change="onPkcFcFileChange" :on-remove="onPkcFcFileRemove">
+          <el-button>+ 上传附件</el-button>
+          <template #tip><div class="el-upload__tip">支持 pdf、图片，限 1 份</div></template>
+        </el-upload>
+      </el-form-item>
+      <div class="demo-form-section__title"><span>本工序持续时长</span></div>
+      <div class="demo-form-grid">
+        <el-form-item label="最短持续时长"><div class="demo-valid-period"><el-input-number v-model="pkcFcDraft.flowControl.minDuration" :min="1" :precision="0" controls-position="right" class="demo-valid-period__value"></el-input-number><span class="demo-valid-period__suffix">min</span></div></el-form-item>
+        <el-form-item label="最长持续时长"><div class="demo-valid-period"><el-input-number v-model="pkcFcDraft.flowControl.maxDuration" :min="1" :precision="0" controls-position="right" class="demo-valid-period__value"></el-input-number><span class="demo-valid-period__suffix">min</span></div></el-form-item>
+      </div>
+      <div class="demo-form-section__title"><span>工序间时长间隔</span></div>
+      <div class="demo-flow-interval-toolbar">
+        <el-button size="small" type="primary" @click="onPkcFcAddInterval">添加工序</el-button>
+        <el-button size="small" type="danger" @click="onPkcFcBatchDelInterval">批量删除</el-button>
+      </div>
+      <demo-vxe-grid :data="pkcFcDraft.flowControl.intervals" :columns="pkcFcIntervalColumns" :fixed-height="220" :selected-ids="pkcFcIntervalSelectedIds" @update:selected-ids="pkcFcIntervalSelectedIds = $event" row-key-field="id">
+        <template #pkc_fc_ref="{ row }">
+          <el-select v-model="row.refNodeId" filterable placeholder="选择前序工序" style="width:100%">
+            <el-option v-for="opt in pkcFcUpstreamOptions" :key="opt.id" :label="opt.processName" :value="opt.id"></el-option>
+          </el-select>
+        </template>
+        <template #pkc_fc_gap="{ row, column }">
+          <div class="demo-valid-period"><el-input-number v-model="row[column.field]" :min="1" :precision="0" controls-position="right" size="small" class="demo-valid-period__value"></el-input-number><span class="demo-valid-period__suffix">min</span></div>
+        </template>
+      </demo-vxe-grid>
+    </el-form>
+    <template #footer><el-button @click="pkcFcVisible = false">取消</el-button><el-button type="primary" @click="onPkcFcSave">确定</el-button></template>
+  </el-dialog>
 
   <el-dialog v-model="poFormVisible" class="demo-dialog--biz demo-dialog--po-form" :title="poFormMode === 'add' ? '新增采购订单' : '编辑采购订单'" width="min(96vw,1280px)" top="4vh" align-center destroy-on-close append-to-body @closed="resetPoForm">
     <el-form ref="poFormRef" :model="poForm" :rules="poFormRules" label-width="110px">
@@ -10046,6 +10644,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </template>
       </demo-vxe-grid>
     </div>
+    <demo-field-remarks :items="PO_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button @click="poFormVisible = false">取消</el-button>
       <el-button type="primary" @click="onPoFormSave">确定</el-button>
@@ -10090,6 +10689,7 @@ body.demo-remarks-hidden .demo-fd-aside-notes{display:none}
         </template>
       </demo-vxe-grid>
     </div>
+    <demo-field-remarks :items="SO_FIELD_REMARKS"></demo-field-remarks>
     <template #footer>
       <el-button v-if="poDetailOrder && poCanEdit(poDetailOrder)" type="primary" @click="onPoEdit(poDetailOrder)">编辑</el-button>
       <el-button @click="poDetailVisible = false">返回</el-button>
@@ -12258,16 +12858,268 @@ const CATEGORIES = [
   { id: 'AUX', name: '辅料' },
 ];
 
-const DEV_NOTES_MAT = [
-  '物料编码列表纯文本不可点击；行操作仅「复制」「编辑」，无详情页。',
-  '是否启用助计码=「是」时 ERP 助计码必填且唯一；=「否」时物料编码对应 ERP 物料编码分支（Demo 简化校验）。',
-  '五项计量单位（基本/库存/生产/采购/销售）均必填；后四项默认=基本单位，变更基本单位时联动仍等于旧基本单位的字段。',
-  '编辑态：物料编码只读；referenced=true 时管理方式只读且不可批量删除。',
-  '复制：物料编码、ERP 助计码置空，其余带入，视同新增保存。',
-  '基础数据类 Tab 不展示数量；任务单据类 Tab 仅统计未完成单据数（本页为物料列表，Tab 无角标）。',
-  '分页 layout：prev, pager, next, sizes, jumper, ->, total；可选 20/50/100 条/页；默认每页 20 条；总条数文案「共 N 条记录」。',
-  '查询区默认一行，点击「更多」展开其余 9 项筛选；创建时间为闭区间。',
+const MAT_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: '手动新增维护；首次对接 ERP 时由接口写入初始物料数据。' },
+  { no: 2, name: '主键与唯一性', desc: '物料编码为本表主键，全局唯一不可重复。' },
+  { no: 3, name: '上下游关系', desc: '上游：ERP 物料/助计码对接、数据字典（物料种类）、单位列表。下游：采购/销售/库存/生产及包材档案等业务引用启用物料。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列。' },
 ];
+const MAT_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑', desc: '保存时校验物料编码唯一；启用助计码为是时 ERP 助计码必填且唯一；五项计量单位均必填。' },
+  { no: 2, name: '复制', desc: '复制后物料编码、ERP 助计码置空，其余字段带入，按新增保存。' },
+  { no: 3, name: '批量删除', desc: '若物料已被其他业务引用则不可删除，提示此数据正在使用，不可删除。' },
+  { no: 4, name: '导入/导出', desc: '按模板导入校验唯一性与必填项；导出支持按勾选或当前筛选范围。' },
+];
+const MAT_FIELD_REMARKS = [
+  { no: 1, name: '物料编码', desc: '1. 类型：文本，手工录入。 2. 唯一，不可重复。 3. 编辑时只读。' },
+  { no: 2, name: '是否启用助计码', desc: '1. 枚举：是/否，默认否。 2. 为是时物料编码取 ERP 助计码；为否时取 ERP 物料编码。 3. 对接助计码对照时，原否行禁用并新增对应助计码物料行。' },
+  { no: 3, name: 'ERP助计码', desc: '1. 类型：文本。 2. 启用助计码为是时必填且唯一。' },
+  { no: 4, name: '计量单位', desc: '1. 基本单位必填，来源单位列表。 2. 库存/生产/采购/销售单位默认与基本单位一致，可单独修改。' },
+  { no: 5, name: '管理方式', desc: '1. 枚举：条码管理/计数管理，默认条码管理。 2. 条码管理走扫码页面；计数管理走计数出入库页面。' },
+  { no: 6, name: '有效期', desc: '1. 正整数+单位（天/月/年），默认天。 2. 数字未输入时列表不展示有效期。' },
+  { no: 7, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后不可被新业务引用，选择类控件过滤禁用数据。' },
+];
+const MAT_FLOW_REMARKS = [
+  { no: 1, name: '物料生命周期', desc: '1. 新增保存后状态为启用。 2. 被业务引用后限制删除及部分字段修改。 3. 禁用后停止被新业务选用，历史单据保留引用。' },
+];
+
+const MUC_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: '在物料单位换算页面手工维护；一个物料可维护多条换算关系。' },
+  { no: 2, name: '主键与唯一性', desc: '同一物料下源单位+目标单位联合唯一；每个源单位仅允许一条默认换算。' },
+  { no: 3, name: '上下游关系', desc: '上游：物料列表、单位列表。下游：库存/生产等业务按换算率计量转换。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列。' },
+];
+const MUC_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑', desc: '弹窗选择启用物料后带入物料名称；保存校验换算率为正数、源/目标单位不可相同。' },
+  { no: 2, name: '批量删除', desc: '若换算关系被引用则不可删除。' },
+  { no: 3, name: '导入/导出', desc: '按模板导入；导出支持勾选或筛选范围。' },
+];
+const MUC_FIELD_REMARKS = [
+  { no: 1, name: '物料编码/名称', desc: '1. 物料编码弹窗选择启用物料，名称自动带入只读。' },
+  { no: 2, name: '源单位/目标单位', desc: '1. 来源单位列表单选，均必填。 2. 源单位可与物料基本单位或已有单位关联。' },
+  { no: 3, name: '换算率', desc: '1. 类型：正整数或小数，必填。 2. 表示源单位到目标单位的换算比率。' },
+  { no: 4, name: '是否默认', desc: '1. 枚举：是/否。 2. 每个源单位只能有一个默认换算。' },
+  { no: 5, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后不可被新业务引用。' },
+];
+const MUC_FLOW_REMARKS = [
+  { no: 1, name: '换算关系维护', desc: '1. 选定物料后维护源→目标换算。 2. 设置默认换算后同源单位其他默认自动取消。 3. 禁用后历史业务仍保留已用换算记录。' },
+];
+
+const SUP_FIELD_REMARKS = [
+  { no: 1, name: '供应商编码', desc: '1. 类型：文本，手工录入，必填。 2. 本表唯一，不可重复。' },
+  { no: 2, name: '供应商名称', desc: '1. 类型：文本，手工录入，必填。' },
+  { no: 3, name: '供应商类型/所属采购员', desc: '1. 来源数据字典，模糊下拉单选，非必填。' },
+  { no: 4, name: '联系信息', desc: '1. 地址、邮箱、联系人、电话均为文本，非必填。' },
+  { no: 5, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后不可被采购等业务引用。' },
+];
+const SUP_FLOW_REMARKS = [
+  { no: 1, name: '供应商维护', desc: '1. 新增保存后可供采购订单等模块选用。 2. 被引用后不可删除。 3. 禁用后新业务不可选用。' },
+];
+
+const CUS_FIELD_REMARKS = [
+  { no: 1, name: '客户编码', desc: '1. 类型：文本，手工录入，必填。 2. 本表唯一，不可重复。' },
+  { no: 2, name: '客户名称', desc: '1. 类型：文本，手工录入，必填。' },
+  { no: 3, name: '客户类型/所属销售员', desc: '1. 来源数据字典，模糊下拉单选，非必填。' },
+  { no: 4, name: '联系信息', desc: '1. 地址、邮箱、联系人、电话均为文本，非必填。' },
+  { no: 5, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后不可被销售等业务引用。' },
+];
+const CUS_FLOW_REMARKS = [
+  { no: 1, name: '客户维护', desc: '1. 新增保存后可供销售订单等模块选用。 2. 被引用后不可删除。 3. 禁用后新业务不可选用。' },
+];
+
+const UNT_FIELD_REMARKS = [
+  { no: 1, name: '单位编码', desc: '1. 类型：文本，手工录入，必填。 2. 本表唯一。' },
+  { no: 2, name: '单位名称', desc: '1. 类型：文本，手工录入，必填。 2. 本表唯一。' },
+  { no: 3, name: '单位类型', desc: '1. 来源数据字典，模糊下拉单选，非必填。' },
+  { no: 4, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后物料等单位引用处过滤。' },
+];
+const UNT_FLOW_REMARKS = [
+  { no: 1, name: '单位维护', desc: '1. 维护后供物料、换算及业务单据选用。 2. 被引用后不可删除。' },
+];
+
+const DICT_FIELD_REMARKS = [
+  { no: 1, name: '字典编码', desc: '1. 类型：文本，手工录入，必填。 2. 字典类型内唯一。' },
+  { no: 2, name: '字典名称', desc: '1. 类型：文本，手工录入，必填。' },
+  { no: 3, name: '字典项', desc: '1. 子表维护字典项编码、名称、排序。 2. 字典项编码在字典类型内唯一。' },
+  { no: 4, name: '启用状态', desc: '1. 枚举：启用/禁用。 2. 禁用后下拉选择处不展示该字典及项。' },
+];
+const DICT_FLOW_REMARKS = [
+  { no: 1, name: '字典维护', desc: '1. 维护字典类型及字典项。 2. 被业务表单引用后限制删除。' },
+];
+
+const WH_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: '仓库与库位在同一页面分 Tab 维护；库位数据依赖已启用仓库。' },
+  { no: 2, name: '主键与唯一性', desc: '仓库编码、库位编码各自在本 Tab 内唯一。' },
+  { no: 3, name: '上下游关系', desc: '上游：无。下游：库存预警、出入库、库位库存等业务引用仓库/库位。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列。' },
+];
+const WH_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑', desc: '仓库 Tab 维护仓库主数据；库位 Tab 选择所属仓库后仓库用途自动带出只读。' },
+  { no: 2, name: '批量删除', desc: '若仓库或库位被其他业务引用则不可删除。' },
+  { no: 3, name: '导入/导出', desc: '按模板导入仓库或库位；导出支持勾选或筛选范围。' },
+];
+const WH_FIELD_REMARKS = [
+  { no: 1, name: '仓库编码/名称', desc: '1. 文本手工录入，均必填。 2. 仓库编码唯一。' },
+  { no: 2, name: '库位编码/名称', desc: '1. 文本手工录入，均必填。 2. 库位编码唯一。' },
+  { no: 3, name: '所属仓库', desc: '1. 库位必填，来源启用仓库列表。 2. 选择后仓库用途自动带出只读。' },
+  { no: 4, name: 'ERP库位编码', desc: '1. 文本，非必填，用于 ERP 对接。' },
+  { no: 5, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后不可被新业务引用。' },
+];
+const WH_FLOW_REMARKS = [
+  { no: 1, name: '仓储主数据', desc: '1. 先维护仓库。 2. 再在同一页面库位 Tab 维护库位并关联仓库。 3. 禁用后停止新业务选用。' },
+];
+
+const SW_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: '仓库预警与物料预警分 Tab 维护；分别关联仓库列表与物料列表。' },
+  { no: 2, name: '主键与唯一性', desc: '仓库编码在仓库预警 Tab 内唯一；物料编码在物料预警 Tab 内唯一。' },
+  { no: 3, name: '上下游关系', desc: '上游：仓库列表、物料列表。下游：库存监控与预警提醒业务读取阈值配置。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列；列表仅展示启用状态数据。' },
+];
+const SW_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑', desc: '仓库/物料信息只读带出；维护最大库存、最小库存、有效期及备注。' },
+  { no: 2, name: '批量删除', desc: '删除前校验是否被引用。' },
+  { no: 3, name: '导入/导出', desc: '按模板导入预警配置；导出支持勾选或筛选。' },
+];
+const SW_FIELD_REMARKS = [
+  { no: 1, name: '仓库/物料信息', desc: '1. 编码、名称等自仓库或物料主数据带出，只读。' },
+  { no: 2, name: '最大/最小库存', desc: '1. 正整数，可与单位拼接展示，非必填。 2. 用于上下限预警阈值。' },
+  { no: 3, name: '有效期', desc: '1. 日期或文本，非必填。 2. 预警配置有效期限。' },
+  { no: 4, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后该预警配置不生效。' },
+];
+const SW_FLOW_REMARKS = [
+  { no: 1, name: '预警配置', desc: '1. 选定仓库或物料后配置阈值。 2. 启用后参与库存监控。 3. 禁用或到期后停止预警。' },
+];
+
+const IP_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: '检查工序由本页面手工维护；表单名称取自低代码/表单配置列表。' },
+  { no: 2, name: '主键与唯一性', desc: '工序编码、工序名称均全局唯一。' },
+  { no: 3, name: '上下游关系', desc: '下游：检查工艺配置引用启用工序作为流程节点。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列。' },
+];
+const IP_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑', desc: '保存校验工序编码、工序名称唯一；关联表单必选。' },
+  { no: 2, name: '批量删除', desc: '若工序已被检查工艺引用则不可删除。' },
+  { no: 3, name: '导入/导出', desc: '按模板导入；导出支持勾选或筛选。' },
+];
+const IP_FIELD_REMARKS = [
+  { no: 1, name: '工序编码', desc: '1. 文本手工录入，必填，唯一。' },
+  { no: 2, name: '工序名称', desc: '1. 文本手工录入，必填，唯一。' },
+  { no: 3, name: '表单名称', desc: '1. 来源表单配置列表，模糊下拉单选，必填。' },
+  { no: 4, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后不可被新工艺节点选用。' },
+];
+const IP_FLOW_REMARKS = [
+  { no: 1, name: '工序维护', desc: '1. 维护工序并绑定表单。 2. 被检查工艺引用后限制删除。 3. 禁用后新工艺不可选用。' },
+];
+
+const IC_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: '检查工艺由本页面维护；工序节点取自启用检查工序。' },
+  { no: 2, name: '主键与唯一性', desc: '工艺编码、工艺名称均全局唯一。' },
+  { no: 3, name: '上下游关系', desc: '上游：检查工序。下游：仓储检查/检验执行业务按工艺流转。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列。' },
+];
+const IC_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑/复制', desc: '维护工艺基本信息；复制时工艺编码置空按新增处理。' },
+  { no: 2, name: '工艺配置', desc: '画布拖拽启用工序组成流程；保存流程图节点与连线关系。' },
+  { no: 3, name: '批量删除', desc: '若工艺已被业务引用则不可删除。' },
+];
+const IC_FIELD_REMARKS = [
+  { no: 1, name: '工艺编码/名称', desc: '1. 文本手工录入，均必填且唯一。' },
+  { no: 2, name: '适用包材类型', desc: '1. 枚举多选，定义工艺适用范围。' },
+  { no: 3, name: '流程图', desc: '1. 节点来源启用检查工序。 2. 禁用工艺时流程只读不可编辑。' },
+  { no: 4, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后不可被新业务选用。' },
+];
+const IC_FLOW_REMARKS = [
+  { no: 1, name: '检查工艺流转', desc: '1. 配置工序节点及顺序。 2. 业务执行时按流程图依次完成各工序表单。 3. 禁用后停止新业务挂载。' },
+];
+
+const PO_FIELD_REMARKS = [
+  { no: 1, name: '采购订单号', desc: '1. 文本，必填，本表唯一。 2. 支持手工录入或系统编号。' },
+  { no: 2, name: '供应商', desc: '1. 选择启用供应商后编码、名称自动带入。' },
+  { no: 3, name: '采购部门/采购员', desc: '1. 部门下拉选择；采购员按部门过滤。' },
+  { no: 4, name: '明细行', desc: '1. 选择启用物料后编码、名称、规格、类型、采购单位自动带入。 2. 计划数量为正数必填。' },
+  { no: 5, name: '已入库/未入库数量', desc: '1. 已入库=关联入库通知单已完成数量之和。 2. 未入库=计划数量-已入库，小于0展示0。' },
+  { no: 6, name: '行状态', desc: '1. 待执行/执行中/已完成/已关闭，由收货与入库业务反写。' },
+];
+const PO_FLOW_REMARKS = [
+  { no: 1, name: '采购订单流转', desc: '1. 新增保存后订单待审核、行待执行。 2. 审核通过后生成收货/入库业务。 3. 入库数量回写后行状态变更，可手动关闭未完成行。' },
+];
+
+const SO_FIELD_REMARKS = [
+  { no: 1, name: '销售订单号', desc: '1. 文本，必填，本表唯一。' },
+  { no: 2, name: '客户', desc: '1. 选择启用客户后编码、名称自动带入。' },
+  { no: 3, name: '销售部门/销售员', desc: '1. 部门下拉；销售员按部门过滤。' },
+  { no: 4, name: '明细行', desc: '1. 选择启用物料后相关信息自动带入；计划数量为正数必填。' },
+  { no: 5, name: '是否客户钢瓶/指定瓶号', desc: '1. 是否客户钢瓶为是时，指定瓶号必填。 2. 瓶号来源不锈钢瓶/气瓶档案，使用状态为在用。' },
+  { no: 6, name: '已出库/未出库数量', desc: '1. 已出库=关联出库通知单已完成数量之和。 2. 未出库=计划数量-已出库，小于0展示0。' },
+];
+const SO_FLOW_REMARKS = [
+  { no: 1, name: '销售订单流转', desc: '1. 保存后订单待完善、行待执行。 2. 出库业务执行后回写已出库数量。 3. 行全部完成则订单已完成，可关闭或客户取消剩余。' },
+];
+
+const AIC_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: 'APP 信息查看模板由本页面手工维护。' },
+  { no: 2, name: '主键与唯一性', desc: '模板编码本表唯一。' },
+  { no: 3, name: '上下游关系', desc: '上游：低代码表单设计器（表单名称）、数据字典（适用档案类型）。下游：APP 端按档案类型匹配展示模板。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列。' },
+];
+const AIC_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑', desc: '保存校验模板编码唯一；适用档案类型新增时多选、编辑时按 PRD 展示。' },
+  { no: 2, name: '批量删除', desc: '若模板已被 APP 引用则不可删除。' },
+  { no: 3, name: '导入/导出', desc: '按模板导入；导出支持勾选或筛选。' },
+];
+const AIC_FIELD_REMARKS = [
+  { no: 1, name: '模板编码/名称', desc: '1. 文本手工录入，均必填；模板编码唯一。' },
+  { no: 2, name: '表单名称', desc: '1. 来源低代码表单设计器列表，模糊下拉单选，必填。' },
+  { no: 3, name: '适用档案类型', desc: '1. 字典多选，必填。 2. 选项：流水码、桶装、槽车、储罐、不锈钢瓶、气瓶。' },
+  { no: 4, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。 2. 禁用后 APP 不匹配该模板。' },
+];
+const AIC_FLOW_REMARKS = [
+  { no: 1, name: '模板生效', desc: '1. 配置模板并关联表单与档案类型。 2. APP 扫描/查看档案时按类型匹配启用模板展示字段。' },
+];
+
+const PKP_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: '包材工序由本页面手工维护；表单名称取自包材相关表单配置。' },
+  { no: 2, name: '主键与唯一性', desc: '工序编码、工序名称均全局唯一。' },
+  { no: 3, name: '上下游关系', desc: '下游：包材工艺配置引用启用包材工序作为流程节点。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列。' },
+];
+const PKP_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑', desc: '点击新增或行内编辑打开弹窗；保存校验工序编码、工序名称唯一。' },
+  { no: 2, name: '批量删除', desc: '无勾选时置灰；勾选后删除，若被包材工艺引用则提示「此数据正在使用，不可删除」。' },
+  { no: 3, name: '导入', desc: '下载模板填写后上传 Excel；格式与数据校验不通过时弹窗提示错误信息。' },
+  { no: 4, name: '导出', desc: '将当前筛选条件下的工序列表导出为 Excel 文件。' },
+];
+const PKP_FIELD_REMARKS = [
+  { no: 1, name: '工序编码', desc: '1. 文本手工录入，必填，唯一。' },
+  { no: 2, name: '工序名称', desc: '1. 文本手工录入，必填，唯一。' },
+  { no: 3, name: '表单名称', desc: '1. 来源表单配置，模糊下拉单选，必填。' },
+  { no: 4, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。' },
+];
+const PKP_FLOW_REMARKS = [
+  { no: 1, name: '包材工序', desc: '1. 维护工序并绑定表单。 2. 被包材工艺引用后限制删除。 3. 业务执行时按工艺顺序完成工序。' },
+];
+
+const PKC_DATA_REMARKS = [
+  { no: 1, name: '数据来源', desc: '包材工艺由本页面维护；工序节点取自启用包材工序。' },
+  { no: 2, name: '主键与唯一性', desc: '工艺编码、工艺名称均全局唯一。' },
+  { no: 3, name: '上下游关系', desc: '上游：包材工序。下游：包材生产/流转业务按工艺执行。' },
+  { no: 4, name: '列表排序', desc: '默认按创建时间倒序排列。' },
+];
+const PKC_FUNC_REMARKS = [
+  { no: 1, name: '新增/编辑/复制', desc: '维护工艺基本信息；复制时工艺编码置空。' },
+  { no: 2, name: '工艺配置', desc: '画布配置工序流程与流转控制；禁用工艺时配置只读。' },
+  { no: 3, name: '批量删除', desc: '若工艺已被业务引用则不可删除。' },
+];
+const PKC_FIELD_REMARKS = [
+  { no: 1, name: '工艺编码/名称', desc: '1. 文本手工录入，均必填且唯一。' },
+  { no: 2, name: '适用包材类型', desc: '1. 定义工艺适用的包材档案类型。' },
+  { no: 3, name: '流程图', desc: '1. 节点来源启用包材工序。 2. 支持配置节点间流转条件。' },
+  { no: 4, name: '启用状态', desc: '1. 枚举：启用/禁用，默认启用。' },
+];
+const PKC_FLOW_REMARKS = [
+  { no: 1, name: '包材工艺流转', desc: '1. 配置工序节点及流转规则。 2. 包材业务按工艺依次执行各工序。 3. 禁用后停止新业务挂载。' },
+];
+
 
 const MAT_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
@@ -12343,14 +13195,6 @@ function buildSeedMaterials() {
 const SEED_MATERIALS = buildSeedMaterials();
 
 // ===== 物料单位换算 =====
-const DEV_NOTES_MUC = [
-  '物料从物料列表选择，物料名称自动带入，只读不可编辑。',
-  '源单位与目标单位不能相同；同物料+同源单位+同目标单位不可重复。',
-  '分页 layout：prev, pager, next, sizes, jumper, ->, total；可选 20/50/100 条/页；默认每页 20 条；总条数文案「共 N 条记录」。',
-  '编辑态：物料可变更；源单位/目标单位均可编辑。',
-  '复制：物料编码清空需重新选择，其余字段预填。',
-  '每个源单位只能有一个默认换算关系。',
-];
 
 const MUC_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
@@ -12419,9 +13263,14 @@ const SUP_DATA_REMARKS = [
   { no: 1, name: '唯一性', desc: '供应商编码在本表内唯一。' },
   { no: 2, name: '列表排序', desc: '默认按创建时间倒序。' },
   { no: 3, name: '启用状态', desc: '启用：可正常使用；禁用：不可再被其他业务引用，匹配与选择时过滤禁用数据。' },
+
+  { no: 4, name: '删除保护', desc: '若供应商已被采购订单等业务引用则不可删除。' },
 ];
 const SUP_FUNC_REMARKS = [
   { no: 1, name: '批量删除', desc: '若该数据被其他位置引用，不可删除，提示：此数据正在使用，不可删除。' },
+
+  { no: 2, name: '新增/编辑', desc: '保存校验供应商编码唯一；联系信息与采购员按字段备注选填。' },
+  { no: 3, name: '导入/导出', desc: '按模板导入；导出支持勾选或筛选范围。' },
 ];
 
 const SUP_COLUMNS = [
@@ -12506,9 +13355,14 @@ const CUS_DATA_REMARKS = [
   { no: 1, name: '唯一性', desc: '客户编码在本表内唯一。' },
   { no: 2, name: '列表排序', desc: '默认按创建时间倒序。' },
   { no: 3, name: '启用状态', desc: '启用：可正常使用；禁用：不可再被其他业务引用，匹配与选择时过滤禁用数据。' },
+
+  { no: 4, name: '删除保护', desc: '若客户已被销售订单等业务引用则不可删除。' },
 ];
 const CUS_FUNC_REMARKS = [
   { no: 1, name: '批量删除', desc: '若该数据被其他位置引用，不可删除，提示：此数据正在使用，不可删除。' },
+
+  { no: 2, name: '新增/编辑', desc: '保存校验客户编码唯一。' },
+  { no: 3, name: '导入/导出', desc: '按模板导入；导出支持勾选或筛选范围。' },
 ];
 
 const CUS_COLUMNS = [
@@ -12590,9 +13444,13 @@ const UNT_DATA_REMARKS = [
   { no: 1, name: '唯一性', desc: '单位编码在本表内唯一。' },
   { no: 2, name: '列表排序', desc: '默认按创建时间倒序。' },
   { no: 3, name: '启用状态', desc: '启用：可正常使用；禁用：不可再被其他业务引用，下拉选择时过滤禁用单位。' },
+
+  { no: 4, name: '删除保护', desc: '若单位已被物料等业务引用则不可删除。' },
 ];
 const UNT_FUNC_REMARKS = [
   { no: 1, name: '删除', desc: '若该数据被其他位置引用，不可删除，提示：此数据正在使用，不可删除。（含批量删除、单条删除）' },
+
+  { no: 2, name: '新增/编辑', desc: '保存校验单位编码、单位名称唯一。' },
 ];
 
 const UNT_COLUMNS = [
@@ -13123,6 +13981,12 @@ const IC_FC_INTERVAL_COLUMNS = [
   { field: 'refNodeId', title: '参照工序1', minWidth: 180, slots: { default: 'ic_fc_ref' } },
   { field: 'minGap', title: '最短间隔时长', width: 150, slots: { default: 'ic_fc_gap' } },
   { field: 'maxGap', title: '最长间隔时长', width: 150, slots: { default: 'ic_fc_gap' } },
+];
+const PKC_FC_INTERVAL_COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { field: 'refNodeId', title: '参照工序', minWidth: 180, slots: { default: 'pkc_fc_ref' } },
+  { field: 'minGap', title: '最短间隔时长', width: 150, slots: { default: 'pkc_fc_gap' } },
+  { field: 'maxGap', title: '最长间隔时长', width: 150, slots: { default: 'pkc_fc_gap' } },
 ];
 
 function appendDialogOpColumn(columns, showOp, slotName = 'dialog_row_del', width = 80) {
@@ -14334,9 +15198,13 @@ const DICT_DATA_REMARKS = [
   { no: 1, name: '唯一性', desc: '编码、名称在当前字典类型下均唯一（保存时校验）。' },
   { no: 2, name: '列表排序', desc: '默认按创建时间倒序。' },
   { no: 3, name: '启用状态', desc: '启用：可正常使用；禁用：不可再被其他业务引用，业务下拉过滤禁用项。' },
+
+  { no: 4, name: '删除保护', desc: '若字典已被业务表单引用则不可删除。' },
 ];
 const DICT_FUNC_REMARKS = [
   { no: 1, name: '批量删除', desc: '若字典项被其他位置引用，不可删除，提示：此数据正在使用，不可删除。' },
+
+  { no: 2, name: '字典项维护', desc: '主表保存后维护字典项子表；字典项编码在类型内唯一。' },
 ];
 
 const DICT_COLUMNS = [
@@ -15329,7 +16197,8 @@ const PACK_FIELD_REMARKS = {
   ],
   CY: [
     { no: 1, name: '气瓶基础字段', desc: '1. 钢瓶编号和条码号全局唯一。 2. 充装介质来源为启用物料名称去重。 3. 日期统一按 YYYY-MM-DD 展示。' },
-    { no: 2, name: '检验与阀门字段', desc: '1. 下次年检日期按上次年检日期和年检周期计算。 2. 检验、处理、空满和阀门状态由业务单据反写，只读。' },
+    { no: 2, name: '物料及明细', desc: '1. 物料信息选填；选中后批号、库存单位、建档数量、当前数量、供应商信息、生产厂家和生产日期必填。 2. 有效期选填，失效日期由生产日期+有效期自动计算。' },
+    { no: 3, name: '检验与阀门字段', desc: '1. 下次年检日期按上次年检日期和年检周期计算。 2. 检验、处理、空满和阀门状态由业务单据反写，只读。' },
   ],
 };
 const PACK_FLOW_REMARKS = {
@@ -15364,15 +16233,15 @@ const CY_COLUMNS = [
   { field: 'stockStatus', title: '库存状态', width: 90, slots: { default: 'cy_stock_status' } },
   { field: 'stockLocation', title: '库存位置', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
   { field: 'barcode', title: '条码号', width: 150, showOverflow: 'tooltip' },
-  { field: 'materialInfo', title: '物料信息', width: 200, showOverflow: 'tooltip' },
-  { field: 'materialBatch', title: '物料批号', width: 110, slots: { default: 'dash' } },
-  { field: 'currentQty', title: '当前数量', width: 100 },
-  { field: 'stockUnit', title: '库存单位', width: 90 },
-  { field: 'supplierInfo', title: '供应商', width: 160, showOverflow: 'tooltip' },
+  { field: 'materialInfo', title: '物料信息', width: 140, showOverflow: 'tooltip' },
+  { field: 'materialBatch', title: '物料批号', width: 120, slots: { default: 'dash' } },
+  { field: 'currentQty', title: '当前数量', width: 110 },
+  { field: 'stockUnit', title: '库存单位', width: 100 },
+  { field: 'supplierInfo', title: '供应商信息', width: 120, showOverflow: 'tooltip' },
   { field: 'manufacturerName', title: '生产厂家', width: 120, slots: { default: 'dash' } },
-  { field: 'prodDate', title: '生产日期', width: 110, slots: { default: 'dash' } },
-  { field: 'validPeriod', title: '有效期', width: 90, slots: { default: 'dash' } },
-  { field: 'expireDate', title: '失效日期', width: 110, slots: { default: 'dash' } },
+  { field: 'prodDate', title: '生产日期', width: 120, slots: { default: 'dash' } },
+  { field: 'validPeriod', title: '有效期', width: 110, slots: { default: 'dash' } },
+  { field: 'expireDate', title: '失效日期', width: 120, slots: { default: 'dash' } },
   { field: 'bindStatus', title: '绑定状态', width: 100, slots: { default: 'cy_bind_status' } },
   { field: 'bindOuterPack', title: '当前绑定外包材', width: 140, slots: { default: 'dash' }, showOverflow: 'tooltip' },
   { field: 'currentStep', title: '当前步骤', width: 100, slots: { default: 'cy_step' } },
@@ -15402,6 +16271,127 @@ const CY_BATCH_COLUMNS = [
   { field: 'expireDate', title: '失效日期', width: 110, slots: { default: 'dash' } },
   { field: 'remark', title: '备注', width: 140, slots: { default: 'cy_batch_remark' } },
 ];
+
+// ===== APP信息查看配置 =====
+const AIC_ARCHIVE_TYPES = ['流水码', '桶装', '槽车', '储罐', '不锈钢瓶', '气瓶'];
+const AIC_FORM_OPTIONS = [
+  '储罐入库明细查看表单',
+  '桶装档案查看表单',
+  '流水码扫码查看表单',
+  '槽车档案查看表单',
+  '不锈钢瓶档案查看表单',
+  '气瓶档案查看表单',
+];
+const AIC_COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { type: 'seq', title: '序号', width: 60 },
+  { field: 'templateCode', title: '模板编码', width: 160, showOverflow: 'tooltip' },
+  { field: 'templateName', title: '模板名称', width: 160, showOverflow: 'tooltip' },
+  { field: 'formName', title: '表单名称', width: 160, showOverflow: 'tooltip' },
+  { field: 'archiveTypesDisplay', title: '适用档案类型', width: 200, showOverflow: 'tooltip' },
+  { field: 'remark', title: '备注', width: 200, slots: { default: 'dash' }, showOverflow: 'tooltip' },
+  { field: 'enableStatus', title: '启用状态', width: 100, slots: { default: 'aic_enable_status' } },
+  { title: '操作', width: 280, fixed: 'right', slots: { default: 'aic_row_actions' } },
+];
+const SEED_AIC = [
+  { id: 'aic1', templateCode: 'AIC_TANK_001', templateName: '储罐查看模板', formName: '储罐入库明细查看表单', archiveTypes: ['储罐'], remark: '储罐扫码默认模板', enableStatus: '启用', referenced: true },
+  { id: 'aic2', templateCode: 'AIC_BARREL_001', templateName: '桶装查看模板', formName: '桶装档案查看表单', archiveTypes: ['桶装'], remark: '', enableStatus: '启用', referenced: false },
+  { id: 'aic3', templateCode: 'AIC_SN_001', templateName: '流水码查看模板', formName: '流水码扫码查看表单', archiveTypes: ['流水码'], remark: '流水码通用展示', enableStatus: '启用', referenced: false },
+  { id: 'aic4', templateCode: 'AIC_TANKER_SS', templateName: '槽车不锈钢瓶通用', formName: '槽车档案查看表单', archiveTypes: ['槽车', '不锈钢瓶'], remark: '多类型共用', enableStatus: '禁用', referenced: false },
+  { id: 'aic5', templateCode: 'AIC_CYL_001', templateName: '气瓶查看模板', formName: '气瓶档案查看表单', archiveTypes: ['气瓶'], remark: '', enableStatus: '启用', referenced: false },
+  { id: 'aic6', templateCode: 'AIC_PACK_MULTI', templateName: '包材综合模板', formName: '桶装档案查看表单', archiveTypes: ['桶装', '槽车', '储罐'], remark: '覆盖多种固定包材', enableStatus: '启用', referenced: false },
+];
+function emptyAicForm() {
+  return { id: '', templateCode: '', templateName: '', formName: '', archiveTypes: [], remark: '', enableStatus: '启用', referenced: false };
+}
+function formatAicArchiveTypes(types) {
+  return (types || []).join('、');
+}
+function mapAicRow(row) {
+  return { ...row, archiveTypesDisplay: formatAicArchiveTypes(row.archiveTypes) };
+}
+
+// ===== 包材工序 =====
+const PACK_PROC_FORMS = [
+  { id: 'pform-1', name: '包材检验表' },
+  { id: 'pform-2', name: '包材入库表' },
+  { id: 'pform-3', name: '包材发料表' },
+  { id: 'pform-4', name: '包材贴标表' },
+  { id: 'pform-5', name: '包材组装表' },
+  { id: 'pform-6', name: '包材质检表' },
+  { id: 'pform-7', name: '包材封箱表' },
+  { id: 'pform-8', name: '包材暂存表' },
+  { id: 'pform-9', name: '包材出库表' },
+  { id: 'pform-10', name: '包材回收表' },
+];
+const PKP_COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { field: 'code', title: '工序编码', width: 140, fixed: 'left', showOverflow: 'tooltip' },
+  { field: 'name', title: '工序名称', width: 160, showOverflow: 'tooltip' },
+  { field: 'formName', title: '表单名称', width: 160, showOverflow: 'tooltip' },
+  { field: 'remark', title: '备注', width: 160, slots: { default: 'dash' }, showOverflow: 'tooltip' },
+  { field: 'enableStatus', title: '启用状态', width: 100, slots: { default: 'enable_status_tag' } },
+  { field: 'createdBy', title: '创建人', width: 100 },
+  { field: 'createdAt', title: '创建时间', width: 160 },
+  { title: '操作', width: 180, fixed: 'right', slots: { default: 'pkp_row_actions' } },
+];
+function buildSeedPackProcesses() {
+  const items = [
+    ['PKP-001', '包材检验', 'pform-1', '启用', '来料检验'],
+    ['PKP-002', '包材入库', 'pform-2', '启用', ''],
+    ['PKP-003', '包材发料', 'pform-3', '启用', ''],
+    ['PKP-004', '包材贴标', 'pform-4', '启用', ''],
+    ['PKP-005', '包材组装', 'pform-5', '启用', ''],
+    ['PKP-006', '包材质检', 'pform-6', '启用', '过程质检'],
+    ['PKP-007', '包材封箱', 'pform-7', '启用', ''],
+    ['PKP-008', '包材暂存', 'pform-8', '禁用', ''],
+    ['PKP-009', '包材出库', 'pform-9', '启用', ''],
+    ['PKP-010', '包材回收', 'pform-10', '启用', ''],
+  ];
+  return items.map(([code, name, formId, enableStatus, remark], i) => {
+    const form = PACK_PROC_FORMS.find((f) => f.id === formId);
+    return {
+      id: `pkp-${i + 1}`,
+      code, name, formId, formName: form?.name || '',
+      processType: '通用', enableStatus, remark,
+      createdBy: ['张三', '李四', '王五'][i % 3],
+      createdAt: `2024-09-${String((i % 28) + 1).padStart(2, '0')} ${9 + (i % 8)}:${String((i * 7) % 60).padStart(2, '0')}:00`,
+      inUse: i === 1,
+    };
+  }).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+}
+const SEED_PACK_PROCESSES = buildSeedPackProcesses();
+function emptyPkpForm() {
+  return {
+    id: '', code: '', name: '', formId: '', formName: '', processType: '通用',
+    enableStatus: '启用', remark: '', createdBy: '当前用户', createdAt: '', inUse: false,
+  };
+}
+
+// ===== 包材工艺（列定义；种子数据见 SEED_PACK_CRAFTS） =====
+const PKC_COLUMNS = [
+  { type: 'checkbox', width: 48, fixed: 'left' },
+  { field: 'code', title: '工艺编码', width: 140, fixed: 'left', showOverflow: 'tooltip' },
+  { field: 'name', title: '工艺名称', width: 160, showOverflow: 'tooltip' },
+  { field: 'businessDocs', title: '适用业务单据', width: 180, slots: { default: 'pkc_multi' }, showOverflow: 'tooltip' },
+  { field: 'packageTypes', title: '适用包材类型', width: 180, slots: { default: 'pkc_multi' }, showOverflow: 'tooltip' },
+  { field: 'packingSpecs', title: '适用包装规格', width: 180, slots: { default: 'pkc_specs' }, showOverflow: 'tooltip' },
+  { field: 'enableStatus', title: '启用状态', width: 100, slots: { default: 'enable_status_tag' } },
+  { field: 'remark', title: '备注', width: 160, slots: { default: 'dash' }, showOverflow: 'tooltip' },
+  { field: 'createdBy', title: '创建人', width: 120 },
+  { field: 'createdAt', title: '创建时间', width: 160 },
+  { title: '操作', width: 200, fixed: 'right', slots: { default: 'pkc_row_actions' } },
+];
+function emptyPkcForm() {
+  return {
+    id: '', code: '', name: '',
+    packageTypes: [], packingSpecs: [], businessDocs: [],
+    enableStatus: '启用', remark: '',
+    createdBy: '当前用户', createdAt: '', inUse: false,
+    flowGraph: { nodes: [], edges: [] },
+  };
+}
+
 function buildSeedCylinderArchives() {
   const items = [
     ['CY-001', '待处理', '待检验', '满瓶', '氢气', '无缝气瓶', '40L', '34CrMo4', 'GB/T 5099', 'TSG R0006', '2024-01-15', 3, '年', 'TM20240109001', 'MAT-2024-004', 'B240109', 1, 1, 'SUP-001', '在用', '厂外', '', '未绑定', '待执行', false],
@@ -15429,11 +16419,15 @@ const PO_DATA_REMARKS = [
   { no: 2, name: '列表排序', desc: '默认按创建时间倒序。' },
   { no: 3, name: '订单状态', desc: '由明细行状态汇总；用户不可直接修改表头状态。' },
   { no: 4, name: '数据来源', desc: '手动新增（页面维护）/ 对接 ERP（接口写入）。' },
+
+  { no: 5, name: '采购员过滤', desc: '采购员下拉根据所选采购部门过滤。' },
 ];
 const PO_FUNC_REMARKS = [
   { no: 1, name: '编辑/删除', desc: '仅待执行状态的订单可编辑、删除。' },
   { no: 2, name: '选择物料', desc: '弹窗展示启用物料；多选确认后追加至明细表。' },
   { no: 3, name: '行关闭', desc: '详情页行状态为待执行、执行中时可关闭明细行。' },
+
+  { no: 4, name: '审核/关闭', desc: '审核通过后进入执行；表头/行状态由业务反写，用户不可直接改表头状态。' },
 ];
 const PO_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
@@ -15814,6 +16808,9 @@ const SO_FUNC_REMARKS = [
   { no: 1, name: '编辑/删除', desc: '仅待执行状态可编辑、批量删除；待完善可点「完善」继续维护。' },
   { no: 2, name: '保存/确认', desc: '保存→待完善；确认→校验全部必填及明细后进入待执行。' },
   { no: 3, name: '客户钢瓶', desc: '明细「是否客户钢瓶」=是时，指定瓶号必填。' },
+
+  { no: 3, name: '选择物料/瓶号', desc: '明细选择启用物料；客户钢瓶为是时弹窗选择在用瓶号。' },
+  { no: 4, name: '行关闭', desc: '待执行、执行中状态明细行可手动关闭。' },
 ];
 const SO_COLUMNS = [
   { type: 'checkbox', width: 48, fixed: 'left' },
@@ -16998,6 +17995,67 @@ function buildSeedInspectCrafts() {
 
 const SEED_INSPECT_CRAFTS = buildSeedInspectCrafts();
 
+function buildSeedPackCrafts() {
+  const makeFc = (workDesc, minD, maxD, intervals = []) => ({
+    workDesc, attachmentName: '', minDuration: minD, maxDuration: maxD,
+    intervals: intervals.map((iv, i) => ({ id: `iv-pkc-${i}`, ...iv })),
+  });
+  const crafts = [
+    {
+      id: 'pkc-1', code: 'PKC-001', name: '桶装入厂包材工艺',
+      packageTypes: ['桶装类型', '流水码'], packingSpecs: ['200L标准桶'],
+      businessDocs: ['采购入库', '其他入库'],
+      enableStatus: '启用', remark: '桶装物料入厂默认工艺',
+      createdBy: '张三', createdAt: '2024-09-10 10:30:00', inUse: true,
+      flowGraph: {
+        nodes: [
+          { id: 'pn1', processId: 'pkp-1', processCode: 'PKP-001', processName: '包材检验', processType: '通用', formName: '包材检验表', x: 60, y: 80, configured: true,
+            flowControl: makeFc('检查桶体外观', 5, 15) },
+          { id: 'pn2', processId: 'pkp-2', processCode: 'PKP-002', processName: '包材入库', processType: '通用', formName: '包材入库表', x: 280, y: 80, configured: true,
+            flowControl: makeFc('办理入库登记', 10, 30, [{ refNodeId: 'pn1', minGap: 1, maxGap: 5 }]) },
+          { id: 'pn3', processId: 'pkp-4', processCode: 'PKP-004', processName: '包材贴标', processType: '通用', formName: '包材贴标表', x: 500, y: 80, configured: true,
+            flowControl: makeFc('贴附标签', 5, 10, [{ refNodeId: 'pn2', minGap: 1, maxGap: 10 }]) },
+        ],
+        edges: [{ id: 'pe1', source: 'pn1', target: 'pn2' }, { id: 'pe2', source: 'pn2', target: 'pn3' }],
+      },
+    },
+    {
+      id: 'pkc-2', code: 'PKC-002', name: '气瓶出库包材工艺',
+      packageTypes: ['气瓶类型'], packingSpecs: [],
+      businessDocs: ['销售出库', '其他出库'],
+      enableStatus: '启用', remark: '',
+      createdBy: '李四', createdAt: '2024-09-08 14:20:00', inUse: false,
+      flowGraph: emptyFlowGraph(),
+    },
+    {
+      id: 'pkc-3', code: 'PKC-003', name: '储罐巡检包材工艺',
+      packageTypes: ['储罐类型', '槽车类型'], packingSpecs: ['30m³储罐'],
+      businessDocs: ['生产入库', '生产领料'],
+      enableStatus: '禁用', remark: '暂停使用',
+      createdBy: '王五', createdAt: '2024-09-05 09:15:00', inUse: false,
+      flowGraph: emptyFlowGraph(),
+    },
+    {
+      id: 'pkc-4', code: 'PKC-004', name: '流水码包装工艺',
+      packageTypes: ['流水码'], packingSpecs: ['500ml流水码', '1L流水码'],
+      businessDocs: ['生产入库', '销售出库'],
+      enableStatus: '启用', remark: '',
+      createdBy: '赵六', createdAt: '2024-09-03 16:00:00', inUse: false,
+      flowGraph: emptyFlowGraph(),
+    },
+    {
+      id: 'pkc-5', code: 'PKC-005', name: '不锈钢瓶维护工艺',
+      packageTypes: ['不锈钢类型'], packingSpecs: ['100L不锈钢桶'],
+      businessDocs: ['其他入库', '其他出库'],
+      enableStatus: '启用', remark: '综合维护',
+      createdBy: '孙七', createdAt: '2024-09-01 08:30:00', inUse: false,
+      flowGraph: emptyFlowGraph(),
+    },
+  ];
+  return crafts.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+}
+const SEED_PACK_CRAFTS = buildSeedPackCrafts();
+
 function emptyIcForm() {
   return {
     id: '', code: '', name: '',
@@ -17010,24 +18068,24 @@ function emptyIcForm() {
 
 const WAREHOUSE_MENU_KEYS = ['warehouse', 'stockwarning', 'inspectprocess', 'inspectcraft'];
 const WMS_EMPTY_PACK_MENU_KEYS = ['emptypackout'];
-const FIXED_PACK_MENU_KEYS = [];
-const PACK_ARCHIVE_MENU_KEYS = ['barrelarchive', 'tankerarchive', 'tankarchive', 'ssbottlearchive', 'cylinderarchive'];
+const FIXED_PACK_MENU_KEYS = ['barrelarchive', 'tankerarchive', 'tankarchive', 'ssbottlearchive', 'cylinderarchive'];
+const PACK_ARCHIVE_MENU_KEYS = ['serialarchive', ...FIXED_PACK_MENU_KEYS];
 /* ── CYLINDER-MENU CONSTANTS ── */
 const QUALITY_MENU_KEYS = ['inspectautoinspect', 'spectrumfile', 'inspectledger', 'dataentry', 'inspectapply', 'pendingreview', 'pendingsampletask', 'extrasampleadd', 'inspectdoc', 'extrasample', 'pendingsample', 'sampleledger', 'dataentrybysample'];
 const OUTER_PACK_MENU_KEYS = ['flowouterpack', 'fixedouterpack'];
-const PACK_OTHER_MENU_KEYS = ['appinfoconfig', 'reactorsystemarchive'];
+const PACK_OTHER_MENU_KEYS = ['appinfoconfig', 'packprocess', 'packcraft'];
 const CYLINDER_DATA_MENU_KEYS = ['valvess', 'valvecylinder', 'annualwarning', 'bottleframe', 'cylinderprocess', 'cylindercraft'];
 const PROD_DATA_MENU_KEYS = ['prodteam', 'prodperson', 'workshop', 'productionline', 'linewarehouse', 'prodstockwarning', 'bom', 'prodprocess', 'prodcraft'];
 const LAB_DATA_MENU_KEYS = ['labsample'];
 const PACK_MENU_KEYS = [...PACK_ARCHIVE_MENU_KEYS, ...PACK_OTHER_MENU_KEYS];
-const CONTAINER_MENU_KEYS = [...PACK_MENU_KEYS];
+const CONTAINER_MENU_KEYS = [...PACK_MENU_KEYS, ...CYLINDER_DATA_MENU_KEYS, ...OUTER_PACK_MENU_KEYS, ...PROD_DATA_MENU_KEYS, ...QUALITY_MENU_KEYS, ...LAB_DATA_MENU_KEYS];
 const ORDER_MENU_KEYS = ['purchaseorder', 'salesorder'];
 const DEMO_MENU_ALIASES = { blibraryinspect: 'inspectdoc', blibraryledger: 'sampleledger' };
 const LOWCODE_MENU_KEYS = ['formdatasource', 'formdesigner'];
 const CAPTURE_DATA_MENU_KEYS = ['capturepoint', 'captureitem', 'captureplan'];
 const LABEL_CONFIG_MENU_KEYS = ['labeldatasource', 'labelconfig', 'printtask'];
 const BASIC_DATA_MENU_KEYS = ['material', 'matunitconv', 'customer', 'supplier', 'unit', 'dict'];
-const DEMO_STUB_MENU_KEYS = ['formdatasource', 'appinfoconfig', 'reactorsystemarchive', 'packprocess', 'packcraft',
+const DEMO_STUB_MENU_KEYS = ['formdatasource',
   /* ── 条码管理 ── */
   'barcodefixedflow', 'barcodesplit', 'barcodemerge', 'barcodeoutersplit', 'barcodescrap', 'barcodefrozen', 'barcodeabnormalfreeze', 'barcodeunfreeze',
   /* ── 批次追溯 ── */
@@ -17640,6 +18698,19 @@ const SpciaPlanPanel = {
   `,
 };
 
+const DemoFieldRemarks = {
+  props: { items: { type: Array, default: () => [] }, title: { type: String, default: '字段备注' } },
+  template: `
+    <section v-if="items.length" class="demo-field-remarks">
+      <h4>{{ title }}</h4>
+      <table class="demo-remarks-table demo-remarks-table--data">
+        <thead><tr><th style="width:48px">序号</th><th style="width:140px">字段/场景</th><th>规格说明</th></tr></thead>
+        <tbody><tr v-for="r in items" :key="r.no"><td>{{ r.no }}</td><td><strong>{{ r.name }}</strong></td><td>{{ r.desc }}</td></tr></tbody>
+      </table>
+    </section>
+  `,
+};
+
 function emptyMatForm() {
   return {
     id: '',
@@ -17667,7 +18738,7 @@ function emptyMatForm() {
 }
 
 const app = createApp({
-  components: { DemoVxeGrid, MenuIcon, SpciaPlanPanel },
+  components: { DemoVxeGrid, MenuIcon, SpciaPlanPanel, DemoFieldRemarks },
   setup() {
     const activeTab = ref('all');
     const queryExpanded = ref(false);
@@ -17687,7 +18758,7 @@ const app = createApp({
       if (demoUiMode.value === 'app') currentMenu.value = 'emptypackout';
     });
 
-    const VALID_MENUS = ['material', 'matunitconv', 'customer', 'supplier', 'unit', 'dict', 'capturepoint', 'captureitem', 'captureplan', 'labeldatasource', 'labelconfig', 'printtask', 'formdatasource', 'warehouse', 'stockwarning', 'inspectprocess', 'inspectcraft', 'serialarchive', 'barrelarchive', 'tankerarchive', 'tankarchive', 'ssbottlearchive', 'cylinderarchive', 'appinfoconfig', 'reactorsystemarchive', 'packprocess', 'packcraft', 'valvess', 'valvecylinder', 'annualwarning', 'flowouterpack', 'fixedouterpack', 'purchaseorder', 'salesorder', 'emptypackout', 'formdesigner', 'inspectteam', 'inspectperson', 'inspectsamplepoint', 'inspectmethod', 'inspectitem', 'inspectplan', 'inspectsampleplan', 'inspectunitconv', 'inspectautoinspect', 'spcrule', 'spcinspectauth', 'spcctrlauth', 'spcinspectquery', 'spcctrlquery', 'spcsigma', 'inspectdoc', 'extrasample', 'pendingsample', 'sampleledger', 'dataentrybysample', 'bottleframe', 'cylinderprocess', 'cylindercraft', 'prodteam', 'prodperson', 'workshop', 'productionline', 'linewarehouse', 'prodstockwarning', 'bom', 'prodprocess', 'prodcraft', 'spectrumfile', 'inspectledger', 'dataentry', 'inspectapply', 'pendingreview', 'pendingsampletask', 'extrasampleadd', 'labsample', 'spcrulelist', 'cylflow', 'cylorder', 'cylframeassembly', 'cylvalveassembly', 'cylfill', 'cylpack', 'cylannualinspect', 'cylannualdo'];
+    const VALID_MENUS = ['material', 'matunitconv', 'customer', 'supplier', 'unit', 'dict', 'capturepoint', 'captureitem', 'captureplan', 'labeldatasource', 'labelconfig', 'printtask', 'formdatasource', 'warehouse', 'stockwarning', 'inspectprocess', 'inspectcraft', 'serialarchive', 'barrelarchive', 'tankerarchive', 'tankarchive', 'ssbottlearchive', 'cylinderarchive', 'appinfoconfig', 'packprocess', 'packcraft', 'valvess', 'valvecylinder', 'annualwarning', 'flowouterpack', 'fixedouterpack', 'purchaseorder', 'salesorder', 'emptypackout', 'formdesigner', 'inspectteam', 'inspectperson', 'inspectsamplepoint', 'inspectmethod', 'inspectitem', 'inspectplan', 'inspectsampleplan', 'inspectunitconv', 'inspectautoinspect', 'spcrule', 'spcinspectauth', 'spcctrlauth', 'spcinspectquery', 'spcctrlquery', 'spcsigma', 'inspectdoc', 'extrasample', 'pendingsample', 'sampleledger', 'dataentrybysample', 'bottleframe', 'cylinderprocess', 'cylindercraft', 'prodteam', 'prodperson', 'workshop', 'productionline', 'linewarehouse', 'prodstockwarning', 'bom', 'prodprocess', 'prodcraft', 'spectrumfile', 'inspectledger', 'dataentry', 'inspectapply', 'pendingreview', 'pendingsampletask', 'extrasampleadd', 'labsample', 'spcrulelist', 'cylflow', 'cylorder', 'cylframeassembly', 'cylvalveassembly', 'cylfill', 'cylpack', 'cylannualinspect', 'cylannualdo'];
     const currentMenu = ref((() => {
       const raw = new URLSearchParams(location.search).get('menu');
       const m = DEMO_MENU_ALIASES[raw] || raw;
@@ -17718,7 +18789,6 @@ const app = createApp({
       ssbottlearchive: 'ss-bottle-archive-list',
       cylinderarchive: 'cylinder-archive-list',
       appinfoconfig: 'app-info-config-list',
-      reactorsystemarchive: 'reactor-system-archive-list',
       packprocess: 'pack-process-list',
       packcraft: 'pack-craft-list',
       valvess: 'valve-ss-list',
@@ -17858,7 +18928,10 @@ const app = createApp({
       if (CAPTURE_DATA_MENU_KEYS.includes(currentMenu.value)) open.push('basic-capture-data');
       if (LABEL_CONFIG_MENU_KEYS.includes(currentMenu.value)) open.push('basic-label-config');
       if (LOWCODE_MENU_KEYS.includes(currentMenu.value)) open.push('basic-form-config');
-      if (PACK_MENU_KEYS.includes(currentMenu.value)) open.push('basic-pack');
+      if (PACK_MENU_KEYS.includes(currentMenu.value)) {
+        open.push('basic-pack');
+        if (FIXED_PACK_MENU_KEYS.includes(currentMenu.value)) open.push('basic-fixed-pack');
+      }
       if (INSPECT_DATA_MENU_KEYS.includes(currentMenu.value)) open.push('basic-insp-data');
       if (SPC_DATA_MENU_KEYS.includes(currentMenu.value)) open.push('basic-spc-data');
       if (WAREHOUSE_MENU_KEYS.includes(currentMenu.value)) open.push('basic-warehouse');
@@ -17916,6 +18989,7 @@ const app = createApp({
       return '';
     });
     const breadcrumbGroup = computed(() => {
+      if (FIXED_PACK_MENU_KEYS.includes(currentMenu.value)) return '固定包材档案';
       return '';
     });
     const breadcrumbTitle = computed(() => {
@@ -17949,7 +19023,6 @@ const app = createApp({
       ssbottlearchive: '不锈钢瓶档案',
       cylinderarchive: '气瓶档案',
       appinfoconfig: 'APP信息查看配置',
-      reactorsystemarchive: '反应系统档案',
       packprocess: '包材工序',
       packcraft: '包材工艺',
       valvess: '阀门档案-不锈钢',
@@ -20354,7 +21427,6 @@ const app = createApp({
       else if (index === 'ss-bottle-archive-list') currentMenu.value = 'ssbottlearchive';
       else if (index === 'cylinder-archive-list') currentMenu.value = 'cylinderarchive';
       else if (index === 'app-info-config-list') currentMenu.value = 'appinfoconfig';
-      else if (index === 'reactor-system-archive-list') currentMenu.value = 'reactorsystemarchive';
       else if (index === 'pack-process-list') currentMenu.value = 'packprocess';
       else if (index === 'pack-craft-list') currentMenu.value = 'packcraft';
       else if (index === 'valve-ss-list') currentMenu.value = 'valvess';
@@ -23882,15 +24954,34 @@ const app = createApp({
     function onBrExport() { if (!brFiltered.value.length) { ElMessage.warning('无数据可导出'); return; } brExportScope.value = brSelectedIds.value.length ? 'selected' : 'filtered'; brExportVisible.value = true; }
     function onBrExportConfirm() { const count = brExportScope.value === 'selected' ? brSelectedIds.value.length : brFiltered.value.length; if (!count) return; brExportVisible.value = false; ElMessage.success(`已导出 ${count} 条桶装档案`); }
 
+    function whenMatQtyRule(form, which) {
+      return {
+        validator: (rule, value, cb) => {
+          if (!form.materialId) { cb(); return; }
+          if (value != null && value > 0) cb();
+          else cb(new Error(which === 'record' ? '建档数量必须为正数' : '当前数量必须为正数'));
+        },
+        trigger: 'blur',
+      };
+    }
+    function validatePackMaterialFields(form, opts = {}) {
+      const { requireRecordQty = true, requireCurrentQty = true } = opts;
+      if (!form.materialId) return null;
+      if (!String(form.materialBatch || '').trim() || !form.stockUnit) return '请完善物料相关信息';
+      if (requireRecordQty && !(form.recordQty > 0)) return '请完善物料相关信息';
+      if (requireCurrentQty && !(form.currentQty > 0)) return '请完善物料相关信息';
+      if (!form.supplierId || !form.manufacturerId || !form.prodDate) return '请完善物料相关信息';
+      return null;
+    }
+
     const brFormVisible = ref(false);
     const brFormMode = ref('add');
     const brFormRef = ref(null);
     const brForm = reactive(emptyBrForm());
     const brFormRules = {
-      barcode: [{ required: true, message: '请填写条码号', trigger: 'blur' }],
       barrelNo: [{ required: true, message: '请填写桶装编号', trigger: 'blur' }],
-      recordQty: [{ validator: (rule, value, cb) => { if (!brForm.materialId || (value != null && value > 0)) cb(); else cb(new Error('建档数量必须为正数')); }, trigger: 'blur' }],
-      currentQty: [{ validator: (rule, value, cb) => { if (!brForm.materialId || (value != null && value > 0)) cb(); else cb(new Error('当前数量必须为正数')); }, trigger: 'blur' }],
+      recordQty: [whenMatQtyRule(brForm, 'record')],
+      currentQty: [whenMatQtyRule(brForm, 'current')],
     };
 
     const brValidValueInput = computed({
@@ -23982,16 +25073,8 @@ const app = createApp({
     function onBrFormSave() {
       brFormRef.value?.validate?.((ok) => {
         if (!ok) return;
-        if (!brForm.barrelNo?.trim()) { ElMessage.warning('请填写桶装编号'); return; }
-        if (brForm.materialId) {
-          if (!brForm.materialBatch) { ElMessage.warning('请填写物料批号'); return; }
-          if (!brForm.stockUnit) { ElMessage.warning('所选物料缺少库存单位'); return; }
-          if (!brForm.recordQty || brForm.recordQty <= 0) { ElMessage.warning('建档数量必须为正数'); return; }
-          if (!brForm.currentQty || brForm.currentQty <= 0) { ElMessage.warning('当前数量必须为正数'); return; }
-          if (!brForm.supplierId) { ElMessage.warning('请选择供应商信息'); return; }
-          if (!brForm.manufacturerId) { ElMessage.warning('请选择生产厂家'); return; }
-          if (!brForm.prodDate) { ElMessage.warning('请选择生产日期'); return; }
-        }
+        const matErr = validatePackMaterialFields(brForm);
+        if (matErr) { ElMessage.warning(matErr); return; }
         const dup = allBarcodeArchives().find((r) => r.barcode === brForm.barcode.trim() && r.id !== brForm.id);
         if (dup) { ElMessage.warning('条码号已存在，请重新输入'); return; }
         const barrelDup = brTableData.value.find((r) => r.barrelNo === brForm.barrelNo.trim() && r.id !== brForm.id);
@@ -24274,7 +25357,12 @@ const app = createApp({
     function onTkExportConfirm() { const count = tkExportScope.value === 'selected' ? tkSelectedIds.value.length : tkFiltered.value.length; if (!count) return; tkExportVisible.value = false; ElMessage.success(`已导出 ${count} 条槽车档案`); }
     const tkFormVisible = ref(false); const tkFormMode = ref('add'); const tkFormRef = ref(null);
     const tkForm = reactive(emptyTkForm());
-    const tkFormRules = { barcode: [{ required: true, message: '请填写条码号', trigger: 'blur' }], tankerNo: [{ required: true, message: '请填写槽车编号', trigger: 'blur' }], recordQty: [{ validator:(rule,value,cb)=>{ if(!tkForm.materialId || (value != null && value > 0)) cb(); else cb(new Error('建档数量必须为正数')); }, trigger:'blur' }], currentQty: [{ validator:(rule,value,cb)=>{ if(!tkForm.materialId || (value != null && value > 0)) cb(); else cb(new Error('当前数量必须为正数')); }, trigger:'blur' }] };
+    const tkFormRules = {
+      tankerNo: [{ required: true, message: '请填写槽车编号', trigger: 'blur' }],
+      materialId: [{ required: true, message: '请选择物料信息', trigger: 'change' }],
+      recordQty: [whenMatQtyRule(tkForm, 'record')],
+      currentQty: [whenMatQtyRule(tkForm, 'current')],
+    };
     const tkValidValueInput = makeValidInput(tkForm);
     function resetTkForm() { Object.assign(tkForm, emptyTkForm()); tkFormRef.value?.clearValidate?.(); }
     function onTkTankerNoChange() {
@@ -24296,11 +25384,9 @@ const app = createApp({
     function onTkFormSave() {
       tkFormRef.value?.validate?.((ok) => {
         if (!ok) return;
-        if (tkForm.materialId) {
-          if (!tkForm.materialBatch || !tkForm.stockUnit) { ElMessage.warning('请完善物料批号和库存单位'); return; }
-          if (!tkForm.recordQty || tkForm.recordQty <= 0 || !tkForm.currentQty || tkForm.currentQty <= 0) { ElMessage.warning('建档数量、当前数量必须为正数'); return; }
-          if (!tkForm.supplierId || !tkForm.manufacturerId || !tkForm.prodDate) { ElMessage.warning('请完善供应商、生产厂家和生产日期'); return; }
-        }
+        if (!tkForm.materialId) { ElMessage.warning('请选择物料信息'); return; }
+        const matErr = validatePackMaterialFields(tkForm);
+        if (matErr) { ElMessage.warning(matErr); return; }
         const dup = allBarcodeArchives().find((r) => r.barcode === tkForm.barcode.trim() && r.id !== tkForm.id);
         if (dup) { ElMessage.warning('条码号已存在，请重新输入'); return; }
         const tankerDup = tkTableData.value.find((r) => r.tankerNo === tkForm.tankerNo.trim() && r.id !== tkForm.id);
@@ -24451,7 +25537,11 @@ const app = createApp({
     function onSsExport() { onArchiveExport(ssFiltered, ssSelectedIds, '不锈钢瓶档案'); }
     const ssFormVisible = ref(false); const ssFormMode = ref('add'); const ssFormRef = ref(null);
     const ssForm = reactive(emptySsForm());
-    const ssFormRules = { bottleNo: [{ required: true, message: '请填写钢瓶编号', trigger: 'blur' }], barcode: [{ required: true, message: '请填写条码号', trigger: 'blur' }], fillMedium: [{ required: true, message: '请选择充装介质', trigger: 'change' }], materialId: [{ required: true, message: '请选择物料信息', trigger: 'change' }], recordQty: [{ required: true, message: '请填写建档数量', trigger: 'blur' }], currentQty: [{ required: true, message: '请填写当前数量', trigger: 'blur' }] };
+    const ssFormRules = {
+      bottleNo: [{ required: true, message: '请填写钢瓶编号', trigger: 'blur' }],
+      fillMedium: [{ required: true, message: '请选择充装介质', trigger: 'change' }],
+      currentQty: [whenMatQtyRule(ssForm, 'current')],
+    };
     const ssValidValueInput = makeValidInput(ssForm);
     function resetSsForm() { Object.assign(ssForm, emptySsForm()); ssFormRef.value?.clearValidate?.(); }
     function onSsMfgChange() { ssForm.planScrapDate = ssCalcScrapDate(ssForm.mfgDate, ssForm.serviceYears); }
@@ -24510,6 +25600,10 @@ const app = createApp({
     function onSsFormSave() {
       ssFormRef.value?.validate?.((ok) => {
         if (!ok) return;
+        const bottleDup = ssTableData.value.find((r) => r.bottleNo === ssForm.bottleNo.trim() && r.id !== ssForm.id);
+        if (bottleDup) { ElMessage.warning('钢瓶编号已存在，请重新输入'); return; }
+        const matErr = validatePackMaterialFields(ssForm, { requireRecordQty: false });
+        if (matErr) { ElMessage.warning(matErr); return; }
         const dup = allBarcodeArchives().find((r) => r.barcode === ssForm.barcode.trim() && r.id !== ssForm.id);
         if (dup) { ElMessage.warning('条码号已存在'); return; }
         const payload = ssBuildPayloadFromForm();
@@ -24579,7 +25673,12 @@ const app = createApp({
     function onCyExport() { onArchiveExport(cyFiltered, cySelectedIds, '气瓶档案'); }
     const cyFormVisible = ref(false); const cyFormMode = ref('add'); const cyFormRef = ref(null);
     const cyForm = reactive(emptyCyForm());
-    const cyFormRules = { bottleNo: [{ required: true, message: '请填写钢瓶编号', trigger: 'blur' }], barcode: [{ required: true, message: '请填写条码号', trigger: 'blur' }], fillMedium: [{ required: true, message: '请选择充装介质', trigger: 'change' }], materialId: [{ required: true, message: '请选择物料信息', trigger: 'change' }], recordQty: [{ required: true, message: '请填写建档数量', trigger: 'blur' }], currentQty: [{ required: true, message: '请填写当前数量', trigger: 'blur' }] };
+    const cyFormRules = {
+      bottleNo: [{ required: true, message: '请填写钢瓶编号', trigger: 'blur' }],
+      fillMedium: [{ required: true, message: '请选择充装介质', trigger: 'change' }],
+      recordQty: [whenMatQtyRule(cyForm, 'record')],
+      currentQty: [whenMatQtyRule(cyForm, 'current')],
+    };
     const cyValidValueInput = makeValidInput(cyForm);
     function resetCyForm() { Object.assign(cyForm, emptyCyForm()); cyFormRef.value?.clearValidate?.(); }
     function onCyAnnualChange() { cyForm.nextAnnualDate = cyCalcNextInspectDate(cyForm.lastAnnualDate, cyForm.annualCycleValue, cyForm.annualCycleUnit); cyForm.annualCycle = cyForm.annualCycleValue != null && cyForm.annualCycleUnit ? `${cyForm.annualCycleValue}${cyForm.annualCycleUnit}` : ''; }
@@ -24607,7 +25706,7 @@ const app = createApp({
         ['空重', r.tareWeight], ['毛重', r.grossWeight], ['阀门信息', r.valveInfo], ['专供客户', r.customerName],
         ['处理状态', r.processStatus], ['检验状态', r.inspectStatus], ['空满状态', r.emptyFullStatus], ['上次处理时间', r.lastProcessAt],
         ['绑定状态', r.bindStatus], ['当前绑定外包材', r.bindOuterPack], ['物料信息', r.materialInfo], ['物料批号', r.materialBatch],
-        ['库存单位', r.stockUnit], ['数量', r.currentQty], ['供应商', r.supplierInfo], ['生产厂家', r.manufacturerName],
+        ['建档数量', r.recordQty], ['当前数量', r.currentQty], ['库存单位', r.stockUnit], ['供应商信息', r.supplierInfo], ['生产厂家', r.manufacturerName],
         ['生产日期', r.prodDate], ['有效期', r.validPeriod], ['失效日期', r.expireDate],
       ].map(([label, value]) => ({ label, value: value ?? '—' }));
     });
@@ -24621,6 +25720,10 @@ const app = createApp({
     function onCyFormSave() {
       cyFormRef.value?.validate?.((ok) => {
         if (!ok) return;
+        const bottleDup = cyTableData.value.find((r) => r.bottleNo === cyForm.bottleNo.trim() && r.id !== cyForm.id);
+        if (bottleDup) { ElMessage.warning('钢瓶编号已存在，请重新输入'); return; }
+        const matErr = validatePackMaterialFields(cyForm);
+        if (matErr) { ElMessage.warning(matErr); return; }
         const dup = allBarcodeArchives().find((r) => r.barcode === cyForm.barcode.trim() && r.id !== cyForm.id);
         if (dup) { ElMessage.warning('条码号已存在'); return; }
         const payload = cyBuildPayloadFromForm();
@@ -24676,7 +25779,543 @@ const app = createApp({
     function onCyPrintNext() { if (!cyPrintLabelId.value) { ElMessage.warning('请选择标签名称'); return; } cyPrintStep1Visible.value = false; cyPrintStep2Visible.value = true; }
     function onCyPrintSubmit() { cyPrintStep2Visible.value = false; ElMessage.success('已发送打印任务'); }
 
+    // ===== APP信息查看配置 =====
+    const aicTableData = usePersistedRef('appInfoConfigs', SEED_AIC);
+    const aicQueryExpanded = ref(false);
+    const aicQuery = reactive({ templateCode: '', templateName: '', formName: '', archiveType: '', enableStatus: '' });
+    const aicSelectedIds = ref([]);
+    const aicPage = ref(1);
+    const aicPageSize = ref(20);
+    const aicColumns = AIC_COLUMNS;
+    const aicFiltered = computed(() => aicTableData.value.filter((r) => {
+      const q = aicQuery;
+      if (q.templateCode && !(r.templateCode || '').toLowerCase().includes(q.templateCode.trim().toLowerCase())) return false;
+      if (q.templateName && !(r.templateName || '').toLowerCase().includes(q.templateName.trim().toLowerCase())) return false;
+      if (q.formName && r.formName !== q.formName) return false;
+      if (q.archiveType && !(r.archiveTypes || []).includes(q.archiveType)) return false;
+      if (q.enableStatus && r.enableStatus !== q.enableStatus) return false;
+      return true;
+    }).map(mapAicRow));
+    const aicPagedData = computed(() => {
+      const s = (aicPage.value - 1) * aicPageSize.value;
+      return aicFiltered.value.slice(s, s + aicPageSize.value);
+    });
+    const aicPageSelectedCount = computed(() => {
+      const pageIds = new Set(aicPagedData.value.map((r) => r.id));
+      return aicSelectedIds.value.filter((id) => pageIds.has(id)).length;
+    });
+    const aicFormVisible = ref(false);
+    const aicFormMode = ref('add');
+    const aicFormRef = ref(null);
+    const aicForm = reactive(emptyAicForm());
+    const aicSubmitting = ref(false);
+    const aicFormRules = {
+      templateCode: [
+        { required: true, message: '请填写模板编码', trigger: 'blur' },
+        { pattern: /^[A-Za-z0-9_]{1,30}$/, message: '仅支持字母、数字和下划线，最长30位', trigger: 'blur' },
+      ],
+      templateName: [{ required: true, message: '请填写模板名称', trigger: 'blur' }],
+      formName: [{ required: true, message: '请选择表单名称', trigger: 'change' }],
+      archiveTypes: [{ type: 'array', required: true, min: 1, message: '请至少选择一项适用档案类型', trigger: 'change' }],
+    };
+    const aicImportVisible = ref(false);
+    const aicImportFileName = ref('');
+    const aicExportVisible = ref(false);
+    const aicExportScope = ref('filtered');
+    function onAicQuery() { aicPage.value = 1; }
+    function onAicResetQuery() {
+      Object.assign(aicQuery, { templateCode: '', templateName: '', formName: '', archiveType: '', enableStatus: '' });
+      aicQueryExpanded.value = false;
+      aicPage.value = 1;
+      aicSelectedIds.value = [];
+    }
+    function resetAicForm() {
+      Object.assign(aicForm, emptyAicForm());
+      nextTick(() => aicFormRef.value?.clearValidate?.());
+    }
+    function onAicAdd() { aicFormMode.value = 'add'; resetAicForm(); aicFormVisible.value = true; }
+    function onAicEdit(row) {
+      aicFormMode.value = 'edit';
+      Object.assign(aicForm, JSON.parse(JSON.stringify(row)));
+      aicFormVisible.value = true;
+    }
+    function onAicBatchDelete() {
+      if (!aicSelectedIds.value.length) { ElMessage.warning('请先勾选数据'); return; }
+      const refs = aicTableData.value.filter((r) => aicSelectedIds.value.includes(r.id) && r.referenced);
+      if (refs.length) { ElMessage.warning('所选数据含已被业务引用的模板，不可删除'); return; }
+      ElMessageBox.confirm('是否确认删除所选中的数据？删除后数据不可恢复。', '确认删除', { type: 'warning' }).then(() => {
+        aicTableData.value = aicTableData.value.filter((r) => !aicSelectedIds.value.includes(r.id));
+        aicSelectedIds.value = [];
+        aicPage.value = 1;
+        ElMessage.success('删除成功');
+      }).catch(() => {});
+    }
+    function onAicFormSave() {
+      aicFormRef.value?.validate?.((ok) => {
+        if (!ok) return;
+        const code = aicForm.templateCode.trim();
+        const dup = aicTableData.value.find((r) => r.templateCode === code && r.id !== aicForm.id);
+        if (dup) { ElMessage.warning('模板编码已存在，请重新输入'); return; }
+        if (!aicForm.templateName?.trim()) { ElMessage.warning('请填写模板名称'); return; }
+        if (!aicForm.formName) { ElMessage.warning('请选择表单名称'); return; }
+        if (!aicForm.archiveTypes?.length) { ElMessage.warning('请至少选择一项适用档案类型'); return; }
+        aicSubmitting.value = true;
+        const payload = {
+          templateCode: code,
+          templateName: aicForm.templateName.trim(),
+          formName: aicForm.formName,
+          archiveTypes: [...aicForm.archiveTypes],
+          remark: (aicForm.remark || '').trim(),
+          enableStatus: aicForm.enableStatus || '启用',
+          referenced: !!aicForm.referenced,
+        };
+        if (aicFormMode.value === 'add') {
+          aicTableData.value.unshift({ ...payload, id: `aic-${Date.now()}` });
+          ElMessage.success('新增成功');
+        } else {
+          const idx = aicTableData.value.findIndex((r) => r.id === aicForm.id);
+          if (idx >= 0) aicTableData.value[idx] = { ...aicTableData.value[idx], ...payload };
+          ElMessage.success('保存成功');
+        }
+        aicSubmitting.value = false;
+        aicFormVisible.value = false;
+        onAicQuery();
+      });
+    }
+    function onAicImport() { aicImportFileName.value = ''; aicImportVisible.value = true; }
+    function onAicImportFileChange(file) { aicImportFileName.value = file?.name || ''; }
+    function onAicImportFileRemove() { aicImportFileName.value = ''; }
+    function onAicDownloadTemplate() { ElMessage.success('APP信息查看配置导入模板已下载'); }
+    function onAicImportConfirm() {
+      if (!aicImportFileName.value) { ElMessage.warning('请先选择导入文件'); return; }
+      aicImportVisible.value = false;
+      ElMessage.success('数据导入成功');
+    }
+    function onAicExport() {
+      if (!aicFiltered.value.length) { ElMessage.warning('无数据可导出'); return; }
+      aicExportScope.value = aicSelectedIds.value.length ? 'selected' : 'filtered';
+      aicExportVisible.value = true;
+    }
+    function onAicExportConfirm() {
+      const count = aicExportScope.value === 'selected' ? aicSelectedIds.value.length : aicFiltered.value.length;
+      if (!count) { ElMessage.warning('无数据可导出'); return; }
+      aicExportVisible.value = false;
+      ElMessage.success(`已导出 ${count} 条配置`);
+    }
 
+    // ===== 包材工序 =====
+    const pkpQueryExpanded = ref(false);
+    const pkpFormVisible = ref(false);
+    const pkpImportVisible = ref(false);
+    const pkpImportFileName = ref('');
+    const pkpFormMode = ref('add');
+    const pkpFormRef = ref(null);
+    const pkpForm = reactive(emptyPkpForm());
+    const pkpSelectedIds = ref([]);
+    const pkpPage = ref(1);
+    const pkpPageSize = ref(20);
+    const pkpTableData = usePersistedRef('packProcesses', SEED_PACK_PROCESSES);
+    const pkpQuery = reactive({ code: '', name: '', formId: '', enableStatus: '' });
+    const pkpColumns = PKP_COLUMNS;
+    const pkpFormTitle = computed(() => ({ add: '新增工序', edit: '编辑工序' }[pkpFormMode.value] || '工序'));
+    const pkpRules = {
+      code: [{ required: true, message: '请填写工序编码', trigger: 'blur' }],
+      name: [{ required: true, message: '请填写工序名称', trigger: 'blur' }],
+      formId: [{ required: true, message: '请选择表单名称', trigger: 'change' }],
+      enableStatus: [{ required: true, message: '请设置启用状态', trigger: 'change' }],
+    };
+    const pkpFiltered = computed(() => {
+      const list = pkpTableData.value.filter((r) => {
+        if (pkpQuery.code && !r.code.includes(pkpQuery.code.trim())) return false;
+        if (pkpQuery.name && !r.name.includes(pkpQuery.name.trim())) return false;
+        if (pkpQuery.formId && r.formId !== pkpQuery.formId) return false;
+        if (pkpQuery.enableStatus && r.enableStatus !== pkpQuery.enableStatus) return false;
+        return true;
+      });
+      return [...list].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+    });
+    const pkpPagedData = computed(() => pkpFiltered.value.slice((pkpPage.value - 1) * pkpPageSize.value, pkpPage.value * pkpPageSize.value));
+    const pkpPageSelectedCount = computed(() => {
+      const pageIds = new Set(pkpPagedData.value.map((r) => r.id));
+      return pkpSelectedIds.value.filter((id) => pageIds.has(id)).length;
+    });
+    function onPkpFormIdChange(formId) {
+      const f = PACK_PROC_FORMS.find((x) => x.id === formId);
+      pkpForm.formName = f?.name || '';
+    }
+    function onPkpQuery() { pkpPage.value = 1; pkpSelectedIds.value = []; }
+    function onPkpResetQuery() {
+      Object.assign(pkpQuery, { code: '', name: '', formId: '', enableStatus: '' });
+      pkpQueryExpanded.value = false;
+      pkpPage.value = 1;
+      pkpSelectedIds.value = [];
+    }
+    function resetPkpForm() {
+      Object.assign(pkpForm, emptyPkpForm());
+      pkpFormRef.value?.clearValidate?.();
+    }
+    function onPkpAdd() { pkpFormMode.value = 'add'; resetPkpForm(); pkpFormVisible.value = true; }
+    function onPkpEdit(row) { pkpFormMode.value = 'edit'; Object.assign(pkpForm, emptyPkpForm(), JSON.parse(JSON.stringify(row))); pkpFormVisible.value = true; }
+    function onPkpImport() { pkpImportFileName.value = ''; pkpImportVisible.value = true; }
+    function onPkpImportFileChange(file) { pkpImportFileName.value = file?.name || ''; }
+    function onPkpImportFileRemove() { pkpImportFileName.value = ''; }
+    function onPkpDownloadTemplate() { ElMessage.success('包材工序导入模板已下载'); }
+    function onPkpImportConfirm() {
+      if (!pkpImportFileName.value) { ElMessage.warning('请先选择导入文件'); return; }
+      pkpImportVisible.value = false;
+      ElMessage.success('数据导入成功');
+    }
+    function onPkpExport() {
+      if (!pkpFiltered.value.length) { ElMessage.warning('暂无数据可导出'); return; }
+      ElMessage.success(`已导出 ${pkpFiltered.value.length} 条工序数据`);
+    }
+    function onPkpBatchDelete() {
+      if (!pkpSelectedIds.value.length) { ElMessage.warning('请先勾选数据进行批量删除'); return; }
+      const inUse = pkpTableData.value.filter((r) => pkpSelectedIds.value.includes(r.id) && r.inUse);
+      if (inUse.length) { ElMessage.warning('此数据正在使用，不可删除'); return; }
+      ElMessageBox.confirm('确认删除所选工序？删除后不可恢复。若数据被其他业务引用，则无法删除。', '删除确认', {
+        confirmButtonText: '确认删除', cancelButtonText: '取消', type: 'warning',
+      }).then(() => {
+        pkpTableData.value = pkpTableData.value.filter((r) => !pkpSelectedIds.value.includes(r.id));
+        pkpSelectedIds.value = [];
+        pkpPage.value = 1;
+        ElMessage.success('工序已删除');
+      }).catch(() => {});
+    }
+    function onPkpFormSave() {
+      pkpFormRef.value?.validate?.((ok) => {
+        if (!ok) return;
+        if (pkpFormMode.value !== 'edit') {
+          if (pkpTableData.value.find((r) => r.code === pkpForm.code.trim())) { ElMessage.warning('工序编码已存在，请重新输入'); return; }
+        }
+        if (pkpTableData.value.find((r) => r.name === pkpForm.name.trim() && r.id !== pkpForm.id)) { ElMessage.warning('工序名称已存在，请重新输入'); return; }
+        const form = PACK_PROC_FORMS.find((f) => f.id === pkpForm.formId);
+        if (!form) { ElMessage.warning('请选择表单名称'); return; }
+        const payload = JSON.parse(JSON.stringify(pkpForm));
+        payload.code = payload.code.trim();
+        payload.name = payload.name.trim();
+        payload.formName = form.name;
+        if (pkpFormMode.value === 'edit') {
+          const idx = pkpTableData.value.findIndex((r) => r.id === pkpForm.id);
+          if (idx >= 0) pkpTableData.value[idx] = payload;
+          ElMessage.success('工序已保存');
+        } else {
+          payload.id = `pkp-${Date.now()}`;
+          payload.createdAt = formatDemoDateTime(new Date());
+          payload.createdBy = '当前用户';
+          payload.inUse = false;
+          pkpTableData.value.unshift(payload);
+          ElMessage.success('工序已新增');
+        }
+        pkpFormVisible.value = false;
+        pkpPage.value = 1;
+      });
+    }
+    // ===== 包材工艺 =====
+    const pkcQueryExpanded = ref(false);
+    const pkcFormVisible = ref(false);
+    const pkcFormMode = ref('add');
+    const pkcFormRef = ref(null);
+    const pkcForm = reactive(emptyPkcForm());
+    const pkcSelectedIds = ref([]);
+    const pkcPage = ref(1);
+    const pkcPageSize = ref(20);
+    const pkcTableData = usePersistedRef('packCrafts', SEED_PACK_CRAFTS);
+    const pkcQuery = reactive({ code: '', name: '', businessDoc: '', packageType: '', enableStatus: '' });
+    const pkcColumns = PKC_COLUMNS;
+    const pkcFormTitle = computed(() => ({ add: '新增工艺', edit: '编辑工艺', copy: '复制工艺' }[pkcFormMode.value] || '工艺'));
+    const pkcRules = {
+      code: [{ required: true, message: '请填写工艺编码', trigger: 'blur' }],
+      name: [{ required: true, message: '请填写工艺名称', trigger: 'blur' }],
+      businessDocs: [{ type: 'array', required: true, min: 1, message: '请选择适用业务单据', trigger: 'change' }],
+      enableStatus: [{ required: true, message: '请设置启用状态', trigger: 'change' }],
+    };
+    const pkcFormPackingSpecOptions = computed(() => {
+      if (!pkcForm.packageTypes.length) return [];
+      return CRAFT_PACKING_SPECS.filter((s) => s.packageTypes.some((t) => pkcForm.packageTypes.includes(t)));
+    });
+    const pkcFiltered = computed(() => {
+      const list = pkcTableData.value.filter((r) => {
+        if (pkcQuery.code && !r.code.includes(pkcQuery.code.trim())) return false;
+        if (pkcQuery.name && !r.name.includes(pkcQuery.name.trim())) return false;
+        if (pkcQuery.businessDoc && !(r.businessDocs || []).includes(pkcQuery.businessDoc)) return false;
+        if (pkcQuery.packageType && !(r.packageTypes || []).includes(pkcQuery.packageType)) return false;
+        if (pkcQuery.enableStatus && r.enableStatus !== pkcQuery.enableStatus) return false;
+        return true;
+      });
+      return [...list].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+    });
+    const pkcPagedData = computed(() => pkcFiltered.value.slice((pkcPage.value - 1) * pkcPageSize.value, pkcPage.value * pkcPageSize.value));
+    const pkcPageSelectedCount = computed(() => {
+      const pageIds = new Set(pkcPagedData.value.map((r) => r.id));
+      return pkcSelectedIds.value.filter((id) => pageIds.has(id)).length;
+    });
+    const pkcCfgVisible = ref(false);
+    const pkcCfgCraft = ref(null);
+    const pkcCfgDraft = reactive(emptyFlowGraph());
+    let pkcCfgSnapshot = '';
+    const pkcLibKeyword = ref('');
+    const pkcLibKeywordApplied = ref('');
+    const pkcSelectedNodeId = ref('');
+    const pkcCanvasRef = ref(null);
+    const pkcLinkPreview = ref(null);
+    const pkcHoverInNodeId = ref('');
+    let pkcNodeDrag = null;
+    let pkcLinkDrag = null;
+    const pkcFcVisible = ref(false);
+    const pkcFcNodeId = ref('');
+    const pkcFcDraft = reactive({ id: '', processCode: '', processName: '', processType: '', flowControl: emptyFlowControl() });
+    const pkcFcFileList = ref([]);
+    const pkcFcIntervalSelectedIds = ref([]);
+    const pkcFcIntervalColumns = PKC_FC_INTERVAL_COLUMNS;
+    const pkcLibFiltered = computed(() => {
+      const kw = pkcLibKeywordApplied.value.trim();
+      return pkpTableData.value.filter((p) => {
+        if (p.enableStatus !== '启用') return false;
+        if (kw && !p.name.includes(kw)) return false;
+        return true;
+      });
+    });
+    const pkcFcUpstreamOptions = computed(() => {
+      if (!pkcFcNodeId.value) return [];
+      const up = getUpstreamNodeIds(pkcCfgDraft.nodes, pkcCfgDraft.edges, pkcFcNodeId.value);
+      return pkcCfgDraft.nodes.filter((n) => up.has(n.id));
+    });
+    const PKC_NODE_W = 148;
+    const PKC_NODE_H = 72;
+    function pkcNodePortCoord(node, side) {
+      if (side === 'out') return { x: node.x + PKC_NODE_W, y: node.y + PKC_NODE_H / 2 };
+      return { x: node.x, y: node.y + PKC_NODE_H / 2 };
+    }
+    function pkcClientToCanvas(clientX, clientY) {
+      const el = pkcCanvasRef.value;
+      if (!el) return { x: 0, y: 0 };
+      const rect = el.getBoundingClientRect();
+      return { x: clientX - rect.left + el.scrollLeft, y: clientY - rect.top + el.scrollTop };
+    }
+    function pkcEdgeCoord(edge) {
+      const src = pkcCfgDraft.nodes.find((n) => n.id === edge.source);
+      const tgt = pkcCfgDraft.nodes.find((n) => n.id === edge.target);
+      if (!src || !tgt) return { x1: 0, y1: 0, x2: 0, y2: 0 };
+      return { x1: src.x + PKC_NODE_W, y1: src.y + PKC_NODE_H / 2, x2: tgt.x, y2: tgt.y + PKC_NODE_H / 2 };
+    }
+    function pkcCfgIsDirty() { return JSON.stringify(pkcCfgDraft) !== pkcCfgSnapshot; }
+    function resetPkcCfgDraft(graph) {
+      const g = graph || emptyFlowGraph();
+      pkcCfgDraft.nodes.splice(0, pkcCfgDraft.nodes.length, ...JSON.parse(JSON.stringify(g.nodes || [])));
+      pkcCfgDraft.edges.splice(0, pkcCfgDraft.edges.length, ...JSON.parse(JSON.stringify(g.edges || [])));
+    }
+    function onPkcQuery() { pkcPage.value = 1; pkcSelectedIds.value = []; }
+    function onPkcResetQuery() {
+      Object.assign(pkcQuery, { code: '', name: '', businessDoc: '', packageType: '', enableStatus: '' });
+      pkcQueryExpanded.value = false;
+      pkcPage.value = 1;
+      pkcSelectedIds.value = [];
+    }
+    function pkcConfirmDelete(ids) {
+      const inUse = pkcTableData.value.filter((r) => ids.includes(r.id) && r.inUse);
+      if (inUse.length) { ElMessage.warning('此数据正在使用，不可删除'); return Promise.reject(); }
+      return ElMessageBox.confirm('确认删除所选工艺？删除后不可恢复。若数据被其他业务引用，则无法删除。', '删除确认', {
+        confirmButtonText: '确认删除', cancelButtonText: '取消', type: 'warning',
+      });
+    }
+    function onPkcBatchDelete() {
+      if (!pkcSelectedIds.value.length) { ElMessage.warning('请先勾选数据进行批量删除'); return; }
+      pkcConfirmDelete(pkcSelectedIds.value).then(() => {
+        pkcTableData.value = pkcTableData.value.filter((r) => !pkcSelectedIds.value.includes(r.id));
+        pkcSelectedIds.value = [];
+        pkcPage.value = 1;
+        ElMessage.success('工艺已删除');
+      }).catch(() => {});
+    }
+    function resetPkcForm() { Object.assign(pkcForm, emptyPkcForm()); pkcFormRef.value?.clearValidate?.(); }
+    function onPkcPackageTypesChange() {
+      const allowed = new Set(pkcFormPackingSpecOptions.value.map((s) => s.name));
+      pkcForm.packingSpecs = pkcForm.packingSpecs.filter((n) => allowed.has(n));
+      if (!pkcForm.packageTypes.includes('流水码')) pkcForm.packingSpecs = [];
+    }
+    function onPkcAdd() { pkcFormMode.value = 'add'; resetPkcForm(); pkcFormVisible.value = true; }
+    function onPkcEdit(row) { pkcFormMode.value = 'edit'; Object.assign(pkcForm, emptyPkcForm(), JSON.parse(JSON.stringify(row))); pkcFormVisible.value = true; }
+    function onPkcCopy(row) {
+      pkcFormMode.value = 'copy';
+      Object.assign(pkcForm, emptyPkcForm(), JSON.parse(JSON.stringify(row)));
+      pkcForm.code = '';
+      pkcForm.name = '';
+      pkcFormVisible.value = true;
+    }
+    function onPkcFormSave() {
+      pkcFormRef.value?.validate?.((ok) => {
+        if (!ok) return;
+        if (pkcFormMode.value !== 'edit') {
+          if (pkcTableData.value.find((r) => r.code === pkcForm.code.trim())) { ElMessage.warning('工艺编码已存在，请重新输入'); return; }
+        }
+        if (pkcTableData.value.find((r) => r.name === pkcForm.name.trim() && r.id !== pkcForm.id)) { ElMessage.warning('工艺名称已存在，请重新输入'); return; }
+        const payload = JSON.parse(JSON.stringify(pkcForm));
+        payload.code = payload.code.trim();
+        payload.name = payload.name.trim();
+        if (pkcFormMode.value === 'edit') {
+          const idx = pkcTableData.value.findIndex((r) => r.id === pkcForm.id);
+          if (idx >= 0) {
+            payload.flowGraph = pkcTableData.value[idx].flowGraph || emptyFlowGraph();
+            pkcTableData.value[idx] = payload;
+          }
+          ElMessage.success('工艺已保存');
+        } else {
+          payload.id = `pkc-${Date.now()}`;
+          payload.createdAt = formatDemoDateTime(new Date());
+          payload.createdBy = '当前用户';
+          payload.inUse = false;
+          payload.flowGraph = emptyFlowGraph();
+          pkcTableData.value.unshift(payload);
+          ElMessage.success(pkcFormMode.value === 'copy' ? '工艺已复制新增' : '工艺已新增');
+        }
+        pkcFormVisible.value = false;
+        pkcPage.value = 1;
+      });
+    }
+    function onPkcCraftConfig(row) {
+      if (row.enableStatus === '禁用') ElMessage.warning('禁用状态的工艺不可编辑流程配置');
+      pkcCfgCraft.value = row;
+      resetPkcCfgDraft(row.flowGraph || emptyFlowGraph());
+      pkcCfgSnapshot = JSON.stringify(pkcCfgDraft);
+      pkcLibKeyword.value = '';
+      pkcLibKeywordApplied.value = '';
+      pkcSelectedNodeId.value = '';
+      pkcLinkPreview.value = null;
+      pkcHoverInNodeId.value = '';
+      pkcLinkDrag = null;
+      pkcCfgVisible.value = true;
+    }
+    function onPkcLibQuery() { pkcLibKeywordApplied.value = pkcLibKeyword.value; }
+    function onPkcLibDragStart(e, p) { e.dataTransfer.setData('text/plain', p.id); }
+    function onPkcTryAddNode(process, x, y) {
+      if (pkcCfgCraft.value?.enableStatus === '禁用') return;
+      if (pkcCfgDraft.nodes.some((n) => n.processCode === process.code)) { ElMessage.warning('该工序已在画布中'); return; }
+      pkcCfgDraft.nodes.push(emptyFlowNode(process, Math.max(20, x), Math.max(20, y)));
+    }
+    function onPkcAddNodeFromLib(p) { onPkcTryAddNode(p, 60 + pkcCfgDraft.nodes.length * 40, 80); }
+    function onPkcCanvasDrop(e) {
+      if (pkcCfgCraft.value?.enableStatus === '禁用') return;
+      const pid = e.dataTransfer.getData('text/plain');
+      const p = pkpTableData.value.find((x) => x.id === pid);
+      if (!p || !pkcCanvasRef.value) return;
+      const rect = pkcCanvasRef.value.getBoundingClientRect();
+      onPkcTryAddNode(p, e.clientX - rect.left + pkcCanvasRef.value.scrollLeft - PKC_NODE_W / 2, e.clientY - rect.top + pkcCanvasRef.value.scrollTop - PKC_NODE_H / 2);
+    }
+    function onPkcCanvasBgClick() { pkcSelectedNodeId.value = ''; }
+    function onPkcOutPortMouseDown(e, node) {
+      if (pkcCfgCraft.value?.enableStatus === '禁用') return;
+      pkcSelectedNodeId.value = node.id;
+      const out = pkcNodePortCoord(node, 'out');
+      pkcLinkDrag = { sourceNodeId: node.id };
+      pkcLinkPreview.value = { x1: out.x, y1: out.y, x2: out.x, y2: out.y };
+      pkcHoverInNodeId.value = '';
+      const onMove = (ev) => {
+        if (!pkcLinkDrag) return;
+        const pt = pkcClientToCanvas(ev.clientX, ev.clientY);
+        pkcLinkPreview.value = { x1: out.x, y1: out.y, x2: pt.x, y2: pt.y };
+        const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+        const portIn = hit?.closest?.('[data-port-in]');
+        const nodeId = portIn?.dataset?.nodeId || '';
+        pkcHoverInNodeId.value = nodeId && nodeId !== pkcLinkDrag.sourceNodeId ? nodeId : '';
+      };
+      const onUp = () => {
+        const sourceId = pkcLinkDrag?.sourceNodeId;
+        const targetId = pkcHoverInNodeId.value;
+        if (sourceId && targetId && targetId !== sourceId) {
+          if (wouldCreateCycle(pkcCfgDraft.edges, sourceId, targetId)) ElMessage.warning('不允许逆向连接工序');
+          else if (!pkcCfgDraft.edges.some((ed) => ed.source === sourceId && ed.target === targetId)) {
+            pkcCfgDraft.edges.push({ id: `edge-pkc-${Date.now()}`, source: sourceId, target: targetId, sourcePort: 'out', targetPort: 'in' });
+          }
+        }
+        pkcLinkDrag = null;
+        pkcLinkPreview.value = null;
+        pkcHoverInNodeId.value = '';
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+      };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    }
+    function onPkcNodeMouseDown(e, node) {
+      if (pkcCfgCraft.value?.enableStatus === '禁用' || e.button !== 0) return;
+      pkcSelectedNodeId.value = node.id;
+      const startX = e.clientX; const startY = e.clientY; const origX = node.x; const origY = node.y;
+      pkcNodeDrag = { nodeId: node.id, startX, startY, origX, origY };
+      const onMove = (ev) => {
+        if (!pkcNodeDrag) return;
+        const n = pkcCfgDraft.nodes.find((x) => x.id === pkcNodeDrag.nodeId);
+        if (!n) return;
+        n.x = Math.max(10, pkcNodeDrag.origX + ev.clientX - pkcNodeDrag.startX);
+        n.y = Math.max(10, pkcNodeDrag.origY + ev.clientY - pkcNodeDrag.startY);
+      };
+      const onUp = () => { pkcNodeDrag = null; document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp); };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    }
+    function onPkcRemoveNode(node) {
+      if (pkcCfgCraft.value?.enableStatus === '禁用') return;
+      pkcCfgDraft.nodes = pkcCfgDraft.nodes.filter((n) => n.id !== node.id);
+      pkcCfgDraft.edges = pkcCfgDraft.edges.filter((e) => e.source !== node.id && e.target !== node.id);
+      pkcCfgDraft.nodes.forEach((n) => { n.flowControl.intervals = (n.flowControl.intervals || []).filter((iv) => iv.refNodeId !== node.id); });
+      if (pkcSelectedNodeId.value === node.id) pkcSelectedNodeId.value = '';
+    }
+    function onPkcEdgeContextMenu(e, edge) {
+      if (pkcCfgCraft.value?.enableStatus === '禁用') return;
+      pkcCfgDraft.edges = pkcCfgDraft.edges.filter((x) => x.id !== edge.id);
+    }
+    function onPkcOpenFlowCtrl(node) {
+      if (pkcCfgCraft.value?.enableStatus === '禁用') return;
+      pkcSelectedNodeId.value = node.id;
+      pkcFcNodeId.value = node.id;
+      const copy = JSON.parse(JSON.stringify(node));
+      Object.assign(pkcFcDraft, { id: copy.id, processCode: copy.processCode, processName: copy.processName, processType: copy.processType, flowControl: copy.flowControl || emptyFlowControl() });
+      pkcFcFileList.value = pkcFcDraft.flowControl.attachmentName ? [{ name: pkcFcDraft.flowControl.attachmentName, url: '' }] : [];
+      pkcFcIntervalSelectedIds.value = [];
+      pkcFcVisible.value = true;
+    }
+    function onPkcFcFileChange(file) {
+      const raw = file.raw || file;
+      if (!/\.pdf$/i.test(raw.name) && !(raw.type && raw.type.startsWith('image/'))) { ElMessage.warning('仅支持 pdf、图片'); pkcFcFileList.value = []; return; }
+      pkcFcDraft.flowControl.attachmentName = raw.name;
+      pkcFcFileList.value = [{ name: raw.name }];
+    }
+    function onPkcFcFileRemove() { pkcFcDraft.flowControl.attachmentName = ''; pkcFcFileList.value = []; }
+    function onPkcFcAddInterval() { pkcFcDraft.flowControl.intervals.push(emptyIntervalRow()); }
+    function onPkcFcBatchDelInterval() {
+      if (!pkcFcIntervalSelectedIds.value.length) { ElMessage.warning('请先勾选数据'); return; }
+      const ids = new Set(pkcFcIntervalSelectedIds.value);
+      pkcFcDraft.flowControl.intervals = pkcFcDraft.flowControl.intervals.filter((r) => !ids.has(r.id));
+      pkcFcIntervalSelectedIds.value = [];
+    }
+    function onPkcFcSave() {
+      const node = { ...pkcFcDraft, id: pkcFcNodeId.value };
+      if (!validateNodeFlowControl(node, pkcCfgDraft)) return;
+      const target = pkcCfgDraft.nodes.find((n) => n.id === pkcFcNodeId.value);
+      if (target) { target.flowControl = JSON.parse(JSON.stringify(pkcFcDraft.flowControl)); target.configured = true; }
+      pkcFcVisible.value = false;
+    }
+    function onPkcFcClosed() { pkcFcNodeId.value = ''; pkcFcIntervalSelectedIds.value = []; pkcFcFileList.value = []; }
+    function onPkcCfgCancel() { pkcCfgBeforeClose(() => { pkcCfgVisible.value = false; }); }
+    function pkcCfgBeforeClose(done) {
+      if (pkcCfgIsDirty()) {
+        ElMessageBox.confirm('有未保存的变更，确认关闭？', '提示', { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning' }).then(() => done()).catch(() => {});
+      } else done();
+    }
+    function onPkcCfgSave() {
+      if (pkcCfgCraft.value?.enableStatus === '禁用') { ElMessage.warning('禁用状态的工艺不可保存流程配置'); return; }
+      if (!pkcCfgDraft.nodes.length) { ElMessage.warning('请至少配置 1 个工序节点'); return; }
+      const orphan = pkcCfgDraft.nodes.filter((n) => !pkcCfgDraft.edges.some((e) => e.source === n.id || e.target === n.id));
+      if (pkcCfgDraft.nodes.length > 1 && orphan.length) { ElMessage.warning('请为所有包材工序节点添加连线关系'); return; }
+      for (const node of pkcCfgDraft.nodes) {
+        if (!node.configured) { ElMessage.warning(`请完善工序「${node.processName}」的流程控制`); return; }
+        if (!validateNodeFlowControl(node, pkcCfgDraft)) return;
+      }
+      const idx = pkcTableData.value.findIndex((r) => r.id === pkcCfgCraft.value?.id);
+      if (idx >= 0) pkcTableData.value[idx].flowGraph = JSON.parse(JSON.stringify(pkcCfgDraft));
+      pkcCfgVisible.value = false;
+      ElMessage.success('工艺配置已保存');
+    }
     const poTableData = usePersistedRef('purchaseOrders', SEED_PURCHASE_ORDERS);
     const poFormVisible = ref(false);
     const poDetailVisible = ref(false);
@@ -28062,9 +29701,13 @@ function onAwFormSave() {
 }
 
     return {
-      ElMessage, DEV_NOTES_MAT, SUP_DATA_REMARKS, SUP_FUNC_REMARKS, CUS_DATA_REMARKS, CUS_FUNC_REMARKS,
-      UNT_PRECISION_REMARKS, UNT_DATA_REMARKS, UNT_FUNC_REMARKS,
-      DICT_HINT_TEXT, DICT_SIDEBAR_REMARKS, DICT_DATA_REMARKS, DICT_FUNC_REMARKS,
+      ElMessage,
+      MAT_DATA_REMARKS, MAT_FUNC_REMARKS, MAT_FIELD_REMARKS, MAT_FLOW_REMARKS,
+      MUC_DATA_REMARKS, MUC_FUNC_REMARKS, MUC_FIELD_REMARKS, MUC_FLOW_REMARKS,
+      SUP_DATA_REMARKS, SUP_FUNC_REMARKS, SUP_FIELD_REMARKS, SUP_FLOW_REMARKS,
+      CUS_DATA_REMARKS, CUS_FUNC_REMARKS, CUS_FIELD_REMARKS, CUS_FLOW_REMARKS,
+      UNT_PRECISION_REMARKS, UNT_DATA_REMARKS, UNT_FUNC_REMARKS, UNT_FIELD_REMARKS, UNT_FLOW_REMARKS,
+      DICT_HINT_TEXT, DICT_SIDEBAR_REMARKS, DICT_DATA_REMARKS, DICT_FUNC_REMARKS, DICT_FIELD_REMARKS, DICT_FLOW_REMARKS,
       currentMenu, menuActive, menuOpeneds, breadcrumbRoot, breadcrumbMiddle, breadcrumbSub, breadcrumbGroup, breadcrumbTitle, isDemoStubMenu, onMenuSelect,
       demoUiMode, setDemoUiMode,
       FD_SIDEBAR_REMARKS, FD_DATA_REMARKS, FD_FUNC_REMARKS, FD_BASIC_COMPONENTS, FD_ADVANCED_COMPONENTS, FD_COL_SETTING_OPTIONS,
@@ -28074,7 +29717,7 @@ function onAwFormSave() {
       columns, categories, units, validValueInput,
       formatValidPeriod, onQuery, onResetQuery, onBatchDelete, onExport, onImport,
       onAdd, onEdit, onCopy, onBaseUnitChange, onFormSave, resetMatForm, onReset,
-      DEV_NOTES_MUC, mucActiveTab,
+      mucActiveTab,
       mucFormVisible, mucFormMode, mucFormTitle, mucFormRef, mucForm, mucRules,
       mucSelectedIds, mucPage, mucPageSize, mucQuery, mucFiltered, mucPagedData, mucPageSelectedCount,
       mucColumns, mucMaterialOpts,
@@ -28190,23 +29833,27 @@ function onAwFormSave() {
       onDictTypeQuery, onSelectDictType, onDictTypeAdd, onDictTypeEdit, onDictTypeFormSave, resetDictTypeForm, onDictTypeDelete,
       onDictQuery, onDictResetQuery, onDictBatchDelete, onDictExport,
       onDictAdd, onDictEdit, onDictItemFormSave, resetDictItemForm,
+      WH_DATA_REMARKS, WH_FUNC_REMARKS, WH_FIELD_REMARKS, WH_FLOW_REMARKS,
       whActiveTab, whQueryExpanded, whWhQuery, whLocQuery, whWarehouseTableData,
       whFiltered, whPagedData, whColumns, whSelectedIds, whPage, whPageSize, whPageSelectedCount,
       whFormVisible, whFormMode, whFormTitle, whWarehouseFormRef, whLocationFormRef,
       whWarehouseForm, whLocationForm, whWarehouseRules, whLocationRules, whEnabledWarehouses, whLocationWarehouseOptions,
       formatWarehouseRef, onWhTabChange, onWhQuery, onWhResetQuery, onWhBatchDelete, onWhExport,
       onWhAdd, onWhEdit, onWhFormSave, resetWhForm,
+      SW_DATA_REMARKS, SW_FUNC_REMARKS, SW_FIELD_REMARKS, SW_FLOW_REMARKS,
       swActiveTab, swQueryExpanded, swWhQuery, swMatQuery, swFiltered, swPagedData, swColumns,
       swSelectedIds, swPage, swPageSize, swPageSelectedCount,
       swFormVisible, swFormMode, swFormTitle, swWhFormRef, swMatFormRef,
       swWhForm, swMatForm, swWhRules, swMatRules, swAvailableWarehouses, swAvailableMaterials,
       onSwTabChange, onSwQuery, onSwResetQuery, onSwBatchDelete, onSwExport,
       onSwAdd, onSwEdit, onSwFormSave, resetSwForm, onSwWhWarehousePick, onSwMatPick,
+      IP_DATA_REMARKS, IP_FUNC_REMARKS, IP_FIELD_REMARKS, IP_FLOW_REMARKS,
       INSPECT_FORMS, ipQueryExpanded, ipFormVisible, ipFormMode, ipFormTitle, ipFormRef, ipForm, ipRules,
       ipSelectedIds, ipPage, ipPageSize, ipQuery, ipFiltered, ipPagedData, ipPageSelectedCount,
       ipColumns,
       onIpQuery, onIpResetQuery, onIpBatchDelete, onIpExport,
       onIpAdd, onIpEdit, onIpFormSave, resetIpForm, onIpFormIdChange,
+      IC_DATA_REMARKS, IC_FUNC_REMARKS, IC_FIELD_REMARKS, IC_FLOW_REMARKS,
       CRAFT_PACKAGE_TYPES, CRAFT_BUSINESS_DOCS, joinMulti,
       icQueryExpanded, icFormVisible, icFormMode, icFormTitle, icFormRef, icForm, icRules,
       icFormPackingSpecOptions, icSelectedIds, icPage, icPageSize, icQuery, icFiltered, icPagedData, icPageSelectedCount,
@@ -28308,7 +29955,30 @@ function onAwFormSave() {
       onCyBatchAdd, onCyBatchGenerate, onCyBatchRemoveRows, onCyBatchConfirm, onCyBatchDelete, resetCyBatch,
       onCyAnnualChange, onCySupplierChange, onCyRecordQtyChange, onCyFormDateChange,
       onCyPrintLabel, onCyPrintNext, onCyPrintSubmit,
-      PO_DEPARTMENTS, PO_DATA_REMARKS, PO_FUNC_REMARKS,
+      AIC_DATA_REMARKS, AIC_FUNC_REMARKS, AIC_FIELD_REMARKS, AIC_FLOW_REMARKS,
+      AIC_ARCHIVE_TYPES, AIC_FORM_OPTIONS,
+      aicQueryExpanded, aicQuery, aicSelectedIds, aicPage, aicPageSize, aicFiltered, aicPagedData, aicPageSelectedCount, aicColumns,
+      aicFormVisible, aicFormMode, aicFormRef, aicForm, aicFormRules, aicSubmitting,
+      aicImportVisible, aicImportFileName, aicExportVisible, aicExportScope,
+      onAicQuery, onAicResetQuery, onAicAdd, onAicEdit, onAicBatchDelete, onAicFormSave, resetAicForm,
+      onAicImport, onAicImportFileChange, onAicImportFileRemove, onAicDownloadTemplate, onAicImportConfirm,
+      onAicExport, onAicExportConfirm,
+      PACK_PROC_FORMS,
+      PKP_DATA_REMARKS, PKP_FUNC_REMARKS, PKP_FIELD_REMARKS, PKP_FLOW_REMARKS,
+      pkpQueryExpanded, pkpFormVisible, pkpImportVisible, pkpImportFileName, pkpFormMode, pkpFormTitle, pkpFormRef, pkpForm, pkpRules,
+      pkpSelectedIds, pkpPage, pkpPageSize, pkpQuery, pkpFiltered, pkpPagedData, pkpPageSelectedCount, pkpColumns,
+      onPkpQuery, onPkpResetQuery, onPkpAdd, onPkpEdit, onPkpImport, onPkpImportFileChange, onPkpImportFileRemove, onPkpDownloadTemplate, onPkpImportConfirm, onPkpExport, onPkpBatchDelete, onPkpFormSave, resetPkpForm, onPkpFormIdChange,
+      PKC_DATA_REMARKS, PKC_FUNC_REMARKS, PKC_FIELD_REMARKS, PKC_FLOW_REMARKS,
+      pkcQueryExpanded, pkcFormVisible, pkcFormMode, pkcFormTitle, pkcFormRef, pkcForm, pkcRules,
+      pkcFormPackingSpecOptions, pkcSelectedIds, pkcPage, pkcPageSize, pkcQuery, pkcFiltered, pkcPagedData, pkcPageSelectedCount, pkcColumns,
+      onPkcQuery, onPkcResetQuery, onPkcBatchDelete, onPkcPackageTypesChange, onPkcAdd, onPkcEdit, onPkcCopy, onPkcFormSave, resetPkcForm,
+      pkcCfgVisible, pkcCfgCraft, pkcCfgDraft, pkcLibKeyword, pkcLibFiltered, pkcSelectedNodeId, pkcCanvasRef, pkcLinkPreview, pkcHoverInNodeId,
+      onPkcCraftConfig, onPkcLibQuery, onPkcLibDragStart, onPkcAddNodeFromLib, onPkcCanvasDrop, onPkcCanvasBgClick,
+      onPkcOutPortMouseDown, onPkcNodeMouseDown, onPkcRemoveNode, onPkcEdgeContextMenu, onPkcOpenFlowCtrl,
+      onPkcCfgCancel, pkcCfgBeforeClose, onPkcCfgSave, pkcEdgeCoord,
+      pkcFcVisible, pkcFcDraft, pkcFcFileList, pkcFcIntervalSelectedIds, pkcFcIntervalColumns, pkcFcUpstreamOptions,
+      onPkcFcFileChange, onPkcFcFileRemove, onPkcFcAddInterval, onPkcFcBatchDelInterval, onPkcFcSave, onPkcFcClosed,
+      PO_DEPARTMENTS, PO_DATA_REMARKS, PO_FUNC_REMARKS, PO_FIELD_REMARKS, PO_FLOW_REMARKS,
       poFormVisible, poDetailVisible,
       poColumns, poLineColumns, poDetailLineColumns, poMatPickColumns,
       poQueryExpanded, poQuery, poSelectedIds, poPage, poPageSize, poFiltered, poPagedData, poPageSelectedCount,
@@ -28349,7 +30019,7 @@ function onAwFormSave() {
       epoAppNavBackLabel, epoAppNavTitle, epoAppRemarkTitle, epoAppFlowIsDone,
       onEpoAppListQuery, onEpoAppOpenExecute, onEpoAppAddPack, onEpoAppOpenProcess,       onEpoAppBatchProcess, onEpoAppSubmitProcess, onEpoAppSubmitOrder, onEpoAppNavBack,
       onEpoAppAddOrder, onEpoAppSaveOrder,
-      SO_DEPARTMENTS, SO_ORDER_STATUSES, SO_DATA_REMARKS, SO_FUNC_REMARKS,
+      SO_DEPARTMENTS, SO_ORDER_STATUSES, SO_DATA_REMARKS, SO_FUNC_REMARKS, SO_FIELD_REMARKS, SO_FLOW_REMARKS,
       soFormVisible, soDetailVisible,
       soColumns, soLineColumns, soDetailLineColumns, soMatPickColumns, soBottlePickColumns,
       soQueryExpanded, soQuery, soSelectedIds, soPage, soPageSize, soFiltered, soPagedData, soPageSelectedCount,
